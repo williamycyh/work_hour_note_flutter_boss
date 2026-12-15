@@ -4,8 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
-// TODO: 以后再加回来 - 3. Invite Friends
-// import 'package:share_plus/share_plus.dart';
 import 'package:flutter_note_app/l10n/app_localizations.dart';
 import 'pages/settings/settings_page.dart';
 import 'utils/auth_helper.dart';
@@ -275,68 +273,6 @@ class _MineWidgetState extends State<MineWidget> {
     }
   }
 
-  // TODO: 以后再加回来 - 3. Invite Friends
-  // void _handleShareInvite() {
-  //   if (_currentUser == null) {
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(content: Text(AppLocalizations.of(context)!.msgLoginRequired)),
-  //     );
-  //     return;
-  //   }
-
-  //   // Share Invite Code (UID)
-  //   final inviteCode = _currentUser!.uid;
-  //   Share.share(AppLocalizations.of(context)!.msgInviteShare(inviteCode));
-  // }
-
-  // TODO: 以后再加回来 - 4. Enter Invite Code
-  // void _showInviteCodeDialog() {
-  //   if (_currentUser == null) {
-  //     ScaffoldMessenger.of(context).showSnackBar(
-  //       SnackBar(content: Text(AppLocalizations.of(context)!.msgLoginRequired)),
-  //     );
-  //     return;
-  //   }
-
-  //   final controller = TextEditingController();
-  //   showDialog(
-  //     context: context,
-  //     builder: (context) => AlertDialog(
-  //       title: Text(AppLocalizations.of(context)!.dialogInviteCodeTitle),
-  //       content: TextField(
-  //         controller: controller,
-  //         decoration: InputDecoration(
-  //           hintText: AppLocalizations.of(context)!.inputInviteCodeHint,
-  //         ),
-  //       ),
-  //       actions: [
-  //         TextButton(
-  //           onPressed: () => Navigator.pop(context),
-  //           child: Text(AppLocalizations.of(context)!.btnCancel),
-  //         ),
-  //         TextButton(
-  //           onPressed: () async {
-  //             final code = controller.text.trim();
-  //             if (code.isEmpty) return;
-
-  //             Navigator.pop(context);
-  //             final success = await AuthHelper.instance.redeemInviteCode(code);
-  //             if (mounted) {
-  //               ScaffoldMessenger.of(context).showSnackBar(
-  //                 SnackBar(
-  //                     content: Text(success
-  //                         ? AppLocalizations.of(context)!.msgInviteCodeSuccess
-  //                         : AppLocalizations.of(context)!.msgInviteCodeFailed)),
-  //               );
-  //               if (success) _loadUserProfile(); // Reload to see updates if any
-  //             }
-  //           },
-  //           child: Text(AppLocalizations.of(context)!.btnConfirm),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -567,7 +503,6 @@ class _MineWidgetState extends State<MineWidget> {
                                 }
                               },
                             ),
-                            // TODO: 以后再加回来 — 邀请好友 / 输入邀请码
                           ],
                         ),
                       ),

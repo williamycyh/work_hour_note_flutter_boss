@@ -33,22 +33,11 @@
 				<string>com.googleusercontent.apps.813325102757-84o4qv0laf85tu7n4fr97qsfrhkam8bo</string>
 			</array>
 		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>com.easysalary.timesheet.clock</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>easysalary</string>
-			</array>
-		</dict>
 	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>mailto</string>
 		<string>https</string>
-		<string>shortcuts</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

@@ -1,3 +1,0 @@
-"Clock with ${applicationName}" = "${applicationName}에서 출퇴근 기록";
-"Clock in with ${applicationName}" = "${applicationName}(으)로 출근";
-"Clock out with ${applicationName}" = "${applicationName}(으)로 퇴근";
