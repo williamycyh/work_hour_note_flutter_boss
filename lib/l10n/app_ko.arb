@@ -1,0 +1,1588 @@
+{
+    "appTitle": "EasySalary Boss",
+    "@appTitle": {
+        "description": "The title of the application"
+    },
+    "tabHome": "홈",
+    "tabClockIn": "출퇴근",
+    "tabMine": "마이",
+    "btnAddOvertime": "초과근무",
+    "btnAddRecord": "근무 기록",
+    "btnAddHours": "근무 기록",
+    "labelNetSalary": "실수령액",
+    "labelWorkHours": "근무 시간",
+    "labelWorkIncome": "예상 수입",
+    "actionCalendar": "달력",
+    "actionExport": "내보내기",
+    "actionBackup": "데이터 백업",
+    "actionStatistics": "통계",
+    "sectionTodayRecords": "오늘 기록",
+    "emptyTodayRecords": "오늘 기록이 없습니다. 탭하여 추가하세요.",
+    "emptyTodayRecordsTitle": "오늘 기록이 없어요.",
+    "emptyTodayRecordsHint": "탭하여 근무를 기록하세요",
+    "dialogDeleteTitle": "삭제 확인",
+    "dialogDeleteContent": "이 기록을 삭제하시겠습니까？",
+    "btnCancel": "취소",
+    "btnDelete": "삭제",
+    "btnConfirm": "확인",
+    "btnStart": "시작",
+    "splashTagline": "간편한 근무 기록, 정확한 급여 계산",
+    "splashAgreeText": "「시작」을 탭하면 다음에 동의한 것으로 간주됩니다：",
+    "loginAgreePrefix": "회원가입 또는 로그인하면 본 앱의",
+    "loginAgreeAnd": "및",
+    "splashPrivacyPolicy": "개인정보처리방침",
+    "labelJobFilter": "근무지 필터：",
+    "labelAllJobs": "전체 근무지",
+    "labelSelectColor": "색상 선택",
+    "labelRecordColorHint": "이 기록의 색상을 선택하면 캘린더에 함께 표시됩니다.",
+    "btnLogin": "로그인",
+    "msgBackupStarted": "백업 중...",
+    "msgBackupCompleted": "백업이 완료되었습니다",
+    "msgBackupFailed": "백업 실패: {error}",
+    "@msgBackupFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgManualBackupSuccess": "{count}건 백업 완료",
+    "@msgManualBackupSuccess": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "msgBackupNothingPending": "백업할 항목이 없습니다",
+    "labelLocating": "위치 확인 중...",
+    "labelLocationUnknownPermission": "알 수 없음(권한 없음)",
+    "labelLocationUnknown": "알 수 없음",
+    "msgClockInSuccess": "출근 기록 완료",
+    "msgClockInBeforeClockOut": "먼저 출근 기록을 해주세요",
+    "msgClockOutSuccess": "퇴근 기록 완료",
+    "msgUpdateClockInFailed": "퇴근 기록 후에는 출근 시간을 수정할 수 없습니다",
+    "msgUpdateClockInSuccess": "출근 시간이 수정되었습니다",
+    "msgUpdateClockOutSuccess": "퇴근 시간이 수정되었습니다",
+    "msgClockOutSuccessWithHours": "퇴근 완료. 근무: {hours}",
+    "@msgClockOutSuccessWithHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgUpdateClockOutSuccessWithHours": "업데이트. 근무: {hours}",
+    "@msgUpdateClockOutSuccessWithHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgPleaseClockInFirst": "먼저 출근 기록을 해주세요",
+    "msgUndoClockOutNoMatch": "해당하는 출퇴근 기록을 찾지 못했습니다. 퇴근 상태는 해제되었습니다. 캘린더에서 확인하거나 삭제해 주세요",
+    "msgJobWorkHours": "{job} 근무 {hours}",
+    "@msgJobWorkHours": {
+        "placeholders": {
+            "job": {},
+            "hours": {}
+        }
+    },
+    "msgPleaseAddJobFirst": "먼저 근무를 추가해주세요",
+    "msgPleaseSetHourlyBase": "먼저 시급 기준을 설정해주세요",
+    "msgPleaseSetSalary": "먼저 급여를 설정해주세요",
+    "msgSaveFailed": "저장에 실패했습니다: {error}",
+    "@msgSaveFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelPleaseSelectJob": "근무지를 선택해주세요",
+    "labelPleaseSetCompanyName": "먼저 회사명을 설정해주세요",
+    "labelJobDefault": "근무",
+    "btnUpdateClock": "출퇴근 수정",
+    "labelNotClocked": "미기록",
+    "msgClockedAt": "{time} 기록 완료",
+    "@msgClockedAt": {
+        "placeholders": {
+            "time": {}
+        }
+    },
+    "btnClockIn": "출근 기록",
+    "btnClockOut": "퇴근 기록",
+    "btnClocked": "기록 완료",
+    "incompletePunchBannerTitle": "미완료 출퇴근",
+    "incompletePunchBannerMessage": "{date} {time} 출근함, 퇴근 미기록",
+    "@incompletePunchBannerMessage": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "btnMakeUpClockOut": "퇴근 기록하기",
+    "btnClockOutNow": "지금 퇴근",
+    "btnDismissIncompletePunch": "포기",
+    "dialogDismissIncompleteTitle": "이 출근 기록을 포기할까요?",
+    "dialogDismissIncompleteContent": "해당 날짜의 출근 기록이 삭제되며 근무 시간에 포함되지 않습니다.",
+    "notificationIncompletePunchTitle": "미완료 출퇴근",
+    "notificationIncompletePunchBody": "{date} {time} 출근함 — 퇴근을 기록해 주세요",
+    "@notificationIncompletePunchBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "labelLoginClick": "탭하여 로그인",
+    "labelGuestMode": "게스트 모드",
+    "labelClickAvatarLogin": "로그인하여 데이터 동기화",
+    "labelDataEncryptionOn": "데이터 암호화 보호 활성화",
+    "labelUser": "사용자",
+    "labelNotLoggedIn": "미로그인",
+    "labelClockIn": "출근",
+    "labelClockOut": "퇴근",
+    "notificationClockInTitle": "좋은 아침! 출근 기록을 잊지 마세요",
+    "notificationClockInBody": "활기찬 하루를 시작하세요! 출퇴근 기록을 잊지 마세요!",
+    "notificationClockOutTitle": "수고하셨습니다! 퇴근 기록을 해주세요",
+    "notificationClockOutBody": "집에 가기 전에 퇴근 기록을 잊지 마세요!",
+    "notificationShiftClockInTitle": "「{shift}」출근 알림",
+    "@notificationShiftClockInTitle": {
+        "placeholders": {
+            "shift": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationShiftClockOutTitle": "「{shift}」퇴근 알림",
+    "@notificationShiftClockOutTitle": {
+        "placeholders": {
+            "shift": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationWorkHoursTitle": "근무 시간 기록 알림",
+    "notificationWorkHoursBody": "오늘도 근무 시간을 기록해 주세요",
+    "msgLogout": "로그아웃 완료",
+    "menuDeleteAccount": "계정 삭제",
+    "dialogDeleteAccountTitle": "계정 삭제",
+    "dialogDeleteAccountContent": "이 작업은 되돌릴 수 없습니다. 계정과 클라우드 백업 데이터가 영구적으로 삭제됩니다. 계속하시겠습니까？",
+    "msgDeleteAccountSuccess": "계정이 삭제되었습니다",
+    "msgDeleteAccountFailed": "삭제 실패：{error}",
+    "@msgDeleteAccountFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgDeleteAccountReauthRequired": "보안을 위해 로그아웃 후 다시 로그인하여 계정을 삭제해주세요",
+    "btnDeleteAccountConfirm": "삭제 확인",
+    "dialogLogoutTitle": "로그아웃 확인",
+    "dialogLogoutContent": "현재 계정에서 로그아웃하시겠습니까？",
+    "msgLoginRequired": "먼저 로그인해주세요",
+    "msgInviteShare": "EasySalary 앱을 사용하고 있습니다! 초대 코드 {inviteCode}를 입력하면 VIP 혜택을 받을 수 있습니다！",
+    "@msgInviteShare": {
+        "placeholders": {
+            "inviteCode": {}
+        }
+    },
+    "dialogInviteCodeTitle": "초대 코드 입력",
+    "inputInviteCodeHint": "친구의 초대 코드를 입력해주세요",
+    "msgInviteCodeSuccess": "초대 코드 등록 완료！",
+    "msgInviteCodeFailed": "등록 실패, 코드를 확인하거나 이미 사용한 코드인지 확인해주세요",
+    "btnLogout": "로그아웃",
+    "btnLoginImmediately": "지금 로그인",
+    "menuVipStatus": "프리미엄 상태",
+    "labelActivated": "이용 중",
+    "labelNotActivated": "미가입",
+    "menuPro": "{appName} 프리미엄",
+    "proPaywallTitle": "프리미엄으로 업그레이드",
+    "proPaywallHeadline": "{appName} 프리미엄으로 업그레이드",
+    "proSaveBadge": "{percent}% 할인",
+    "@proSaveBadge": {"placeholders": {"percent": {"type": "int"}}},
+    "proYearlyPerMonthHint": "월 약 {price}",
+    "@proYearlyPerMonthHint": {"placeholders": {"price": {"type": "String"}}},
+    "proMonthlyBilledHint": "월 {price}",
+    "@proMonthlyBilledHint": {"placeholders": {"price": {"type": "String"}}},
+    "proLinkTerms": "이용약관",
+    "proLinkPrivacy": "개인정보 처리방침",
+    "proPaywallSubtitle": "자동 백업, 클라우드 복원, 보고서 내보내기.",
+    "proFeatureAi": "AI 어시스턴트 일일 이용 한도 상향",
+    "proFeatureBackup": "데이터를 클라우드에 자동 백업",
+    "proFeatureRestore": "클라우드에서 데이터 복원",
+    "proFeatureExport": "근무·급여 보고서 내보내기",
+    "proSubscribeMonthly": "월간 구독",
+    "proSubscribeYearly": "연간 구독",
+    "proSubscribeLifetime": "평생 이용",
+    "proManageSubscription": "구독 관리",
+    "proLifetimeOwnedCta": "완료",
+    "proActiveHeadline": "프리미엄을 이용 중입니다",
+    "proActiveLead": "아래 기능을 사용할 수 있습니다. 해지 또는 요금제 변경은 {store} 설정에서 하세요.",
+    "proActiveLeadLifetime": "프리미엄을 평생 구매하셨습니다. 아래 기능을 계속 사용할 수 있습니다.",
+    "proBenefitsTitle": "프리미엄 혜택",
+    "proPlansTitle": "요금제 선택",
+    "proUpgradeCta": "지금 업그레이드",
+    "proRestorePurchases": "구매 복원",
+    "proRestoreSuccess": "프리미엄이 복원되었습니다",
+    "proRestoreNothing": "복원할 구매 내역이 없습니다",
+    "proPurchaseSuccess": "프리미엄이 활성화되었습니다",
+    "proPurchaseFailed": "구매에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+    "proOfferingsUnavailable": "구독 상품을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "proNotConfigured": "일시적으로 구매할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+    "proLegalNote": "결제는 {store}를 통해 이루어지며 자동 갱신됩니다. {store} 설정에서 언제든 해지할 수 있습니다.",
+    "proAiQuotaExceeded": "오늘의 AI 이용 한도에 도달했습니다. 프리미엄으로 업그레이드하면 일일 한도가 늘어납니다.",
+    "proAutoBackupNeedsPro": "자동 백업은 프리미엄 기능입니다. 「지금 백업」은 계속 무료로 이용할 수 있습니다.",
+    "proCloudRestoreNeedsPro": "클라우드 복원은 프리미엄 기능입니다.",
+    "proBadgeLabel": "프리미엄",
+    "exportFormatCsv": "CSV",
+    "exportFormatPdf": "PDF 보고서",
+    "exportPdfTitle": "근무 보고서",
+    "menuAutoBackup": "자동 백업",
+    "msgLoginRequiredBackup": "먼저 계정에 로그인해주세요",
+    "menuBackupNow": "지금 백업",
+    "labelUnsyncedItems": "{count}건 백업 대기 중",
+    "@labelUnsyncedItems": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "labelAllBackedUp": "모두 백업 완료",
+    "menuRestoreFromCloud": "클라우드에서 복원",
+    "dialogSyncCloudTitle": "클라우드 데이터 동기화",
+    "dialogSyncCloudDesc": "시스템이 여러 기기의 기록을 자동으로 통합하여 최신 상태로 유지합니다. 현재 로컬 수정 내용은 보존되며 덮어쓰지 않습니다.",
+    "labelSyncProgress": "동기화 진행률",
+    "msgSyncCompleted": "동기화 완료",
+    "msgSyncCompletedWithCounts": "{workRecords}건의 근무 기록이 복원되었습니다.",
+    "@msgSyncCompletedWithCounts": {
+        "placeholders": {
+            "workRecords": {}
+        }
+    },
+    "msgSyncFailed": "동기화 실패：{error}",
+    "@msgSyncFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "btnSyncNow": "지금 동기화",
+    "msgLoginRequiredBackupNow": "데이터 백업을 위해 먼저 로그인해주세요",
+    "menuInvite": "친구 초대 ({count}명 초대됨)",
+    "@menuInvite": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "menuInviteSubtitle": "신규 사용자 초대 시 양쪽 모두 VIP 기간 획득",
+    "menuInputInviteCode": "초대 코드 입력",
+    "menuSettings": "설정",
+    "menuAbout": "앱 정보",
+    "menuShareApp": "앱 공유",
+    "msgShareApp": "요즘 EasySalary로 근무시간이랑 급여 계산하는데 진짜 편해졌어! 연장수당이랑 월급이 바로 나와. 너도 한번 써봐~",
+    "menuFeedback": "의견 보내기",
+    "menuRateApp": "평가하기 ⭐⭐⭐⭐⭐",
+    "export_header_shift": "교대 근무",
+    "export_header_normal_wage": "정상 임금",
+    "export_header_leave_deduction": "휴가 공제 금액",
+    "export_header_leave_duration_hours": "휴가 시간(시간)",
+    "export_header_work_day_type": "근무일 유형",
+    "export_header_is_emergency": "긴급 출근 여부",
+    "export_header_late_night_duration": "야간 근무 시간(시간)",
+    "export_header_late_night_wage": "야간 수당",
+    "export_dialog_select_fields": "내보낼 항목 선택",
+    "export_dialog_section_basic": "기본 항목",
+    "export_dialog_section_income": "수입 관련",
+    "export_dialog_section_leave": "휴가 및 유형",
+    "export_error_file_not_exists": "파일이 존재하지 않습니다",
+    "export_error_cannot_open_file": "파일을 열 수 없습니다：{msg}",
+    "@export_error_cannot_open_file": {
+        "placeholders": {
+            "msg": {}
+        }
+    },
+    "export_error_share_failed": "공유 실패",
+    "export_confirm_delete_title": "삭제 확인",
+    "export_confirm_delete_content": "이 내보내기 파일을 삭제하시겠습니까？\n{fileName}",
+    "@export_confirm_delete_content": {
+        "placeholders": {
+            "fileName": {}
+        }
+    },
+    "export_button_delete": "삭제",
+    "export_error_select_one_field": "최소 하나의 항목을 선택해야 합니다",
+    "export_history_prev_cycle": "이전 주기",
+    "export_history_next_cycle": "다음 주기",
+    "export_history_title": "내보내기 기록",
+    "export_button_share": "공유",
+    "labelDeviceId": "Device ID: {deviceId}",
+    "@labelDeviceId": {
+        "placeholders": {
+            "deviceId": {}
+        }
+    },
+    "reminderBefore5Min": "출근 5분 전",
+    "reminderBefore10Min": "출근 10분 전",
+    "reminderBefore15Min": "출근 15분 전",
+    "reminderBefore30Min": "출근 30분 전",
+    "reminderBefore1Hour": "출근 1시간 전",
+    "reminderAfter5Min": "퇴근 5분 후",
+    "reminderAfter10Min": "퇴근 10분 후",
+    "reminderAfter15Min": "퇴근 15분 후",
+    "reminderAfter30Min": "퇴근 30분 후",
+    "reminderAfter1Hour": "퇴근 1시간 후",
+    "reminderAtClockOutTime": "퇴근 시간",
+    "dialogSelectReminderTime": "알림 시간 선택",
+    "dialogSelectClockInTime": "출근 시간 선택",
+    "dialogSelectClockOutTime": "퇴근 시간 선택",
+    "labelClockInTime": "출근 시간",
+    "labelClockOutTime": "퇴근 시간",
+    "labelReminderTime": "알림 시간",
+    "msgUrlLaunchFailed": "링크를 열 수 없습니다: {url}",
+    "@msgUrlLaunchFailed": {
+        "placeholders": {
+            "url": {}
+        }
+    },
+    "msgCheckingUpdate": "업데이트 확인 중...",
+    "menuCheckUpdate": "업데이트 확인",
+    "dialogCheckUpdateTitle": "업데이트 확인",
+    "msgAppIsLatest": "현재 최신 버전입니다",
+    "appBarTitleAbout": "회사 소개",
+    "menuTerms": "이용약관",
+    "menuPrivacy": "개인정보처리방침",
+    "menuContact": "개발자 문의",
+    "dialogAddHourlyWageTitle": "근무 추가",
+    "dialogEditHourlyWageTitle": "근무 정보 수정",
+    "labelJobName": "근무지 이름",
+    "hintJobName": "근무지 이름을 입력해주세요",
+    "labelHourlyWage": "시급",
+    "emptyHourlyWageJobs": "등록된 근무지가 없습니다. 탭하여 추가하세요",
+    "hourlyJobReorderHint": "길게 눌러 드래그하면 순서를 바꿀 수 있어요",
+    "btnAdd": "추가",
+    "labelAgreedHourlyWage": "약정 시급",
+    "labelWageModeHourly": "시급",
+    "labelWageModeDaily": "일급",
+    "labelDailyWage": "일급",
+    "labelStandardHoursPerDay": "1일 소정근로시간",
+    "hintStandardHoursPerDay": "1일 소정근로시간을 입력해 주세요",
+    "labelDerivedHourlyWage": "시급 환산",
+    "btnFullAttendance": "하루치",
+    "hintDailyWage": "일급을 입력해 주세요",
+    "hintAgreedHourlyWage": "약정 시급을 입력해주세요",
+    "labelHasAllowance": "추가 수당",
+    "labelAllowanceAmount": "기타 수당",
+    "hintAllowanceAmount": "수당 금액을 입력해주세요",
+    "labelNormalWorkingHours": "월평균 소정근로시간",
+    "hintNormalWorkingHours": "소정근로시간을 입력해주세요",
+    "labelOvertimeBaseHourlyWage": "초과근무 기준 시급",
+    "labelYes": "예",
+    "labelNo": "아니요",
+    "suffixHourlySalary": "원/시",
+    "dialogSetAttendanceDayTitle": "출근 시작일 설정",
+    "dialogSetAttendanceDayDesc": "급여 주기는 매월 해당 날짜부터 계산됩니다",
+    "hintInputAttendanceDay": "날짜 입력 (1-31)",
+    "suffixDay": "일",
+    "dialogSetWorkDaysTitle": "근무일 설정",
+    "sectionCurrentWorkSystem": "현재 근무 제도",
+    "sectionRelatedSettings": "관련 설정",
+    "settingSalarySettings": "급여 설정",
+    "labelBaseSalary": "기본급：{salary}원/월",
+    "@labelBaseSalary": {
+        "placeholders": {
+            "salary": {}
+        }
+    },
+    "labelOvertimeHourlySalary": "초과근무/시급",
+    "settingAttendanceCycle": "정산 주기",
+    "payPeriodSettingsTitle": "정산 주기",
+    "payPeriodSettingsPageTitle": "정산 주기 설정",
+    "payPeriodSalaryCycleTitle": "급여 정산 주기",
+    "payPeriodSalaryCycleDesc": "기본급·수당·공제·출근 일수는 이 주기로 집계합니다",
+    "payPeriodOvertimeCycleTitle": "초과근무 수당 정산 주기",
+    "payPeriodOvertimeCycleDesc": "초과근무 시간·수당은 이 주기로 집계합니다(급여 주기와 다를 수 있습니다)",
+    "payPeriodTypeWeekly": "매주",
+    "payPeriodTypeBiweekly": "2주마다",
+    "payPeriodTypeSemiMonthly": "반월",
+    "payPeriodTypeMonthly": "매월",
+    "payPeriodWeekStartLabel": "급여 주기 시작일",
+    "payPeriodBiweeklyAnchorHint": "이 날짜부터 14일마다 정산",
+    "payPeriodSemiMonthlyDesc": "1–15일 / 16일–월말",
+    "payPeriodPickBiweeklyAnchor": "시작일 선택",
+    "payPeriodPreviewCurrent": "급여 주기: {range}",
+    "@payPeriodPreviewCurrent": {"placeholders": {"range": {}}},
+    "payPeriodSummaryWeekly": "매주·{weekday} 시작",
+    "@payPeriodSummaryWeekly": {"placeholders": {"weekday": {}}},
+    "payPeriodSummaryBiweekly": "2주마다 {range}",
+    "@payPeriodSummaryBiweekly": {"placeholders": {"range": {}}},
+    "overtimePayPeriodSplitTitle": "초과근무 수당 정산 주기",
+    "overtimePayPeriodSplitDesc": "초과근무 수당은 급여 주기와 별도로 설정할 수 있습니다",
+    "overtimePayPeriodStartDesc": "매월 시작일",
+    "overtimePayPeriodPreview": "초과근무 수당 주기: {range}",
+    "@overtimePayPeriodPreview": {"placeholders": {"range": {}}},
+    "overtimePayPeriodStatsHint": "초과근무 수당 주기: {range}",
+    "@overtimePayPeriodStatsHint": {"placeholders": {"range": {}}},
+    "overtimePayPeriodModeSame": "급여 주기와 동일",
+    "overtimePayPeriodModePrevious": "이전 주기",
+    "overtimePayPeriodModeNext": "다음 주기",
+    "overtimePayPeriodModeCustom": "사용자 지정(매월 특정일부터)",
+    "overtimePayPeriodPreviewSalary": "급여 주기: {range}",
+    "@overtimePayPeriodPreviewSalary": {"placeholders": {"range": {}}},
+    "overtimePayPeriodPreviewOvertime": "초과근무 수당 주기: {range}",
+    "@overtimePayPeriodPreviewOvertime": {"placeholders": {"range": {}}},
+    "labelAttendanceCycleCustom": "{startDay}일~다음달 {endDay}일",
+    "@labelAttendanceCycleCustom": {
+        "placeholders": {
+            "startDay": {},
+            "endDay": {}
+        }
+    },
+    "labelAttendanceCycleDefault": "1일~말일",
+    "labelAttendanceCyclePickerDefault": "매월 1일~말일",
+    "labelAttendanceCyclePickerOption": "매월 {startDay}일~다음달 {endDay}일",
+    "@labelAttendanceCyclePickerOption": {
+        "placeholders": {
+            "startDay": {},
+            "endDay": {}
+        }
+    },
+    "settingMonthlyStandardHours": "월 소정근로시간",
+    "settingWorkDays": "근무일 설정",
+    "workSystemOvertime": "간편 초과근무 기록",
+    "workSystemHourly": "시급 또는 일급",
+    "workSystemComprehensive": "전체 기록",
+    "workSystemMonthlyThreshold": "선택적 근로시간제",
+    "appBarTitleWorkSystem": "근무 제도",
+    "weekdayMon": "월요일",
+    "weekdayTue": "화요일",
+    "weekdayWed": "수요일",
+    "weekdayThu": "목요일",
+    "weekdayFri": "금요일",
+    "weekdaySat": "토요일",
+    "weekdaySun": "일요일",
+    "appBarTitleSalarySettings": "급여 설정",
+    "labelMonthlySalary": "월급",
+    "labelSalaryEffectiveDate": "적용 시작일",
+    "appBarTitleSalaryHistory": "급여 이력",
+    "msgSalaryHistoryEmpty": "급여 이력이 없습니다. 급여 설정을 저장하면 여기에 표시됩니다.",
+    "dialogDeleteSalaryHistoryContent": "삭제하면 해당 적용일이 기본급 계산에 더 이상 사용되지 않습니다. 삭제할까요?",
+    "hintVoidLaterSalaryHistory": "저장하면 이번 적용일보다 늦은 급여 이력은 무효가 되며, 기본 월급은 이번 설정을 따릅니다.\n출퇴근·근무시간 기록에는 영향이 없습니다.",
+    "labelSalaryHistoryCurrent": "현재 적용",
+    "labelSalaryHistoryVoided": "더 이상 적용 안 됨",
+    "btnChangeJob": "직장 변경",
+    "appBarTitleNewJobSalarySettings": "새 직장 급여 설정",
+    "dialogChangeJobTitle": "직장 변경",
+    "dialogChangeJobContent": "새 직장 설정 화면으로 이동해 회사명과 급여를 다시 입력하세요. 이전 직장의 출퇴근·이력은 유지되며, 급여 이력에 새 직장으로 기록됩니다.",
+    "labelHourlySalary": "시급",
+    "labelDeduction": "공제",
+    "sectionOvertimeSettings": "초과근무 급여 설정",
+    "labelOvertimeMultiplier": "초과근무 배율：",
+    "dialogConfirmSaveTitle": "저장 확인",
+    "btnSave": "저장",
+    "btnSaveChanges": "수정 저장",
+    "msgSaveSuccess": "저장 완료",
+    "overtimeNormal": "평일 초과근무",
+    "overtimeWeekend": "주말 초과근무",
+    "overtimeHoliday": "공휴일 초과근무",
+    "actionAdd": "추가",
+    "titleHourlyWage": "시급",
+    "hintInputName": "이름을 입력해주세요",
+    "hintInputRate": "금액을 입력해주세요",
+    "overtimeNight": "야간 근무",
+    "overtimeOther": "기타 초과근무",
+    "labelNormal": "평일",
+    "labelWeekend": "주말",
+    "labelHoliday": "공휴일",
+    "labelWeekday": "평일",
+    "labelRestDay": "휴무일",
+    "labelHolidayDay": "공휴일",
+    "labelStatutoryHoliday": "주휴일",
+    "labelWorkDayType": "근무일 종류",
+    "labelNight": "야간",
+    "labelOther": "기타",
+    "suffixMultiplier": "배",
+    "currencySymbol": "₩",
+    "suffixHourlyRate": "₩/h",
+    "tabOvertimeStats": "초과근무 통계",
+    "tabMonthlySalary": "급여 명세",
+    "labelOvertimeIncome": "초과근무 수당",
+    "labelOvertimeDays": "초과근무 일수",
+    "labelOvertimeDuration": "초과근무 시간",
+    "labelOvertimeDurationDist": "초과근무 시간 분포",
+    "labelSummary": "요약",
+    "labelOvertimeOverview": "초과근무 개요",
+    "overtimeOverviewByDayType": "날짜 유형별",
+    "overtimeOverviewByRate": "배율별",
+    "labelNoOvertimeData": "이번 주기에 초과근무 데이터가 없습니다",
+    "labelOvertimeIncomeAnalysis": "초과근무 수당 분석",
+    "labelNoData": "데이터 없음",
+    "labelBasicItems": "기본 항목",
+    "labelBasicSalary": "기본급",
+    "labelOvertimeSalary": "초과근무 급여",
+    "labelSubsidyItems": "수당 항목",
+    "btnManageSubsidies": "수당 관리",
+    "labelDeductionItems": "공제 항목",
+    "btnManageDeductions": "공제 관리",
+    "labelNetIncomeMonthly": "이번 달 실수령액 (원)",
+    "labelTotalIncome": "총 수입",
+    "labelTotalDeduction": "공제 항목：",
+    "btnImportLastMonthConfig": "이전 주기 설정 가져오기",
+    "msgImportLastMonthNoData": "이전 주기 설정 데이터가 없습니다",
+    "msgImportLastMonthSuccess": "{count}개 항목 가져오기 완료",
+    "@msgImportLastMonthSuccess": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "msgImportLastMonthPartial": "{imported}개 항목 가져오기, {skipped}개 항목은 이미 존재하여 건너뜀",
+    "@msgImportLastMonthPartial": {
+        "placeholders": {
+            "imported": {
+                "type": "int"
+            },
+            "skipped": {
+                "type": "int"
+            }
+        }
+    },
+    "msgImportLastMonthAllExists": "모든 항목이 이미 존재합니다. 가져오기가 필요하지 않습니다",
+    "msgImportLastMonthFailed": "가져오기 실패：{error}",
+    "@msgImportLastMonthFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelPayableAmount": "지급 금액：",
+    "labelHourlyWorkIncome": "시급 급여",
+    "btnDeletePermanent": "완전 삭제",
+    "dialogEditTitle": "편집 - {name}",
+    "@dialogEditTitle": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "labelItemName": "항목명",
+    "btnDeleteItem": "이 항목 삭제",
+    "dialogAddTitle": "{title} 항목 추가",
+    "@dialogAddTitle": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "btnCustomAdd": "{title} 항목 직접 추가",
+    "@btnCustomAdd": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "tooltipBack": "뒤로",
+    "labelWelcomeBack": "돌아오신 것을 환영합니다",
+    "labelLoginMethod": "계정 로그인 방법을 선택하세요",
+    "btnLoginGoogle": "Google로 계속하기",
+    "btnLoginApple": "Apple로 계속하기",
+    "btnLoginEmail": "이메일로 로그인/회원가입",
+    "titleCreateAccount": "계정 만들기",
+    "titleEmailLogin": "이메일 로그인",
+    "labelEmail": "이메일 주소",
+    "hintEmail": "name@example.com",
+    "labelPassword": "비밀번호",
+    "btnSignUp": "회원가입",
+    "btnLoginAction": "로그인",
+    "labelHasAccount": "이미 계정이 있으신가요？ ",
+    "labelNoAccount": "계정이 없으신가요？ ",
+    "btnGoSignUp": "회원가입하기",
+    "msgInputEmailPassword": "이메일과 비밀번호를 입력해주세요",
+    "titleEmailRegistered": "이미 등록된 이메일",
+    "contentEmailRegistered": "이 이메일은 이미 등록되어 있습니다.\n\nGoogle 또는 Apple로 이전에 로그인하셨다면 해당 버튼을 사용하세요.\n\n이메일 계정이라면 바로 로그인하세요.",
+    "btnGoEmailLogin": "이메일로 로그인하기",
+    "msgWeakPassword": "비밀번호가 너무 약합니다. 더 강한 비밀번호를 사용해주세요",
+    "btnForgotPassword": "비밀번호를 잊으셨나요？",
+    "titleForgotPassword": "비밀번호 찾기",
+    "titleEmailSent": "이메일을 확인해주세요",
+    "btnResetPassword": "비밀번호 재설정",
+    "msgForgotPasswordHint": "이메일 주소를 입력하면 비밀번호 재설정 링크를 보내드립니다",
+    "msgPasswordResetSent": "비밀번호 재설정 이메일이 발송되었습니다. 이메일을 확인해주세요",
+    "msgEnterEmailToReset": "이메일 주소를 먼저 입력해주세요",
+    "msgInvalidEmail": "이메일 형식이 올바르지 않습니다",
+    "msgLoginError": "계정 또는 비밀번호가 올바르지 않습니다.\n힌트: Google/Apple로 로그인하셨다면 해당 버튼을 사용해주세요.",
+    "msgUserNotFound": "이 이메일은 아직 등록되지 않았습니다. 먼저 회원가입해주세요",
+    "msgWrongPassword": "비밀번호가 올바르지 않습니다. 다시 입력해주세요",
+    "msgTooManyRequests": "요청이 너무 많습니다. 잠시 후 다시 시도해주세요",
+    "msgUserDisabled": "이 계정은 비활성화되었습니다",
+    "msgLoggingInPleaseWait": "로그인 중, 잠시만 기다려주세요...",
+    "msgOperationFailed": "작업 실패: {error}",
+    "@msgOperationFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelDurationOvertime": "초과근무 시간",
+    "labelDurationWork": "근무 시간",
+    "labelDurationComprehensive": "총 근무 시간",
+    "labelHourlyMultiplier": "시급 배율",
+    "btnConfirmOvertime": "초과근무 확인",
+    "btnConfirmHourly": "근무 확인",
+    "btnConfirmComprehensive": "근무 시간 확인",
+    "titleCustomMultiplier": "{label} 직접 입력",
+    "@titleCustomMultiplier": {
+        "placeholders": {
+            "label": {}
+        }
+    },
+    "hintMultiplier": "예: 1.25, 2.5...",
+    "labelStartTime": "시작 시간",
+    "labelEndTime": "종료 시간",
+    "labelRemark": "메모",
+    "labelTip": "팁",
+    "dialogSubtitleTip": "팁 입력 표시",
+    "hintEnterTip": "팁 금액 입력",
+    "labelClickToEdit": "탭하여 수정",
+    "labelHourlySalaryValue": "시급: {value}",
+    "@labelHourlySalaryValue": {
+        "placeholders": {
+            "value": {}
+        }
+    },
+    "hintRemark": "메모를 입력해주세요...",
+    "labelDateColon": "날짜：",
+    "labelSettlementMultiplierColon": "정산 배율：",
+    "msgConfirmSave": "위 정보를 저장하시겠습니까？",
+    "titleConfirmModify": "수정 확인",
+    "labelOvertimeMultiplierSimple": "초과근무 배율",
+    "suffixHour": "시간",
+    "suffixMinute": "분",
+    "appBarTitleSwitchWorkSystem": "근무 제도 변경",
+    "dialogSwitchSystemTitle": "근무 제도 변경",
+    "msgSwitchSystemConfirm": "\"{title}\" 제도로 변경하시겠습니까? 변경 후 일부 계산 방식이 달라질 수 있습니다.",
+    "@msgSwitchSystemConfirm": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "msgSwitchSuccess": "\"{title}\" 제도로 변경되었습니다",
+    "@msgSwitchSuccess": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "labelSelected": "선택됨",
+    "separatorComma": "、",
+    "shiftMorning": "오전",
+    "shiftMid": "오후",
+    "shiftNight": "야간",
+    "shiftDay": "주간",
+    "shiftOvernight": "심야",
+    "shiftRest": "휴무",
+    "sectionLeave": "휴가",
+    "dialogTabOvertime": "초과근무 기록",
+    "dialogTabWorkHours": "근무 기록",
+    "leavePaid": "유급 휴가",
+    "leavePersonal": "개인 사유 휴가",
+    "leaveSick": "병가",
+    "leaveOther": "기타 휴가",
+    "leaveSpecial": "연차 휴가",
+    "leaveCompensatory": "대체휴가",
+    "labelLeaveManagement": "휴가·결근 관리",
+    "labelCompensatoryLeaveBalance": "잔여",
+    "labelCompensatoryLeaveConverted": "전환",
+    "labelCompensatoryLeaveUsed": "사용",
+    "labelCompensatoryLeaveRemainingShort": "잔여 {hours}시간",
+    "@labelCompensatoryLeaveRemainingShort": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelCompensatoryLeaveHoursValue": "{hours}시간",
+    "@labelCompensatoryLeaveHoursValue": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelCompensatoryConvertRecords": "전환 기록",
+    "labelCompensatoryUseRecords": "사용 기록",
+    "emptyCompensatoryConvertRecords": "전환 기록이 없습니다",
+    "emptyCompensatoryUseRecords": "사용 기록이 없습니다",
+    "btnConvertOvertimeToCompensatory": "연장근로에서 전환",
+    "titleConvertOvertimeToCompensatory": "연장근로 → 대체휴가",
+    "labelCompensatoryConvertMonth": "{year}년 {month}월",
+    "@labelCompensatoryConvertMonth": {
+        "placeholders": {
+            "year": {},
+            "month": {}
+        }
+    },
+    "emptyConvertibleOvertime": "이번 달 연장근로가 없습니다",
+    "labelConvertibleOvertimeHours": "전환 가능 {hours}시간",
+    "@labelConvertibleOvertimeHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "hintConvertCompensatoryHours": "시간 (최소 0.5)",
+    "msgCompensatoryConvertMinHalfHour": "전환 최소 단위는 0.5시간입니다",
+    "msgCompensatoryUseMinOneHour": "대체휴가는 최소 1시간입니다",
+    "msgCompensatoryConvertExceed": "전환 가능 시간을 초과했습니다",
+    "msgConfirmDeleteCompensatoryConvert": "이 전환을 삭제할까요? 잔여가 감소합니다.",
+    "msgConfirmDeductOvertimePayAfterConvert": "연장수당을 다시 계산할까요? 전환 후 남은 시간으로 계산합니다. 연장근로 시간은 변하지 않습니다.",
+    "labelCompensatoryConvertFromDate": "연장근로 {date}",
+    "@labelCompensatoryConvertFromDate": {
+        "placeholders": {
+            "date": {}
+        }
+    },
+    "labelSpecialLeaveQuota": "연간 부여 일수",
+    "hintSpecialLeaveQuotaDays": "일수를 입력하세요 (예: 7 또는 7.5)",
+    "labelSpecialLeaveYear": "{year}년",
+    "@labelSpecialLeaveYear": {
+        "placeholders": {
+            "year": {}
+        }
+    },
+    "labelSpecialLeaveUsed": "사용",
+    "labelSpecialLeaveRemaining": "잔여",
+    "labelSpecialLeaveRemainingShort": "잔여 {days}일",
+    "@labelSpecialLeaveRemainingShort": {
+        "placeholders": {
+            "days": {}
+        }
+    },
+    "labelSpecialLeaveDaysValue": "{days}일",
+    "@labelSpecialLeaveDaysValue": {
+        "placeholders": {
+            "days": {}
+        }
+    },
+    "labelSpecialLeaveRecords": "사용 기록",
+    "emptySpecialLeaveRecords": "연차 기록이 없습니다",
+    "msgSpecialLeaveMinHalfDay": "연차는 최소 0.5일(4시간) 단위입니다",
+    "actionEdit": "편집",
+    "actionDelete": "삭제",
+    "msgNoDataToday": "오늘 기록이 없습니다.",
+    "symbolColon": "：",
+    "hourlyWorkHoursWage": "{hours}시간 근무, 급여：",
+    "@hourlyWorkHoursWage": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "hourlyOvertimeHoursFee": "{hours}시간 초과근무, 수당：",
+    "@hourlyOvertimeHoursFee": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgConfirmSaveDeduction": "현재 공제 설정을 저장하시겠습니까？",
+    "dialogDeleteContentDeductionItem": "공제 항목 \"{name}\"을 삭제할까요? 삭제하면 목록에서 사라집니다.",
+    "@dialogDeleteContentDeductionItem": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "dialogDeleteContentAllowanceItem": "수당 \"{name}\"을 삭제할까요? 삭제하면 목록에서 사라집니다.",
+    "@dialogDeleteContentAllowanceItem": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "msgItemDeleted": "삭제했습니다",
+    "allowanceTierModeTitle": "지급 규칙",
+    "allowanceTierModeSingle": "조건 1개",
+    "allowanceTierModeLadder": "단계 조건 (가장 높은 단계만)",
+    "allowanceTierModeHint": "예: 2시간 50, 3시간 100. 당일 3시간이면 100만 지급(합산 없음).",
+    "allowanceTierAdd": "단계 추가",
+    "allowanceTierHoursLabel": "최소",
+    "allowanceTierAmountLabel": "금액",
+    "allowanceMsgInputValidTier": "각 단계의 시간과 금액을 모두 입력해 주세요",
+    "allowanceMsgDuplicateTierHours": "각 단계의 시간 조건은 겹칠 수 없습니다",
+    "allowanceTierDetailTitle": "{name} 상세",
+    "@allowanceTierDetailTitle": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "allowanceTierDetailEmpty": "이번 기간에 해당 날짜가 없습니다",
+    "allowanceTierDetailRow": "{hours}시간 ({threshold}시간 이상)",
+    "@allowanceTierDetailRow": {
+        "placeholders": {
+            "hours": {},
+            "threshold": {}
+        }
+    },
+    "allowanceTierDetailTotal": "합계",
+    "allowanceHourlyDetailSummary": "단가 {rate} × 합계 {hours}시간",
+    "@allowanceHourlyDetailSummary": {
+        "placeholders": {
+            "rate": {},
+            "hours": {}
+        }
+    },
+    "allowanceHourlyDetailNotMet": "합계 {hours}시간 (기준 {threshold}시간 미달)",
+    "@allowanceHourlyDetailNotMet": {
+        "placeholders": {
+            "hours": {},
+            "threshold": {}
+        }
+    },
+    "allowanceHourlyDetailDayHours": "{hours}시간",
+    "@allowanceHourlyDetailDayHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelDeductionAmount": "공제 금액",
+    "suffixYuan": "원",
+    "dialogTitleAddCustomItem": "직접 추가",
+    "hintEnterItemName": "항목명을 입력해주세요",
+    "hintEnterAmount": "금액을 입력해주세요",
+    "appBarTitleDeductionItems": "공제 항목",
+    "labelAmountMoney": "금액: ₩{amount}",
+    "@labelAmountMoney": {
+        "placeholders": {
+            "amount": {}
+        }
+    },
+    "btnAddCustomItem": "항목 직접 추가",
+    "monthJan": "1월",
+    "monthFeb": "2월",
+    "monthMar": "3월",
+    "monthApr": "4월",
+    "monthMay": "5월",
+    "monthJun": "6월",
+    "monthJul": "7월",
+    "monthAug": "8월",
+    "monthSep": "9월",
+    "monthOct": "10월",
+    "monthNov": "11월",
+    "monthDec": "12월",
+    "titleStandardHoursSetting": "표준 근무 시간 설정",
+    "actionSet": "설정",
+    "shortWeekdaySun": "일",
+    "shortWeekdayMon": "월",
+    "shortWeekdayTue": "화",
+    "shortWeekdayWed": "수",
+    "shortWeekdayThu": "목",
+    "shortWeekdayFri": "금",
+    "shortWeekdaySat": "토",
+    "titleSelectWorkSystem": "급여 및 근무 제도 설정",
+    "settingsWorkHourMode": "근무 제도",
+    "settingsSalaryRelated": "근무와 급여",
+    "labelWage": "급여",
+    "labelOvertimeWage": "초과근무 수당",
+    "labelTotalIncomeSimple": "총 수입",
+    "menuLanguage": "언어 설정",
+    "menuCountry": "국가/지역",
+    "areaTaiwan": "대만",
+    "areaJapan": "일본",
+    "areaKorea": "한국",
+    "areaHongkong": "홍콩",
+    "languageEn": "English",
+    "languageZh": "중국어(간체)",
+    "languageZhHant": "중국어(번체)",
+    "languageJa": "日本語",
+    "languageKo": "한국어",
+    "appBarTitleLanguage": "언어 설정",
+    "appBarTitleCountry": "국가/지역",
+    "appBarTitleExport": "데이터 내보내기",
+    "labelExportRange": "내보내기 범위",
+    "labelStartDate": "시작 날짜",
+    "labelEndDate": "종료 날짜",
+    "viewRangePickerTitle": "조회 기간 선택",
+    "viewRangeResetPayPeriod": "정산 주기로 돌아가기",
+    "viewRangeCustomHint": "임시 조회입니다. 수당·실수령액은 정산 주기 기준으로 확인하세요.",
+    "hintMidCycleMonthlySalary": "이번 정산 주기에는 {date}부터 새 월급 {salary}을(를) 적용합니다",
+    "@hintMidCycleMonthlySalary": {
+        "placeholders": {
+            "date": {},
+            "salary": {}
+        }
+    },
+    "msgExportSuccess": "내보내기 완료",
+    "msgNoDataToExport": "내보낼 데이터가 없습니다",
+    "btnSaveToLocal": "로컬에 저장",
+    "msgFileSaved": "파일이 저장되었습니다: {path}",
+    "@msgFileSaved": {
+        "placeholders": {
+            "path": {}
+        }
+    },
+    "calendarTotalHours": "총 근무 시간",
+    "calendarOvertimeHours": "초과근무 시간",
+    "calendarOvertimeIncome": "초과근무 수당",
+    "calendarOvertimeDetail": "초과근무 상세",
+    "calendarMonthHours": "이번 달 근무 시간",
+    "calendarMonthIncome": "이번 달 수입",
+    "calendarPeriodHoursWeekly": "이번 주 근무 시간",
+    "calendarPeriodHoursBiweekly": "2주 근무 시간",
+    "calendarPeriodHoursSemiMonthly": "반월 근무 시간",
+    "calendarPeriodIncomeWeekly": "이번 주 수입",
+    "calendarPeriodIncomeBiweekly": "2주 수입",
+    "calendarPeriodIncomeSemiMonthly": "반월 수입",
+    "labelNetIncomeWeekly": "이번 주 실수령액",
+    "labelNetIncomeBiweekly": "2주 실수령액",
+    "labelNetIncomeSemiMonthly": "반월 실수령액",
+    "btnViewDetail": "상세 보기",
+    "calendarShortRest": "휴",
+    "labelLeaveShort": "휴",
+    "labelPartTime": "아르바이트",
+    "formatHoursMinutes": "{h}시간 {m}분",
+    "@formatHoursMinutes": {
+        "placeholders": {
+            "h": {},
+            "m": {}
+        }
+    },
+    "formatHoursOnly": "{h}시간",
+    "@formatHoursOnly": {
+        "placeholders": {
+            "h": {}
+        }
+    },
+    "formatZeroHours": "0시간 0분",
+    "btnAddRecordShort": "기록 추가",
+    "dialogSelectShift": "교대 근무 선택",
+    "labelIncome": "수입",
+    "labelIncomeDetail": "수입 상세",
+    "btnReset": "초기화",
+    "hintClickToSelect": "탭하여 선택",
+    "allowanceSaveSuccess": "저장 완료",
+    "allowanceTitleEdit": "{item} 편집",
+    "@allowanceTitleEdit": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowancePayoutTypeAllowance": "지급 방식",
+    "allowancePayoutTypeDeduction": "공제 방식",
+    "allowanceMonthly": "월별",
+    "allowanceDaily": "일별",
+    "allowanceHourly": "시간별",
+    "allowancePayoutHintMonthly": "매월 고정 금액. 최소 출근 일수를 조건으로 둘 수 있습니다.",
+    "allowancePayoutHintDaily": "일당 지급. 지역 일 유형과 시간 조건을 둘 수 있습니다.",
+    "allowancePayoutHintHourly": "단가 × 집계 시간. 최소 시간을 조건으로 둘 수 있습니다.",
+    "allowancePayoutHintDeductionMonthly": "매월 공제. 고정 금액 또는 비율로 계산합니다.",
+    "allowancePayoutHintDeductionDaily": "일 공제. 일수는 자동 또는 수동입니다.",
+    "allowanceSuffixMonthly": "원/월",
+    "allowanceSuffixDaily": "원/일",
+    "allowanceSuffixHourly": "원/시간",
+    "allowanceHoursSource": "집계 시간",
+    "allowanceHoursOvertime": "연장 근무 시간",
+    "allowanceHoursLateNight": "야간 근무 시간",
+    "allowanceHoursTotal": "근무 시간",
+    "allowanceHoursCustom": "사용자 지정",
+    "allowanceHoursTitle": "시간 수",
+    "allowanceHintHours": "시간 입력",
+    "allowanceUnitHour": "시간",
+    "allowanceMsgInputValidHours": "유효한 시간을 입력하세요",
+    "allowanceConditionTitle": "지급 조건",
+    "allowanceConditionNone": "조건 없음 — 항상 지급",
+    "allowanceConditionEnabled": "조건 충족 시 지급",
+    "allowanceConditionMonthlyEnabled": "출근 일수가 충분할 때만 지급",
+    "allowanceConditionMonthlyLeaveDeduct": "Deduct from amount by leave type",
+    "allowanceConditionMonthlyLeaveDeductHint": "Same leave type on the same day deducts once; never below 0. Leave blank to skip that type.",
+    "allowanceLeaveDeductAmountHint": "Deduct amount",
+    "allowanceMsgInputLeaveDeductRule": "Set a deduct amount for at least one leave type",
+    "allowanceConditionDailyEnabled": "조건을 충족한 날에만 일당 지급",
+    "allowanceConditionHourlyEnabled": "시간이 기준 이상일 때만 지급",
+    "allowanceConditionHoursSource": "집계 시간",
+    "allowanceConditionThreshold": "하루 최소",
+    "allowanceConditionDailyThreshold": "일일 달성",
+    "allowanceConditionMinDays": "출근",
+    "allowanceConditionMinDaysHint": "출근 기록이 있는 날을 1일로 셉니다(휴가 제외). 미달이면 이번 달 이 항목은 0입니다.",
+    "allowanceConditionDayType": "적용 날짜 유형",
+    "allowanceConditionDayTypeHint": "평일만이면 「평일」을 선택하세요.",
+    "allowanceConditionDayTypeAll": "모든 유형",
+    "allowanceMsgInputValidThreshold": "유효한 시간 조건을 입력하세요",
+    "allowanceMsgInputValidMinDays": "유효한 일수를 입력하세요",
+    "allowanceAutoDays": "{item} 일수 자동 조회",
+    "@allowanceAutoDays": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowanceHintAmount": "금액을 입력해주세요",
+    "allowanceDaysTitle": "{item} 일수",
+    "@allowanceDaysTitle": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowanceHintDays": "일수를 입력해주세요",
+    "allowanceUnitDay": "일",
+    "allowanceCalcMode": "계산 방식",
+    "allowanceCalcFixed": "고정 금액",
+    "allowanceCalcPercent": "비율",
+    "allowancePercentLabel": "공제 비율",
+    "allowanceHintPercent": "비율 입력",
+    "allowanceSuffixPercent": "%",
+    "allowancePercentBase": "계산 기준",
+    "allowanceBaseBasicSalary": "기본급",
+    "allowanceBasePayable": "지급 총액",
+    "allowanceBaseCustom": "사용자 지정",
+    "allowanceMsgInputValidPercent": "유효한 비율을 입력하세요",
+    "shiftManagementTitle": "교대 근무 관리",
+    "shiftAddTitle": "교대 근무 추가",
+    "shiftAddHint": "예: 오전A / 오후B",
+    "shiftMaxShifts": "최대 6개의 교대 근무만 선택할 수 있습니다",
+    "shiftNameEmpty": "교대 근무 이름을 입력해주세요",
+    "shiftNameExists": "이미 존재하는 교대 근무입니다",
+    "shiftDefaultTimeTitle": "기본 출퇴근 시간",
+    "shiftDefaultTimeHint": "교대 선택 시 자동 입력되고 근무 시간을 계산합니다(선택)",
+    "shiftClearDefaultTime": "시간 지우기",
+    "shiftSetDefaultTime": "눌러서 출퇴근 시간 설정",
+    "overtimeTypeShort": "초과근무",
+    "attendanceTitle": "출퇴근 기록 설정",
+    "attendanceAutoCalc": "퇴근 기록 시 근무 시간 자동 계산",
+    "attendanceRest4to8": "4~8시간 휴식 시간",
+    "attendanceRestOver8": "8시간 초과 휴식 시간",
+    "attendanceRestNoDeduct": "휴식 시간 공제 없음",
+    "breakDeductionTitle": "휴식 규칙",
+    "breakDeductionCustomRules": "사용자 지정 휴식 규칙",
+    "breakDeductionWorkFull": "근무",
+    "breakDeductionDeduct": "공제",
+    "breakDeductionAddRule": "규칙 추가",
+    "breakDeductionHint": "출퇴근 시간으로 총 근무 시간을 계산할 때 각 「근무 X 시간」 기준에 도달하면 해당 분을 공제합니다(가장 높은 해당 규칙 적용). 회사 제도에 맞게 조정할 수 있습니다.",
+    "breakDeductionEditRule": "휴식 규칙 편집",
+    "breakDeductionInvalidRule": "유효한 시간(>0)과 분(≥0)을 입력하세요.",
+    "workScheduleTitle": "출퇴근 시간 및 알림",
+    "workScheduleFixedTimesSection": "출퇴근 시간",
+    "workScheduleFixedTimesHint": "평소 출·퇴근 시각을 설정합니다. 출퇴근 알림과 근무 시간 계산에 사용됩니다.",
+    "workScheduleReminderSection": "출퇴근 알림",
+    "workScheduleReminderHint": "출퇴근 시각에 알림을 받습니다. 「근무조별 출퇴근 알림」과 독립적으로 함께 켤 수 있습니다.",
+    "workScheduleNotSet": "미설정",
+    "workScheduleOvertimeSection": "초과근무 계산",
+    "workScheduleSummaryReminderOn": "알림 켜짐",
+    "workScheduleSummaryReminderOff": "알림 꺼짐",
+    "workScheduleOvertimeByEndTime": "퇴근 시간으로 초과근무 자동 계산",
+    "workScheduleOvertimeByEndTimeHint": "켜면 실제 퇴근이 위에서 설정한 퇴근 시간을 넘는 부분이 자동으로 초과근무로 계산됩니다.",
+    "attendanceWorkScheduleEntry": "고정 출퇴근 시간 및 알림",
+    "workScheduleNormalEndTime": "정상 퇴근 시간",
+    "workScheduleNormalEndTimeHint": "초과근무 시작 시점, 예: 17:00",
+    "workScheduleClockInOptional": "선택, 기록 사전 입력용",
+    "workScheduleDailyTimesHint": "실제 출퇴근 시간은 기록 창 또는 출퇴근 기록에서 입력하세요. 이 페이지에서는 설정하지 않습니다.",
+    "workScheduleSummaryOff": "총 근무시간으로 계산",
+    "workScheduleSummaryOn": "{time} 이후 초과근무",
+    "@workScheduleSummaryOn": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "attendanceRestDeduct30": "30분 공제",
+    "attendanceRestDeduct1h": "1시간 공제",
+    "attendanceClockInReminder": "출근 기록 알림",
+    "attendanceClockOutReminder": "퇴근 기록 알림",
+    "attendanceFixedReminderSection": "고정 출퇴근 알림",
+    "attendanceFixedReminderHint": "매일 같은 출퇴근 시간에 적합합니다. 「근무조별 출퇴근 알림」과 독립이며 함께 켤 수 있습니다.",
+    "attendanceShiftReminderSection": "근무조별 출퇴근 알림",
+    "attendanceShiftReminderHint": "교대 근무에 적합합니다. 근무조마다 요일과 시간을 따로 설정할 수 있습니다.",
+    "attendanceHoursCalcSection": "근무시간 계산",
+    "attendanceShortcutSection": "홈 화면 바로가기",
+    "attendanceShortcutHint": "바로가기를 추가하면 한 번 탭으로 출퇴근할 수 있습니다. 표시 이름은 상태에 따라 자동으로 바뀝니다.",
+    "attendanceShortcutIosHint": "iPhone에서는 두 가지 방법이 있습니다. 앱 아이콘을 길게 누르거나, 「단축어」에서 이 앱의 「출퇴근 기록」을 찾아 홈 화면에 추가하세요.",
+    "attendanceShortcutIosSectionHint": "iPhone에서는 두 가지 방법을 제공합니다. 하나만 쓰거나 둘 다 써도 됩니다.",
+    "attendanceShortcutIosSectionHintLongPressOnly": "이 iOS 버전에서는 앱 아이콘을 길게 눌러 출퇴근하는 방식만 사용할 수 있습니다.",
+    "attendanceShortcutIosLongPressTitle": "앱 아이콘 길게 누르기",
+    "attendanceShortcutIosMethod1Title": "방법 1: 앱 아이콘 길게 누르기",
+    "attendanceShortcutIosMethod1Body": "사용 설정 후 홈 화면의 {appName}를 길게 누르고 「출근 기록」또는 「퇴근 기록」을 탭하세요.",
+    "attendanceShortcutIosMethod2Title": "방법 2: 「단축어」→ 홈 화면에 추가",
+    "attendanceShortcutIosMethod2Body": "「단축어」앱에 {appName}의 「출퇴근 기록」이 자동으로 나타납니다. 길게 누르기 →「홈 화면에 추가」한 뒤, 탭 한 번으로 출근·다시 탭하면 퇴근합니다.",
+    "attendanceShortcutIosEnableQuickAction": "길게 누르기 출퇴근 사용",
+    "attendanceShortcutIosCreateHome": "「단축어」열어서 추가",
+    "attendanceShortcutIosGuideTitle": "홈 화면에 추가 (탭으로 출퇴근)",
+    "attendanceShortcutIosGuideSteps": "1. 「단축어」에서 이 앱의 「출퇴근 기록」을 찾으세요(출퇴근 전용 아이콘이 표시됩니다)\n2. 길게 누르기 →「홈 화면에 추가」\n3. 이름이 「출퇴근 기록」인지 확인한 뒤 추가하세요\n\n홈 화면이 앱 아이콘인 경우: 아래에서 출퇴근 아이콘을 사진에 저장한 뒤, 추가할 때 아이콘을 탭해 그 사진을 선택하세요.",
+    "attendanceShortcutIosCopyLink": "출퇴근 링크 복사",
+    "attendanceShortcutIosOpenShortcuts": "「단축어」열기",
+    "attendanceShortcutIosOpenShortcutsFailed": "「단축어」를 열 수 없습니다. 직접 열어 주세요.",
+    "attendanceShortcutIosShareIcon": "출퇴근 아이콘 저장",
+    "attendanceShortcutIosIconShared": "공유 메뉴에서 사진에 저장하세요",
+    "attendanceShortcutIosIconShareFailed": "출퇴근 아이콘을 저장하지 못했습니다",
+    "attendanceShortcutIosLinkCopied": "출퇴근 링크가 복사되었습니다",
+    "attendanceShortcutIosQuickActionEnabled": "길게 누르기 출퇴근이 켜졌습니다. 홈 화면 앱 아이콘을 길게 눌러 사용하세요.",
+    "attendanceShortcutIosQuickActionOn": "길게 누르기 출퇴근: 켜짐",
+    "attendanceShortcutIosQuickActionOff": "길게 누르기 출퇴근: 꺼짐",
+    "attendanceShortcutCreate": "바로가기 추가",
+    "attendanceShortcutUpdateLabel": "표시 이름 새로고침",
+    "attendanceShortcutPinned": "바로가기 추가됨",
+    "attendanceShortcutNotPinned": "아직 추가되지 않음",
+    "attendanceShortcutNotSupported": "이 기기에서는 지원되지 않습니다",
+    "attendanceShortcutPinRequested": "시스템 대화상자에서 추가를 확인하세요",
+    "attendanceShortcutPinFailed": "바로가기 추가 실패",
+    "attendanceShortcutCreated": "바로가기가 추가되었습니다",
+    "attendanceShortcutCurrentAction": "현재 표시: {action}",
+    "@attendanceShortcutCurrentAction": {
+        "placeholders": {
+            "action": {
+                "type": "String"
+            }
+        }
+    },
+    "attendanceShortcutLabelUpdated": "표시 이름이 업데이트되었습니다",
+    "shortcutLabelClockToggle": "출퇴근 기록",
+    "shortcutLabelClockIn": "출근 기록",
+    "shortcutLabelClockOut": "퇴근 기록",
+    "shortcutLongLabelClockIn": "탭하여 출근 기록",
+    "shortcutLongLabelClockOut": "탭하여 퇴근 기록",
+    "shortcutLabelDoneToday": "오늘 완료",
+    "shortcutLongLabelDoneToday": "오늘 출퇴근 완료",
+    "msgShortcutAlreadyDoneToday": "오늘 출퇴근이 모두 완료되었습니다",
+    "shiftReminderSettingsTitle": "근무조별 출퇴근 알림 설정",
+    "shiftReminderSettingsEntry": "근무조별 출퇴근 알림 설정",
+    "shiftReminderSettingsHint": "「고정 출퇴근 알림」과 독립입니다. 켜진 근무조마다 선택 요일의 평일에 14일 출퇴근 알림을 따로 예약합니다. 같은 날 여러 근무조가 있으면 각각 알림이 갑니다.",
+    "shiftReminderEnabled": "알림 사용",
+    "shiftReminderWeekdays": "요일",
+    "shiftReminderSummaryOff": "설정 안 함",
+    "shiftReminderSummaryNoWeekdays": "요일 선택",
+    "shiftReminderWeekdaySep": " ",
+    "shiftReminderRestHint": "휴식 근무조는 설정 불필요",
+    "attendanceWorkHoursReminder": "근무 시간 기록 알림",
+    "settingsAttendanceClockReminder": "출퇴근 기록 알림",
+    "attendanceWorkHoursReminderTime": "알림 시간",
+    "dialogSelectWorkHoursReminderTime": "근무 시간 기록 알림 시간 선택",
+    "settingsCoinSound": "기록 효과음",
+    "settingsWeekStart": "한 주의 시작",
+    "settingsWeekStartSunday": "일요일",
+    "settingsWeekStartMonday": "월요일",
+    "dialogSettingsTitle": "팝업 표시 설정",
+    "dialogSettingsHint": "홈 화면에서 근무 시간 추가 팝업의 「비휴가 모드」에서 각 항목의 표시 여부만 제어하며, 계산 로직에는 영향을 주지 않습니다.",
+    "dialogSubtitleWorkDayType": "팝업에서 「평일/휴무일/공휴일/주휴일」 선택 항목 표시 여부 제어",
+    "labelStartEndTime": "출퇴근 시간",
+    "dialogSubtitleStartEndTime": "팝업에서 「출근 시간」 및 「퇴근 시간」 선택 항목 표시 여부 제어",
+    "dialogSubtitleJobName": "팝업에서 「근무지 이름」 선택 항목 표시 여부 제어",
+    "dialogSubtitleShift": "팝업에서 「교대 근무」 선택 항목 표시 여부 제어 (오전/오후/야간/심야/휴식/주간)",
+    "dialogSubtitleDurationOvertime": "팝업에서 「초과근무 시간」 선택기 표시 여부 제어 (필수 항목)",
+    "dialogSubtitleDurationWork": "팝업에서 「근무 시간」 선택기 표시 여부 제어 (필수 항목)",
+    "dialogSubtitleOvertimeWage": "팝업에서 「초과근무 수당」 계산 결과 표시 여부 제어",
+    "dialogSubtitleRemark": "팝업에서 「메모」 입력 항목 표시 여부 제어",
+    "dialogSubtitleRequiredHours": "기본 근무 시간 설정 (기본값 8시간), 초과분은 자동으로 초과근무로 계산",
+    "labelCompanyName": "회사명",
+    "hintCompanyName": "회사명을 입력해주세요",
+    "msgSelectLeaveType": "휴가 종류를 선택해주세요",
+    "msgInputValidLeaveDuration": "올바른 휴가 시간을 입력해주세요",
+    "msgInputValidOvertimeWage": "유효한 초과근무 수당을 입력해주세요",
+    "msgInputWorkDuration": "근무 시간을 입력해주세요",
+    "labelLeaveType": "휴가 종류",
+    "labelLeaveDuration": "휴가 시간",
+    "labelLeaveDeductionAmount": "공제 금액",
+    "labelCalculationRule": "계산 규칙",
+    "labelFormula": "계산 공식",
+    "labelResult": "계산 결과",
+    "labelCustomAmount": "직접 입력",
+    "msgInputValidAmount": "올바른 금액을 입력해주세요",
+    "labelLeaveDeductionSettings": "휴가 급여 공제 설정",
+    "labelLeaveTypeDeductionSettings": "{type} 공제 설정",
+    "@labelLeaveTypeDeductionSettings": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelLeaveTypeDeductionMode": "{type} 공제 방식",
+    "@labelLeaveTypeDeductionMode": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelLeaveTypeDeductionRecords": "{type} 공제 기록",
+    "@labelLeaveTypeDeductionRecords": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelFormulaColon": "계산 공식：",
+    "labelDeductionAmountColon": "공제 금액：",
+    "suffixPerHour": "/시간",
+    "labelLeaveTypeDeductionAmount": "{type} 공제 금액",
+    "@labelLeaveTypeDeductionAmount": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "formulaLeaveDeduction": "{amount}/시간 × {hours}시간 = {total}",
+    "@formulaLeaveDeduction": {
+        "placeholders": {
+            "amount": {},
+            "hours": {},
+            "total": {}
+        }
+    },
+    "formulaLeaveDeductionPercent": "{mult}% × {salary} × {hours}시간 = {total}",
+    "@formulaLeaveDeductionPercent": {
+        "placeholders": {
+            "mult": {},
+            "salary": {},
+            "hours": {},
+            "total": {}
+        }
+    },
+    "labelWorkDuration": "근무 시간",
+    "labelRequiredHours": "소정 근무 시간",
+    "hintRequiredHoursSubtitle": "※ 휴식 시간 공제 후 「실제 근무 시간」을 입력해주세요 (일반적으로 8.0)",
+    "labelOvertimeFee": "초과근무 수당",
+    "hintInputAmount": "금액을 입력해주세요",
+    "msgAutoCalcFailed": "자동 계산 실패：{error}",
+    "@msgAutoCalcFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgComprehensiveHours": "전체 기록 {hours}",
+    "@msgComprehensiveHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "suffixHours": "시간",
+    "formatDateMW": "{month} {weekday}",
+    "@formatDateMW": {
+        "placeholders": {
+            "month": {},
+            "weekday": {}
+        }
+    },
+    "formatDateMDW": "{month}월 {day}일 {weekday}",
+    "@formatDateMDW": {
+        "placeholders": {
+            "month": {},
+            "day": {},
+            "weekday": {}
+        }
+    },
+    "workSystemFullTitle0": "간편 초과근무 기록 ｜ 월급제 전용",
+    "workSystemFullTitle1": "시급 또는 일급 ｜ 아르바이트용",
+    "workSystemFullTitle2": "전체 기록 모드 ｜ 근무시간 통합 관리",
+    "workSystemDescription0Tw": "평소에는 기록 없이 초과근무 시간만 입력. 1.34/1.67배 초과근무 수당 자동 계산.",
+    "workSystemDescription1Tw": "시급 또는 일급 지원. 근무 시간 기록 후 급여 및 초과근무 수당 자동 계산.",
+    "workSystemDescription2Tw": "근무 시간과 급여 정밀 계산. 총 근무 시간 또는 출퇴근 시간 기록, 법정공휴일 자동 판정 및 초과근무 계산.",
+    "workSystemDescription3Tw": "매월 고정 총 근무 시간 제도에 적합. 월말 자동 합산, 월 규정 시간 초과분 초과근무 수당 정산.",
+    "workSystemDescription0Jp": "초과근무 시간만 직접 입력. 매일 출퇴근 기록 없이 초과근무 수당 계산.",
+    "workSystemDescription1Jp": "시급 또는 일급 지원. 근무 시간을 입력하면 심야 수당 및 초과근무 수당 자동 계산.",
+    "workSystemDescription2Jp": "매일 근무 시간 기록. 일 8시간 또는 주 40시간 초과 초과근무 수당 일별 자동 합산.",
+    "workSystemDescription3Jp": "매일 초과근무 계산 없이, 월말에 법정 월 상한(예: 171.4시간) 초과분만 합산.",
+    "workSystemDescription0Ko": "초과근무 시간만 입력하면 연장근로(1.5배) 및 휴일근로(1.5~2.0배)를 자동으로 계산합니다.",
+    "workSystemDescription1Ko": "시급 또는 일급 지원. 근무 시간을 입력하면 야간수당 및 초과근무수당을 자동으로 계산합니다.",
+    "workSystemDescription2Ko": "매일 근무 시간을 기록하면 연장근로, 야간근로 및 휴일근로 수당을 자동으로 계산합니다.",
+    "workSystemDescription3Ko": "하루 8시간을 초과해도 연장근로를 계산하지 않으며, 월말에 월 소정근로시간 초과분만 계산합니다.",
+    "workSystemDescription0Th": "초과근무 시간만 기록. 태국 노동법에 따른 배율을 자동 계산합니다.",
+    "workSystemDescription1Th": "시급 또는 일급 지원. 근무 시간을 기록해 급여와 초과근무 수당을 계산합니다.",
+    "workSystemDescription2Th": "전체 근무 시간을 기록. 평일/주휴/공휴일로 구분해 초과근무를 계산합니다.",
+    "workSystemDescription0Contract": "{area} 연장근로 기록: 연장 시간만 입력. 계약 배율로 자동 계산.",
+    "@workSystemDescription0Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "workSystemDescription1Contract": "{area} 시급 또는 일급: 근무 시간 기록 후 계약 배율로 급여·연장근로 수당 자동 계산.",
+    "@workSystemDescription1Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "workSystemDescription2Contract": "{area} 종합 근무: 근무 시간 기록, 일 유형별 계약 배율로 연장근로 수당 계산.",
+    "@workSystemDescription2Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "contractRateSectionTitle": "연장근로 배율",
+    "contractRateSectionHint": "계약에 따라 연장근로 배율 설정(0 가능). {area}에는 법정 연장근로 산식이 없습니다.",
+    "@contractRateSectionHint": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "contractRateMultiplierUnit": "배",
+    "contractRateInputHint": "예: 1.5",
+    "contractRateWeekday": "평일 연장근로 배율",
+    "contractRateRestDay": "휴일 연장근로 배율",
+    "contractRateHoliday": "공휴일 연장근로 배율",
+    "contractNightPremiumEnable": "야간수당",
+    "contractRateNight": "야간수당 배율",
+    "contractNightWindowTitle": "야간 시간대",
+    "contractNightWindowHint": "이 시간대 근무에는 통상 임금 외에 야간수당을 더합니다. 시작이 종료보다 늦으면 자정을 넘깁니다(예: 22:00–05:00).",
+    "contractNightStart": "시작 시각",
+    "contractNightEnd": "종료 시각",
+    "contractLateNightFieldLabel": "야간 근무 시간",
+    "contractDayTypeWeekday": "평일",
+    "contractDayTypeRestDay": "휴일",
+    "contractDayTypeHoliday": "공휴일",
+    "contractOvertimeLabelWeekday": "평일 연장근로",
+    "contractOvertimeLabelRestDay": "휴일 연장근로",
+    "contractOvertimeLabelHoliday": "공휴일 연장근로",
+    "contractOvertimeLabelNight": "야간수당",
+    "contractHourlyRuleWeekday": "평일: 소정 시간 내 통상 임금; 초과분 × 시급 × 평일 배율",
+    "contractHourlyRuleRestDay": "휴일: 전 시간 × 시급 × 휴일 배율",
+    "contractHourlyRuleHoliday": "공휴일: 전 시간 × 시급 × 공휴일 배율",
+    "contractMonthlyRuleWeekday": "평일: 소정 시간은 월급에 포함; 초과분 × 시급 × 평일 배율",
+    "contractMonthlyRuleRestDay": "휴일: 전 시간 × 시급 × 휴일 배율",
+    "contractMonthlyRuleHoliday": "공휴일: 전 시간 × 시급 × 공휴일 배율",
+    "contractNightRule": "야간수당 = 야간 시간 × 시급 × 배율. 가산분만이며 통상 임금은 포함되지 않습니다. 예: 0.5 = 시간당 +0.5배.",
+    "contractRateNightHint": "예: 0.5(+0.5배)",
+    "contractHourlyAutoCalcHint": "월급 {monthly} ÷ {divisor} = 시급 {hourly}",
+    "@contractHourlyAutoCalcHint": {
+        "placeholders": {
+            "monthly": {},
+            "divisor": {},
+            "hourly": {}
+        }
+    },
+    "workSystemFullTitle3": "선택적 근로시간제 ｜ 월 정산",
+    "labelMonthlyStandardHours": "월 소정근로시간",
+    "hintMonthlyStandardHours": "월말 누적 근무시간이 이 값을 초과하면 초과분을 연장근로로 계산합니다.",
+    "hintMonthlyStandardHoursAuto": "기본값：{workDays}개 근무일 × 8시간 (주말 및 공휴일 제외)",
+    "@hintMonthlyStandardHoursAuto": {
+        "placeholders": {
+            "workDays": {
+                "type": "int"
+            }
+        }
+    },
+    "hintMonthlyStandardHoursGrid": "월을 선택하여 해당 월의 소정근로시간을 설정할 수 있습니다. 설정하지 않은 달은 근무일(주말 및 공휴일 제외) × 8시간으로 자동 계산됩니다.",
+    "onboardingSelectTitle": "급여 계산 방식을 선택해 주세요",
+    "onboardingSkipSetup": "나중에 설정하기",
+    "onboardingOptionTitle0": "월급제 (고정 근무시간)",
+    "onboardingOptionDesc0": "매일 8시간 근무, 주 5일(주말 휴무) 근무",
+    "onboardingOptionTitle1": "월급제 (교대 / 변형 근무시간)",
+    "onboardingOptionDesc1": "근무표가 고정되지 않으며, 하루 소정 근무시간이 8시간을 넘을 수 있습니다",
+    "onboardingOptionTitle2": "시급 또는 일급",
+    "onboardingOptionDesc2": "시급 또는 일급으로 일하며, 총 급여를 계산하고 싶은 분",
+    "onboardingOptionTitle3": "선택적 근로시간제",
+    "onboardingOptionDesc3": "매일 연장근로를 따로 계산하지 않고, 월말에 월 소정근로시간 초과분을 합산합니다",
+    "onboarding2Title": "무엇을 기록하시겠습니까?",
+    "onboarding2OptionTitle0": "「초과근무 시간」만 기록하고 싶습니다",
+    "onboarding2OptionDesc0": "매일 출퇴근 기록이 필요 없고, 추가 수당만 빠르게 계산하려는 분에게 적합합니다.",
+    "onboarding2OptionTitle1": "「출퇴근 시간」을 기록하고 싶습니다",
+    "onboarding2OptionDesc1": "총 근무시간과 초과근무를 자동 계산합니다. 출퇴근 기록 대조가 필요한 분에게 적합합니다.",
+    "onboarding2OptionTitle2": "「매일 총 근무시간」을 기록하고 싶습니다",
+    "onboarding2OptionDesc2": "오늘 근무한 시간을 직접 입력합니다. 교대 근무제나 빠르게 기록하려는 분에게 적합합니다.",
+    "labelFormulaShort": "공식：",
+    "labelDescriptionShort": "한 줄 설명：",
+    "msgSaveSuccessShort": "저장 완료",
+    "labelFixedAmount": "고정 금액",
+    "labelPercentOfHourly": "시급 기준 비율",
+    "labelSelectDeductionMode": "공제 방식 선택",
+    "hintDeductionFormula": "설명：비율 × 시급 = 시간당 공제 금액",
+    "hintDeductionPerHour": "안내：여기에 표시된 금액은 시간당 공제 금액이며, 실제 공제는 휴가 시간에 따라 총 금액이 자동 계산됩니다.",
+    "labelCustomLeaveTypes": "사용자 지정 휴가",
+    "btnAddCustomLeaveType": "휴가 추가",
+    "dialogAddCustomLeaveTypeTitle": "휴가 추가",
+    "labelLeaveTypeName": "휴가 이름",
+    "labelCustomLeavePaid": "유급 휴가(공제 없음)",
+    "labelPaidLeaveShort": "유급",
+    "labelUnpaidLeaveShort": "무급",
+    "hintCustomLeaveTypesEmpty": "회사 고유 휴가(결혼, 조사, 생리 휴가 등)를 추가할 수 있습니다.",
+    "dialogDeleteCustomLeaveType": "휴가 「{name}」을(를) 삭제할까요? 기존 기록은 유지되지만 더 이상 선택할 수 없습니다.",
+    "@dialogDeleteCustomLeaveType": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "msgCustomLeaveTypeAdded": "휴가를 추가했습니다",
+    "msgCustomLeaveTypeDeleted": "휴가를 삭제했습니다",
+    "msgCustomLeaveTypeNameEmpty": "휴가 이름을 입력하세요",
+    "msgCustomLeaveTypeDuplicate": "같은 이름의 휴가가 이미 있습니다",
+    "labelDate": "날짜",
+    "autoPrefillLastRecordToast": "이전 근무 기록을 자동으로 불러왔습니다. 설정에서 끌 수 있습니다",
+    "btnAutofillLastRecord": "복사",
+    "copyLastRecordSuccessToast": "이전 근무 기록을 불러왔습니다",
+    "copyLastRecordNotFoundToast": "복사할 기록이 없습니다",
+    "btnClearPrefill": "지우기",
+    "dialogAutoPrefillLastRecord": "이전 기록 자동 불러오기",
+    "dialogSubtitleAutoPrefillLastRecord": "근무 시간 추가 시 가장 최근 근무 기록을 자동으로 불러옵니다 (14일 이내)",
+    "dialogSubtitleOvertimeByEndTime": "퇴근 시간 {time}. 이 시간을 넘긴 부분은 초과근무로 계산됩니다",
+    "@dialogSubtitleOvertimeByEndTime": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "labelExportFields": "내보내기 항목",
+    "exportSelectedFieldCount": "{count}개 항목 선택됨",
+    "@exportSelectedFieldCount": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "displayMonthlySalary": "월급：{symbol}{value}",
+    "@displayMonthlySalary": {
+        "placeholders": {
+            "symbol": {},
+            "value": {}
+        }
+    },
+    "hintCustomHours": "직접 시간 입력",
+    "errorRequiredHoursPositive": "양수를 입력해주세요",
+    "labelNoWorkRecords": "근무 없음",
+    "displayOvertimeFee": "초과근무 수당：{amount}",
+    "@displayOvertimeFee": {
+        "placeholders": {
+            "amount": {}
+        }
+    },
+    "displayHourlySalary": "시급：{symbol}{value}/h",
+    "@displayHourlySalary": {
+        "placeholders": {
+            "symbol": {},
+            "value": {}
+        }
+    },
+    "labelStandardHours": "표준 근무 시간",
+    "labelActualHours": "실제 근무 시간",
+    "labelMonthlyQuotaExcess": "월 소정 초과",
+    "hintThresholdQuotaExcess": "실제 근무 시간에서 월 소정 근로시간을 뺀 값입니다.",
+    "labelThresholdPremiumBreakdown": "할증임금 내역",
+    "hintThresholdPremiumNote": "주휴일·공휴일·야간 등은 위의 월 소정 초과와 별도로 계산되며, 동일 시간에 대해 중복 지급되지 않습니다.",
+    "labelNoThresholdPremiumData": "이번 주기에 할증임금 내역이 없습니다",
+    "labelSalaryBreakdownTitle": "월급 구성",
+    "hintSalaryBreakdown": "급여명세서·근로계약서 기재와 맞게 입력하세요",
+    "hintHourlySalaryUsage": "할증임금 계산에 사용합니다. 직접 수정할 수 있습니다.",
+    "labelColumnItem": "항목",
+    "labelColumnHours": "시간",
+    "labelColumnAmount": "금액",
+    "dialogRatingTitle": "EasySalary가 마음에 드시나요?",
+    "dialogRatingMessage": "의견은 개선에 도움이 됩니다.",
+    "btnRatingLater": "나중에",
+    "btnRatingRate": "👍 좋아요",
+    "btnRatingFeedback": "💬 의견 보내기",
+    "weeklyHolidayAllowanceName": "주휴수당",
+    "weeklyHolidayAllowanceDetailTitle": "{name} ({jobName})",
+    "@weeklyHolidayAllowanceDetailTitle": {
+        "placeholders": {
+            "name": {},
+            "jobName": {}
+        }
+    },
+    "labelCalculationMethod": "계산 방법",
+    "labelWeeklyBreakdown": "주별 내역",
+    "labelWeekPeriod": "주차",
+    "labelAttendanceDays": "출근일수",
+    "labelEligibleWeekCount": "대상 주",
+    "suffixWeekUnit": "주",
+    "labelTotalAmount": "합계",
+    "weeklyHolidayAllowanceFormulaLine": "{name} = (주 {hours}시간 ÷ {days}일) × {hourlyWage}\n= {dailyHours}시간 × {hourlyWage} = {weeklyAmount}",
+    "@weeklyHolidayAllowanceFormulaLine": {
+        "placeholders": {
+            "name": {},
+            "hours": {},
+            "days": {},
+            "hourlyWage": {},
+            "dailyHours": {},
+            "weeklyAmount": {}
+        }
+    },
+    "weeklyHolidayAllowanceAttendanceDays": "{actual}/{required}일",
+    "@weeklyHolidayAllowanceAttendanceDays": {
+        "placeholders": {
+            "actual": {},
+            "required": {}
+        }
+    },
+    "weeklyHolidayAllowanceWorkDaysLabel": "주 소정 근로일수",
+    "weeklyHolidayAllowanceHoursLabel": "주 소정 근로시간",
+    "suffixWorkDayUnit": "일",
+    "workSystemDescription0Id": "초과근무 시간만 기록. 인도네시아 PP 35/2021 단계 배율로 계산.",
+    "workSystemDescription1Id": "시급 또는 일급 지원. 평일 1.5/2.0, 휴일 2/3/4 단계로 계산.",
+    "workSystemDescription2Id": "전체 근무 기록. 일 유형과 소정근로시간으로 단계 초과근무 계산.",
+    "workSystemDescription0Sg": "초과근무만 기록. 싱가포르 MOM 휴일 일급 단계와 1.5배 계산.",
+    "workSystemDescription1Sg": "시급 또는 일급 지원. 평일 소정 초과 1.5배, 휴일 일급 단계, 공휴일은 근무시간×시급+추가 1일분+초과 OT.",
+    "workSystemDescription2Sg": "전체 근무 기록. 근무일/휴일/공휴일과 소정시간으로 할증 계산.",
+    "workSystemDescription0Us": "OT-only. Nonexempt FLSA Federal or California overtime rules.",
+    "workSystemDescription1Us": "Hourly or day rate. Federal weekly 40h OT or California daily/7th-day/weekly rules.",
+    "workSystemDescription2Us": "Record all hours; overtime by selected US rules (Federal or California).",
+    "aiAssistantTitle": "AI 도우미",
+    "aiAssistantGreetingOt": "안녕하세요. EasySalary 도우미입니다.\n예: 「오늘 야근 2시간」「이번 달 초과근무」「휴일 근무 계산」",
+    "aiAssistantGreetingFull": "안녕하세요. EasySalary 도우미입니다.\n예: 「오늘 11시간 근무」「이번 달 초과근무」「휴일 근무 계산」",
+    "aiAssistantGreetingHourly": "안녕하세요. EasySalary 도우미입니다.\n예: 「오늘 6시간 일함」「이번 달 수입」「휴일 근무 계산」",
+    "aiModeText": "문자",
+    "aiModeVoice": "음성",
+    "aiInputHintOt": "야근 기록, 이번 달 조회, 규칙 질문…",
+    "aiInputHintFull": "근무 기록, 초과근무 조회, 규칙 질문…",
+    "aiInputHintHourly": "근무 기록, 수입 조회, 규칙 질문…",
+    "aiVoiceTapToSpeak": "길게 눌러 말하기",
+    "aiVoiceStop": "손을 떼면 전송",
+    "aiVoiceTranscribing": "인식 중…",
+    "aiVoiceSending": "전송 중…",
+    "aiRequestFailed": "요청 실패: {error}",
+    "@aiRequestFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "aiEmptyReply": "답변을 만들지 못했습니다. 다른 표현으로 다시 시도해 주세요.",
+    "aiProcessedOk": "처리되었습니다.",
+    "aiSpeechUnavailable": "음성 입력에는 마이크 권한이 필요합니다. 설정에서 허용하거나 텍스트로 입력하세요.",
+    "aiVoiceEmpty": "알아듣지 못했습니다. 다시 말하거나 텍스트로 입력하세요.",
+    "aiInputTooLong": "내용이 너무 깁니다(최대 {max}자).",
+    "@aiInputTooLong": {
+        "placeholders": {
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "aiErrorAppCheck": "App Check 검증에 실패했습니다. Firebase Console에 이 기기의 debug token을 등록하세요.",
+    "aiErrorTimeout": "AI 요청이 시간 초과되었습니다. 네트워크를 확인한 뒤 다시 시도하세요.",
+    "aiErrorRateLimit": "App Check 요청이 너무 많습니다. 5–10분 후 다시 시도하세요.",
+    "aiErrorFirebaseTimeout": "Firebase 초기화가 시간 초과되었습니다. 네트워크와 App Check를 확인하세요.",
+    "aiErrorDailyLimit": "오늘 AI 한도({limit}회)를 모두 사용했습니다. 내일 다시 시도하거나 수동으로 기록하세요.",
+    "@aiErrorDailyLimit": {
+        "placeholders": {
+            "limit": {
+                "type": "int"
+            }
+        }
+    },
+    "aiChatHistory": "대화 기록",
+    "aiChatNew": "새 대화",
+    "aiChatEmpty": "대화가 없습니다.\n「새 대화」로 시작하세요.",
+    "aiChatUntitled": "제목 없는 대화",
+    "aiChatDeleteTitle": "대화를 삭제할까요?",
+    "aiChatDeleteContent": "이 대화가 기기에서 삭제됩니다.",
+    "aiChatMessageCount": "메시지 {count}개",
+    "schedulePageTitle": "근무표",
+    "scheduleManagementTitle": "근무표 관리",
+    "workPatternFixed": "고정 근무",
+    "workPatternRoster": "근무표",
+    "scheduleShiftTypes": "근무조",
+    "scheduleNoRule": "아직 근무표가 없습니다. 며칠마다 반복하거나, 요일로 정할 수 있습니다.",
+    "scheduleSetCycle": "며칠마다",
+    "scheduleSetWeekdays": "요일로",
+    "scheduleCycleSummary": "{work}일 근무 {rest}일 휴무",
+    "scheduleWeekdaySummary": "매주 같은 요일",
+    "schedulePlannedHoursValue": "근무일 {hours}시간",
+    "scheduleStartDate": "시작일",
+    "scheduleWorkDays": "근무 일수",
+    "scheduleRestDays": "휴무 일수",
+    "schedulePlannedHours": "소정근로시간",
+    "scheduleRestMark": "휴",
+    "scheduleHolidayMark": "공",
+    "scheduleHolidayNote": "공휴일. 이 날의 근무는 그대로",
+    "scheduleSkipHolidays": "공휴일은 주기에 넣지 않음",
+    "scheduleSkipHolidaysHint": "이 날은 쉬고, 이후 근무는 뒤로 밀림",
+    "scheduleHolidaySkipNote": "공휴일. 이 날은 쉬고, 이후 근무는 뒤로 밀림",
+    "scheduleEditDay": "이 날 수정",
+    "scheduleFollowRule": "규칙대로",
+    "scheduleMarkRest": "이 날은 휴무",
+    "scheduleClearDay": "이 날 해제",
+    "scheduleThisDayEmpty": "근무 없음",
+    "scheduleThisDayRest": "휴무",
+    "scheduleSave": "저장",
+    "schedulePickWeekday": "하루 이상 선택하세요",
+    "scheduleCycleDay": "{day}일째",
+    "scheduleEndDate": "종료일",
+    "scheduleNoEnd": "계속 반복",
+    "scheduleThisMonth": "이번 달",
+    "scheduleThisWeek": "이번 주",
+    "scheduleDeleteSegment": "이 근무표 삭제",
+    "scheduleAddShift": "근무 하나 더",
+    "scheduleRemoveShift": "이 근무 빼기",
+    "scheduleSecondShift": "둘째 근무",
+    "@aiChatMessageCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
+}

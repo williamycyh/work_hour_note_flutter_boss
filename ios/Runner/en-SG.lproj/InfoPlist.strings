@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "EasySalary";
+"CFBundleName" = "EasySalary";
+"NSLocationWhenInUseUsageDescription" = "Used to save your location when clocking in or out.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Used to save your location when clocking in or out. Location access is only needed while you are using the app.";
+"NSUserNotificationUsageDescription" = "Used for work reminders.";

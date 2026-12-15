@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Adaptive canvas is 108dp and the mask shows the center 72dp.
+         Keep the designed icon inside that area so the artwork is not cropped larger. -->
+    <item
+        android:width="72dp"
+        android:height="72dp"
+        android:gravity="center"
+        android:drawable="@drawable/launcher_icon_round" />
+</layer-list>

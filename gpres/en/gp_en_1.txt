@@ -1,0 +1,64 @@
+EasySalary - Clock In & Work Hours Tracker
+
+Clock in & Work Log: Track hours, salary, and overtime easily.
+
+
+EasySalary: Timesheet & Pay
+Work Hours & Overtime Tracker
+
+
+salary,calculator,wage,hourly wage,clock in,clock out,paycheck,shift,part time,earnings,income
+
+
+
+Worried about incorrect pay or missing overtime?
+
+EasySalary is an easy timesheet, work hours tracker, and overtime pay calculator designed for hourly, shift, part-time, and full-time workers.
+
+Easily record work hours, calculate overtime pay, and track your earnings with clear salary details. Whether you work full-time, part-time, or flexible shifts, EasySalary helps you manage working hours and estimate your income accurately.
+
+--- Key Features | Manage Work Hours & Salary Easily ---
+
+* Simple Timesheet & Clock In
+Record clock-in, clock-out, and daily work hours with just a few taps. Add notes and manage flexible shifts easily.
+
+* Automatic Overtime Calculation
+Calculate overtime hours and overtime pay automatically with customizable overtime rules and rate multipliers.
+
+* Smart Salary & Wage Calculator
+Track your earnings based on monthly salary, hourly rates, overtime pay, allowances, bonuses, and deductions.
+
+* Work Calendar & Schedule
+View monthly work records, total working hours, overtime hours, and estimated earnings at a glance.
+
+* Pay Breakdown & Statistics
+Understand your income clearly with detailed breakdowns of base pay, overtime, and total earnings.
+
+* Export Work & Salary Reports
+Export your timesheet and salary records to CSV/PDF for quick checking, sharing, or personal accounting.
+
+* Smart Clock-In Reminders
+Set daily start and end work reminders so you never forget to record important working hours.
+
+--- Who Is EasySalary For? ---
+
+* Part-time & Shift Workers
+Track hourly wages, flexible schedules, and multiple jobs easily.
+
+* Full-time Employees
+Monitor daily working hours and better understand overtime on your paycheck.
+
+* Freelancers & Contractors
+Record hours spent on different projects and estimate earnings accurately.
+
+--- Flexible Pay Modes Supported ---
+
+* Monthly salary
+* Hourly wage
+* Daily rate / Part-time work
+* Shift schedules
+
+Take control of your working hours and hard-earned pay.
+
+Download EasySalary today to make timesheet tracking, overtime calculation, and salary management simple and stress-free!
+

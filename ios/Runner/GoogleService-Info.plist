@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>813325102757-di2e6uek9ose439m75jpsldk9t9sl89f.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDfNCiWTdYAkZeBM9htmb-Zn5DHbNLK-wI</string>
+	<key>BUNDLE_ID</key>
+	<string>com.easysalary.timesheet.boss</string>
+	<key>CLIENT_ID</key>
+	<string>813325102757-84o4qv0laf85tu7n4fr97qsfrhkam8bo.apps.googleusercontent.com</string>
+	<key>GCM_SENDER_ID</key>
+	<string>813325102757</string>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:813325102757:ios:514b0d0ef8b330c59de74c</string>
+	<key>IS_ADS_ENABLED</key>
+	<false/>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false/>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true/>
+	<key>IS_GCM_ENABLED</key>
+	<true/>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true/>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>PROJECT_ID</key>
+	<string>easysalary-2233a</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.813325102757-84o4qv0laf85tu7n4fr97qsfrhkam8bo</string>
+	<key>STORAGE_BUCKET</key>
+	<string>easysalary-2233a.firebasestorage.app</string>
+</dict>
+</plist>

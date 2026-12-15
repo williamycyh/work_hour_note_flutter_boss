@@ -1,0 +1,1588 @@
+{
+    "appTitle": "EasySalary 事業主版",
+    "@appTitle": {
+        "description": "The title of the application"
+    },
+    "tabHome": "ホーム",
+    "tabClockIn": "打刻",
+    "tabMine": "マイページ",
+    "btnAddOvertime": "残業記録",
+    "btnAddRecord": "勤務記録",
+    "btnAddHours": "勤務記録",
+    "labelNetSalary": "手取り額",
+    "labelWorkHours": "総労働時間",
+    "labelWorkIncome": "見込み給与",
+    "actionCalendar": "カレンダー",
+    "actionExport": "データ出力",
+    "actionBackup": "データバックアップ",
+    "actionStatistics": "給与統計",
+    "sectionTodayRecords": "本日の記録",
+    "emptyTodayRecords": "記録がありません。タップして入力を開始してください。",
+    "emptyTodayRecordsTitle": "本日の記録はありません。",
+    "emptyTodayRecordsHint": "タップして入力を開始してください。",
+    "dialogDeleteTitle": "削除の確認",
+    "dialogDeleteContent": "この記録を削除してもよろしいですか？",
+    "btnCancel": "キャンセル",
+    "btnDelete": "削除",
+    "btnConfirm": "確定",
+    "btnStart": "スタート",
+    "splashTagline": "かんたん勤務記録、給与を自動計算",
+    "splashAgreeText": "「スタート」をタップすることで、以下に同意したものとみなされます：",
+    "loginAgreePrefix": "登録またはログインすることで、当アプリの",
+    "loginAgreeAnd": "および",
+    "splashPrivacyPolicy": "プライバシーポリシー",
+    "labelJobFilter": "仕事フィルター：",
+    "labelAllJobs": "すべての仕事",
+    "labelSelectColor": "カラー選択",
+    "labelRecordColorHint": "この記録のカラーを選択すると、カレンダーに同期して表示されます。",
+    "btnLogin": "ログインする",
+    "msgBackupStarted": "バックアップ中...",
+    "msgBackupCompleted": "バックアップが完了しました",
+    "msgBackupFailed": "バックアップに失敗しました: {error}",
+    "@msgBackupFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgManualBackupSuccess": "{count} 件のデータをバックアップしました",
+    "@msgManualBackupSuccess": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "msgBackupNothingPending": "同期が必要なデータはありません",
+    "labelLocating": "位置情報を取得中...",
+    "labelLocationUnknownPermission": "位置情報の許可が必要です",
+    "labelLocationUnknown": "位置情報不明",
+    "msgClockInSuccess": "出勤打刻が完了しました",
+    "msgClockInBeforeClockOut": "出勤記録がありません。先に出勤打刻をしてください",
+    "msgClockOutSuccess": "退勤打刻が完了しました。お疲れ様でした！",
+    "msgUpdateClockInFailed": "退勤打刻済みのため、出勤時刻は変更できません",
+    "msgUpdateClockInSuccess": "出勤時刻を変更しました",
+    "msgUpdateClockOutSuccess": "退勤時刻を変更しました",
+    "msgClockOutSuccessWithHours": "退勤完了。勤務：{hours}",
+    "@msgClockOutSuccessWithHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgUpdateClockOutSuccessWithHours": "更新しました。勤務：{hours}",
+    "@msgUpdateClockOutSuccessWithHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgPleaseClockInFirst": "出勤記録がないため、勤務時間を計算できません",
+    "msgUndoClockOutNoMatch": "対応する打刻記録が見つかりません。退勤状態は解除しました。カレンダーで確認・削除してください",
+    "msgJobWorkHours": "{job}：勤務時間 {hours}",
+    "@msgJobWorkHours": {
+        "placeholders": {
+            "job": {},
+            "hours": {}
+        }
+    },
+    "msgPleaseAddJobFirst": "先に勤務先を追加してください",
+    "msgPleaseSetHourlyBase": "先に時給を設定してください",
+    "msgPleaseSetSalary": "先に基本給を設定してください",
+    "msgSaveFailed": "保存に失敗しました ({error})",
+    "@msgSaveFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelPleaseSelectJob": "勤務先を選択してください",
+    "labelPleaseSetCompanyName": "先に会社名を入力してください",
+    "labelJobDefault": "未設定",
+    "btnUpdateClock": "時刻を変更",
+    "labelNotClocked": "未打刻",
+    "msgClockedAt": "{time} 打刻済み",
+    "@msgClockedAt": {
+        "placeholders": {
+            "time": {}
+        }
+    },
+    "btnClockIn": "出勤打刻",
+    "btnClockOut": "退勤打刻",
+    "btnClocked": "打刻済み",
+    "incompletePunchBannerTitle": "未完了の打刻",
+    "incompletePunchBannerMessage": "{date} {time} 出勤済み、退勤未打刻",
+    "@incompletePunchBannerMessage": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "btnMakeUpClockOut": "退勤を記録",
+    "btnClockOutNow": "今すぐ退勤",
+    "btnDismissIncompletePunch": "破棄",
+    "dialogDismissIncompleteTitle": "この打刻を破棄しますか？",
+    "dialogDismissIncompleteContent": "その日の出勤記録が削除され、工数に含まれません。",
+    "notificationIncompletePunchTitle": "未完了の打刻があります",
+    "notificationIncompletePunchBody": "{date} {time} 出勤済み — 退勤を記録してください",
+    "@notificationIncompletePunchBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "labelLoginClick": "タップしてログイン",
+    "labelGuestMode": "ゲストモード",
+    "labelClickAvatarLogin": "ログインするとデータを同期できます",
+    "labelDataEncryptionOn": "データは暗号化されて保護されています",
+    "labelUser": "名前",
+    "labelNotLoggedIn": "未ログイン",
+    "labelClockIn": "出勤",
+    "labelClockOut": "退勤",
+    "notificationClockInTitle": "おはようございます！出勤打刻はお済みですか？",
+    "notificationClockInBody": "今日も一日頑張りましょう！忘れずに出勤打刻をしてくださいね。",
+    "notificationClockOutTitle": "お疲れ様でした！退勤打刻を忘れずに",
+    "notificationClockOutBody": "本日の業務は終了ですか？退勤打刻をして、ゆっくり休んでくださいね。",
+    "notificationShiftClockInTitle": "「{shift}」出勤打刻リマインダー",
+    "@notificationShiftClockInTitle": {
+        "placeholders": {
+            "shift": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationShiftClockOutTitle": "「{shift}」退勤打刻リマインダー",
+    "@notificationShiftClockOutTitle": {
+        "placeholders": {
+            "shift": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationWorkHoursTitle": "勤怠記録のリマインダー",
+    "notificationWorkHoursBody": "本日の勤務内容を記録しましょう",
+    "msgLogout": "ログアウトしました",
+    "menuDeleteAccount": "アカウント削除",
+    "dialogDeleteAccountTitle": "アカウント削除の確認",
+    "dialogDeleteAccountContent": "この操作は取り消せません。アカウントおよびクラウド上のバックアップデータは完全に削除されます。本当に削除してもよろしいですか？",
+    "msgDeleteAccountSuccess": "アカウントを削除しました",
+    "msgDeleteAccountFailed": "アカウントの削除に失敗しました：{error}",
+    "@msgDeleteAccountFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgDeleteAccountReauthRequired": "セキュリティ保護のため、再ログインによる認証が必要です",
+    "btnDeleteAccountConfirm": "削除を確定する",
+    "dialogLogoutTitle": "ログアウトの確認",
+    "dialogLogoutContent": "本当にログアウトしますか？",
+    "msgLoginRequired": "ログインが必要です",
+    "msgInviteShare": "勤務・給与計算アプリ『EasySalary』を使ってみて！登録時に私の招待コード【{inviteCode}】を入力すると、限定のVIP特典がもらえるよ！",
+    "@msgInviteShare": {
+        "placeholders": {
+            "inviteCode": {}
+        }
+    },
+    "dialogInviteCodeTitle": "招待コード入力",
+    "inputInviteCodeHint": "友達の招待コードを入力してください",
+    "msgInviteCodeSuccess": "特典の適用に成功しました！",
+    "msgInviteCodeFailed": "適用に失敗しました。招待コードが正しいか確認してください",
+    "btnLogout": "ログアウト",
+    "btnLoginImmediately": "今すぐログイン",
+    "menuVipStatus": "プレミアムプラン状態",
+    "labelActivated": "利用中",
+    "labelNotActivated": "未加入",
+    "menuPro": "{appName} プレミアム",
+    "proPaywallTitle": "プレミアムにアップグレード",
+    "proPaywallHeadline": "{appName} プレミアムにアップグレード",
+    "proSaveBadge": "{percent}%お得",
+    "@proSaveBadge": {"placeholders": {"percent": {"type": "int"}}},
+    "proYearlyPerMonthHint": "月あたり約 {price}",
+    "@proYearlyPerMonthHint": {"placeholders": {"price": {"type": "String"}}},
+    "proMonthlyBilledHint": "月額 {price}",
+    "@proMonthlyBilledHint": {"placeholders": {"price": {"type": "String"}}},
+    "proLinkTerms": "利用規約",
+    "proLinkPrivacy": "プライバシーポリシー",
+    "proPaywallSubtitle": "自動バックアップ、クラウド復元、レポート書き出し。",
+    "proFeatureAi": "AIアシスタントの1日あたり利用回数を拡大",
+    "proFeatureBackup": "データをクラウドへ自動バックアップ",
+    "proFeatureRestore": "クラウドからデータを復元",
+    "proFeatureExport": "勤務・給与レポートを書き出し",
+    "proSubscribeMonthly": "月額プラン",
+    "proSubscribeYearly": "年額プラン",
+    "proSubscribeLifetime": "買い切り",
+    "proManageSubscription": "サブスクリプションを管理",
+    "proLifetimeOwnedCta": "完了",
+    "proActiveHeadline": "プレミアムをご利用中です",
+    "proActiveLead": "以下の機能がご利用いただけます。解約やプラン変更は、{store} の設定から行えます。",
+    "proActiveLeadLifetime": "買い切りでプレミアムを購入済みです。以下の機能は永続的にご利用いただけます。",
+    "proBenefitsTitle": "プレミアムの特典",
+    "proPlansTitle": "プランを選択",
+    "proUpgradeCta": "アップグレードする",
+    "proRestorePurchases": "購入を復元",
+    "proRestoreSuccess": "プレミアムを復元しました",
+    "proRestoreNothing": "復元できる購入がありません",
+    "proPurchaseSuccess": "プレミアムが有効になりました",
+    "proPurchaseFailed": "購入に失敗しました。時間をおいて再度お試しください。",
+    "proOfferingsUnavailable": "プランを読み込めません。時間をおいて再度お試しください。",
+    "proNotConfigured": "現在購入できません。時間をおいて再度お試しください。",
+    "proLegalNote": "お支払いは {store} 経由で行われ、自動更新されます。{store} の設定からいつでも解約できます。",
+    "proAiQuotaExceeded": "本日のAI利用回数の上限に達しました。プレミアムで回数を拡大できます。",
+    "proAutoBackupNeedsPro": "自動バックアップはプレミアム機能です。「今すぐバックアップ」は引き続き無料でご利用いただけます。",
+    "proCloudRestoreNeedsPro": "クラウド復元はプレミアム機能です。",
+    "proBadgeLabel": "プレミアム",
+    "exportFormatCsv": "CSV",
+    "exportFormatPdf": "PDF レポート",
+    "exportPdfTitle": "勤怠レポート",
+    "menuAutoBackup": "自動バックアップ",
+    "msgLoginRequiredBackup": "先にアカウントへログインしてください",
+    "menuBackupNow": "クラウドにバックアップ",
+    "labelUnsyncedItems": "未同期 {count} 件",
+    "@labelUnsyncedItems": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "labelAllBackedUp": "バックアップ済み",
+    "menuRestoreFromCloud": "クラウドから復元",
+    "dialogSyncCloudTitle": "クラウドから復元",
+    "dialogSyncCloudDesc": "クラウド上の最新データを端末に取り込みます。端末内の未同期データが上書きされることはありません。",
+    "labelSyncProgress": "復元中...",
+    "msgSyncCompleted": "復元が完了しました",
+    "msgSyncCompletedWithCounts": "クラウドから {workRecords} 件の勤務記録を復元しました。",
+    "@msgSyncCompletedWithCounts": {
+        "placeholders": {
+            "workRecords": {}
+        }
+    },
+    "msgSyncFailed": "復元に失敗しました：{error}",
+    "@msgSyncFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "btnSyncNow": "今すぐ復元",
+    "msgLoginRequiredBackupNow": "バックアップを行うにはログインしてください",
+    "menuInvite": "友達を招待 ({count} 名の招待に成功)",
+    "@menuInvite": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "menuInviteSubtitle": "友達が登録すると、双方にVIP期間をプレゼント",
+    "menuInputInviteCode": "招待コードを入力",
+    "menuSettings": "設定",
+    "menuAbout": "このアプリについて",
+    "menuShareApp": "アプリをシェア",
+    "msgShareApp": "最近、勤務時間と給料の計算に EasySalary 使ってるんだけど、めっちゃ楽！残業代も給料もすぐ出せるから、よかったら試してみて〜",
+    "menuFeedback": "フィードバック・要望",
+    "menuRateApp": "評価する ⭐⭐⭐⭐⭐",
+    "export_header_shift": "シフト",
+    "export_header_normal_wage": "基本給",
+    "export_header_leave_deduction": "欠勤・休暇控除",
+    "export_header_leave_duration_hours": "休暇時間 (時間)",
+    "export_header_work_day_type": "休日区分",
+    "export_header_is_emergency": "災害・突発出勤",
+    "export_header_late_night_duration": "深夜労働時間 (時間)",
+    "export_header_late_night_wage": "深夜手当",
+    "export_dialog_select_fields": "出力項目の選択",
+    "export_dialog_section_basic": "基本項目",
+    "export_dialog_section_income": "給与・手当関連",
+    "export_dialog_section_leave": "休暇・控除関連",
+    "export_error_file_not_exists": "ファイルが存在しません",
+    "export_error_cannot_open_file": "ファイルを開けません: {msg}",
+    "@export_error_cannot_open_file": {
+        "placeholders": {
+            "msg": {}
+        }
+    },
+    "export_error_share_failed": "共有に失敗しました",
+    "export_confirm_delete_title": "記録の削除",
+    "export_confirm_delete_content": "この出力ファイルを削除してもよろしいですか？\n{fileName}",
+    "@export_confirm_delete_content": {
+        "placeholders": {
+            "fileName": {}
+        }
+    },
+    "export_button_delete": "削除",
+    "export_error_select_one_field": "少なくとも1つの項目を選択してください",
+    "export_history_prev_cycle": "前の期間",
+    "export_history_next_cycle": "次の期間",
+    "export_history_title": "出力履歴",
+    "export_button_share": "共有",
+    "labelDeviceId": "デバイスID: {deviceId}",
+    "@labelDeviceId": {
+        "placeholders": {
+            "deviceId": {}
+        }
+    },
+    "reminderBefore5Min": "始業 5 分前",
+    "reminderBefore10Min": "始業 10 分前",
+    "reminderBefore15Min": "始業 15 分前",
+    "reminderBefore30Min": "始業 30 分前",
+    "reminderBefore1Hour": "始業 1 時間前",
+    "reminderAfter5Min": "終業 5 分後",
+    "reminderAfter10Min": "終業 10 分後",
+    "reminderAfter15Min": "終業 15 分後",
+    "reminderAfter30Min": "終業 30 分後",
+    "reminderAfter1Hour": "終業 1 時間後",
+    "reminderAtClockOutTime": "終業時刻",
+    "dialogSelectReminderTime": "通知時間の選択",
+    "dialogSelectClockInTime": "出勤予定時刻の設定",
+    "dialogSelectClockOutTime": "退勤予定時刻の設定",
+    "labelClockInTime": "出勤時刻",
+    "labelClockOutTime": "退勤時刻",
+    "labelReminderTime": "通知設定時間",
+    "msgUrlLaunchFailed": "リンクを開けません: {url}",
+    "@msgUrlLaunchFailed": {
+        "placeholders": {
+            "url": {}
+        }
+    },
+    "msgCheckingUpdate": "アップデートを確認中...",
+    "menuCheckUpdate": "バージョン確認",
+    "dialogCheckUpdateTitle": "アップデート確認",
+    "msgAppIsLatest": "最新のバージョンです",
+    "appBarTitleAbout": "このアプリについて",
+    "menuTerms": "利用規約",
+    "menuPrivacy": "プライバシーポリシー",
+    "menuContact": "お問い合わせ",
+    "dialogAddHourlyWageTitle": "勤務先の追加",
+    "dialogEditHourlyWageTitle": "勤務先の編集",
+    "labelJobName": "勤務先・仕事",
+    "hintJobName": "勤務先または会社名を入力",
+    "labelHourlyWage": "時給",
+    "emptyHourlyWageJobs": "仕事が登録されていません。タップして追加してください",
+    "hourlyJobReorderHint": "長押ししてドラッグで並べ替え",
+    "btnAdd": "追加",
+    "labelAgreedHourlyWage": "契約時給",
+    "labelWageModeHourly": "時給",
+    "labelWageModeDaily": "日給",
+    "labelDailyWage": "日給",
+    "labelStandardHoursPerDay": "1日の所定労働時間",
+    "hintStandardHoursPerDay": "1日の所定労働時間を入力",
+    "labelDerivedHourlyWage": "時給換算",
+    "btnFullAttendance": "1日分",
+    "hintDailyWage": "日給を入力",
+    "hintAgreedHourlyWage": "契約時給を入力",
+    "labelHasAllowance": "固定手当の有無",
+    "labelAllowanceAmount": "月額固定手当",
+    "hintAllowanceAmount": "毎月の固定手当総額を入力",
+    "labelNormalWorkingHours": "月平均所定労働時間",
+    "hintNormalWorkingHours": "月平均所定労働時間を入力",
+    "labelOvertimeBaseHourlyWage": "残業の基準時給",
+    "labelYes": "はい",
+    "labelNo": "いいえ",
+    "suffixHourlySalary": "円/時",
+    "dialogSetAttendanceDayTitle": "給与の締め日",
+    "dialogSetAttendanceDayDesc": "給与期間は毎月この日から起算します",
+    "hintInputAttendanceDay": "日付を入力（1〜28、または末日）",
+    "suffixDay": "日",
+    "dialogSetWorkDaysTitle": "所定労働日の設定",
+    "sectionCurrentWorkSystem": "現在の勤怠モード",
+    "sectionRelatedSettings": "関連設定",
+    "settingSalarySettings": "基本給・割増率",
+    "labelBaseSalary": "基本給: {salary}円/月",
+    "@labelBaseSalary": {
+        "placeholders": {
+            "salary": {}
+        }
+    },
+    "labelOvertimeHourlySalary": "単価/h",
+    "settingAttendanceCycle": "締め期間",
+    "payPeriodSettingsTitle": "締め期間",
+    "payPeriodSettingsPageTitle": "締め期間の設定",
+    "payPeriodSalaryCycleTitle": "給与の締め期間",
+    "payPeriodSalaryCycleDesc": "基本給・手当・控除・出勤日数はこの期間で集計します",
+    "payPeriodOvertimeCycleTitle": "残業代の締め期間",
+    "payPeriodOvertimeCycleDesc": "残業時間・残業代はこの期間で集計します（給与の締め期間と別に設定できます）",
+    "payPeriodTypeWeekly": "毎週",
+    "payPeriodTypeBiweekly": "隔週",
+    "payPeriodTypeSemiMonthly": "半月",
+    "payPeriodTypeMonthly": "毎月",
+    "payPeriodWeekStartLabel": "給与期間の開始日",
+    "payPeriodBiweeklyAnchorHint": "この日から14日ごとに締めます",
+    "payPeriodSemiMonthlyDesc": "1日～15日 / 16日～月末",
+    "payPeriodPickBiweeklyAnchor": "開始日を選択",
+    "payPeriodPreviewCurrent": "給与期間：{range}",
+    "@payPeriodPreviewCurrent": {"placeholders": {"range": {}}},
+    "payPeriodSummaryWeekly": "毎週·{weekday}始まり",
+    "@payPeriodSummaryWeekly": {"placeholders": {"weekday": {}}},
+    "payPeriodSummaryBiweekly": "隔週 {range}",
+    "@payPeriodSummaryBiweekly": {"placeholders": {"range": {}}},
+    "overtimePayPeriodSplitTitle": "残業代の締め期間",
+    "overtimePayPeriodSplitDesc": "残業代は給与の締め期間とは別の期間で集計できます",
+    "overtimePayPeriodStartDesc": "毎月の開始日",
+    "overtimePayPeriodPreview": "残業代期間：{range}",
+    "@overtimePayPeriodPreview": {"placeholders": {"range": {}}},
+    "overtimePayPeriodStatsHint": "残業代の締め期間：{range}",
+    "@overtimePayPeriodStatsHint": {"placeholders": {"range": {}}},
+    "overtimePayPeriodModeSame": "給与期間と同じ",
+    "overtimePayPeriodModePrevious": "前の締め期間",
+    "overtimePayPeriodModeNext": "次の締め期間",
+    "overtimePayPeriodModeCustom": "カスタム（毎月の開始日を指定）",
+    "overtimePayPeriodPreviewSalary": "給与期間：{range}",
+    "@overtimePayPeriodPreviewSalary": {"placeholders": {"range": {}}},
+    "overtimePayPeriodPreviewOvertime": "残業代期間：{range}",
+    "@overtimePayPeriodPreviewOvertime": {"placeholders": {"range": {}}},
+    "labelAttendanceCycleCustom": "毎月 {startDay} 日 〜 翌月 {endDay} 日",
+    "@labelAttendanceCycleCustom": {
+        "placeholders": {
+            "startDay": {},
+            "endDay": {}
+        }
+    },
+    "labelAttendanceCycleDefault": "毎月 1 日 〜 月末",
+    "labelAttendanceCyclePickerDefault": "毎月 1 日〜月末",
+    "labelAttendanceCyclePickerOption": "毎月 {startDay} 日〜翌月 {endDay} 日",
+    "@labelAttendanceCyclePickerOption": {
+        "placeholders": {
+            "startDay": {},
+            "endDay": {}
+        }
+    },
+    "settingMonthlyStandardHours": "月間所定労働時間",
+    "settingWorkDays": "勤務日・休日設定",
+    "weekdayMon": "月",
+    "weekdayTue": "火",
+    "weekdayWed": "水",
+    "weekdayThu": "木",
+    "weekdayFri": "金",
+    "weekdaySat": "土",
+    "weekdaySun": "日",
+    "appBarTitleSalarySettings": "基本給・割増率の設定",
+    "labelMonthlySalary": "基本給(月給)",
+    "labelSalaryEffectiveDate": "適用開始日",
+    "appBarTitleSalaryHistory": "給与履歴",
+    "msgSalaryHistoryEmpty": "履歴はまだありません。給与設定を保存すると表示されます。",
+    "dialogDeleteSalaryHistoryContent": "削除すると、この適用日は基本給の計算に使われません。削除しますか？",
+    "hintVoidLaterSalaryHistory": "保存後、今回の適用日より後の給与履歴は無効になり、基本給は今回の設定が優先されます。\n打刻・勤務時間の記録には影響しません。",
+    "labelSalaryHistoryCurrent": "現在有効",
+    "labelSalaryHistoryVoided": "適用終了",
+    "btnChangeJob": "勤務を変更",
+    "appBarTitleNewJobSalarySettings": "新しい勤務の給与設定",
+    "dialogChangeJobTitle": "勤務を変更",
+    "dialogChangeJobContent": "新しい勤務の設定画面に進み、会社名と給与を入力し直してください。以前の勤務の打刻と履歴は残り、給与履歴には新しい勤務として記録されます。",
+    "labelHourlySalary": "基本時給",
+    "labelDeduction": "控除(差し引き)",
+    "sectionOvertimeSettings": "割増賃金（残業代）計算",
+    "labelOvertimeMultiplier": "割増倍率：",
+    "dialogConfirmSaveTitle": "保存の確認",
+    "btnSave": "保存",
+    "btnSaveChanges": "変更を保存",
+    "msgSaveSuccess": "保存しました",
+    "overtimeNormal": "時間外労働(法定外)",
+    "overtimeWeekend": "法定休日労働",
+    "overtimeHoliday": "所定休日労働",
+    "actionAdd": "追加",
+    "titleHourlyWage": "時給単価",
+    "hintInputName": "名称を入力してください",
+    "hintInputRate": "金額を入力してください",
+    "overtimeNight": "深夜労働(22-5時)",
+    "overtimeOther": "その他割増",
+    "labelNormal": "平日",
+    "labelWeekend": "法定休日",
+    "labelHoliday": "所定休日",
+    "labelWeekday": "平日",
+    "labelRestDay": "所定休日",
+    "labelHolidayDay": "法定休日",
+    "labelStatutoryHoliday": "法定休日",
+    "labelWorkDayType": "休日区分",
+    "labelNight": "深夜",
+    "labelOther": "その他",
+    "suffixMultiplier": "倍",
+    "currencySymbol": "¥",
+    "suffixHourlyRate": "円/時間",
+    "tabOvertimeStats": "残業分析",
+    "tabMonthlySalary": "給与明細",
+    "labelOvertimeIncome": "残業手当",
+    "labelOvertimeDays": "残業日数",
+    "labelOvertimeDuration": "総残業時間",
+    "labelOvertimeDurationDist": "残業時間のグラフ",
+    "labelSummary": "サマリー",
+    "labelOvertimeOverview": "残業状況一覧",
+    "overtimeOverviewByDayType": "日付種別",
+    "overtimeOverviewByRate": "割増率",
+    "labelNoOvertimeData": "対象期間の残業データはありません",
+    "labelOvertimeIncomeAnalysis": "残業代手当の内訳",
+    "labelNoData": "データなし",
+    "labelBasicItems": "基本項目",
+    "labelBasicSalary": "基本給",
+    "labelOvertimeSalary": "割増手当(残業代)",
+    "labelSubsidyItems": "支給手当項目",
+    "btnManageSubsidies": "手当の管理",
+    "labelDeductionItems": "控除項目",
+    "btnManageDeductions": "控除の管理",
+    "labelNetIncomeMonthly": "当月支給手取り額",
+    "labelTotalIncome": "総支給額",
+    "labelTotalDeduction": "控除合計額：",
+    "btnImportLastMonthConfig": "前の周期の設定をコピー",
+    "msgImportLastMonthNoData": "前の周期に設定データがありません",
+    "msgImportLastMonthSuccess": "{count} 件の項目をインポートしました",
+    "@msgImportLastMonthSuccess": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "msgImportLastMonthPartial": "{imported} 件をインポート、{skipped} 件は既存のためスキップ",
+    "@msgImportLastMonthPartial": {
+        "placeholders": {
+            "imported": {
+                "type": "int"
+            },
+            "skipped": {
+                "type": "int"
+            }
+        }
+    },
+    "msgImportLastMonthAllExists": "すべての項目が既に存在します",
+    "msgImportLastMonthFailed": "インポートに失敗しました：{error}",
+    "@msgImportLastMonthFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelPayableAmount": "支給額：",
+    "labelHourlyWorkIncome": "時給計算",
+    "btnDeletePermanent": "完全に削除",
+    "dialogEditTitle": "編集 - {name}",
+    "@dialogEditTitle": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "labelItemName": "項目名",
+    "btnDeleteItem": "この項目を削除",
+    "dialogAddTitle": "{title}の追加",
+    "@dialogAddTitle": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "btnCustomAdd": "{title}のカスタム追加",
+    "@btnCustomAdd": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "tooltipBack": "戻る",
+    "labelWelcomeBack": "ようこそ",
+    "labelLoginMethod": "ログイン方法を選択してください",
+    "btnLoginGoogle": "Googleでログイン",
+    "btnLoginApple": "Appleでログイン",
+    "btnLoginEmail": "メールでログイン・新規登録",
+    "titleCreateAccount": "アカウント新規作成",
+    "titleEmailLogin": "メールアドレスでログイン",
+    "labelEmail": "メールアドレス",
+    "hintEmail": "name@example.com",
+    "labelPassword": "パスワード",
+    "btnSignUp": "新規登録",
+    "btnLoginAction": "ログイン",
+    "labelHasAccount": "アカウントをお持ちですか？",
+    "labelNoAccount": "アカウントをお持ちでないですか？",
+    "btnGoSignUp": "今すぐ登録",
+    "msgInputEmailPassword": "メールアドレスとパスワードを入力してください",
+    "titleEmailRegistered": "登録済みのメールアドレスです",
+    "contentEmailRegistered": "このメールアドレスは既に登録されています。\\n\\n以前 Google または Apple 連携でログインしたことがある場合は、該当のボタンをお試しください。\\n\\n通常の登録の場合は、ログイン画面へお進みください。",
+    "btnGoEmailLogin": "ログイン画面へ",
+    "msgWeakPassword": "パスワードが簡単すぎます。より安全なパスワードを設定してください",
+    "btnForgotPassword": "パスワードをお忘れの方",
+    "titleForgotPassword": "パスワードの再設定",
+    "titleEmailSent": "メールをご確認ください",
+    "btnResetPassword": "パスワード再設定",
+    "msgForgotPasswordHint": "登録済みのメールアドレスを入力してください。再設定用のリンクをお送りします。",
+    "msgPasswordResetSent": "パスワード再設定メールを送信しました。ご確認ください。",
+    "msgEnterEmailToReset": "先にメールアドレスをご入力ください",
+    "msgInvalidEmail": "メールアドレスの形式が正しくありません",
+    "msgLoginError": "メールアドレスまたはパスワードが間違っています。\nヒント：SNS連携（Google/Apple）で作成したアカウントの場合は、対応するボタンからログインしてください。",
+    "msgUserNotFound": "このメールアドレスは登録されていません。新規登録を行ってください",
+    "msgWrongPassword": "パスワードが間違っています",
+    "msgTooManyRequests": "リクエスト回数が多すぎます。しばらく時間を置いてから再度お試しください",
+    "msgUserDisabled": "このアカウントは無効化されています",
+    "msgLoggingInPleaseWait": "ログインしています。少々お待ちください...",
+    "msgOperationFailed": "エラーが発生しました ({error})",
+    "@msgOperationFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelDurationOvertime": "残業時間",
+    "labelDurationWork": "実働時間",
+    "labelDurationComprehensive": "総労働時間",
+    "labelHourlyMultiplier": "割増倍率",
+    "btnConfirmOvertime": "残業を確定",
+    "btnConfirmHourly": "勤務を確定",
+    "btnConfirmComprehensive": "工時を確定",
+    "titleCustomMultiplier": "{label}のカスタム設定",
+    "@titleCustomMultiplier": {
+        "placeholders": {
+            "label": {}
+        }
+    },
+    "hintMultiplier": "例: 1.25, 1.35, 1.5...",
+    "labelStartTime": "開始時刻",
+    "labelEndTime": "終了時刻",
+    "labelRemark": "メモ",
+    "labelTip": "チップ",
+    "dialogSubtitleTip": "チップ入力の表示",
+    "hintEnterTip": "チップ金額を入力",
+    "labelClickToEdit": "タップして編集",
+    "labelHourlySalaryValue": "時給単価: {value}",
+    "@labelHourlySalaryValue": {
+        "placeholders": {
+            "value": {}
+        }
+    },
+    "hintRemark": "メモを入力してください",
+    "labelDateColon": "日付：",
+    "labelSettlementMultiplierColon": "計算倍率：",
+    "msgConfirmSave": "上記の内容で保存してもよろしいですか？",
+    "titleConfirmModify": "変更の確認",
+    "labelOvertimeMultiplierSimple": "割増率",
+    "suffixHour": "時間",
+    "suffixMinute": "分",
+    "appBarTitleSwitchWorkSystem": "勤怠モードの切り替え",
+    "dialogSwitchSystemTitle": "勤怠モードの切り替え",
+    "msgSwitchSystemConfirm": "「{title}」モードに切り替えますか？切り替えると残業・給与の計算ロジックが変更されます。",
+    "@msgSwitchSystemConfirm": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "msgSwitchSuccess": "モードを切り替えました：{title}",
+    "@msgSwitchSuccess": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "labelSelected": "選択中",
+    "separatorComma": "、",
+    "shiftMorning": "早番",
+    "shiftMid": "中番",
+    "shiftNight": "遅番",
+    "shiftDay": "日勤",
+    "shiftOvernight": "夜勤",
+    "shiftRest": "公休",
+    "sectionLeave": "休暇",
+    "dialogTabOvertime": "残業登録",
+    "dialogTabWorkHours": "勤務登録",
+    "leavePaid": "有給休暇",
+    "leavePersonal": "私用欠勤",
+    "leaveSick": "病欠",
+    "leaveOther": "その他休暇",
+    "leaveSpecial": "特別休暇",
+    "leaveCompensatory": "代休",
+    "labelLeaveManagement": "休暇・欠勤管理",
+    "labelCompensatoryLeaveBalance": "残高",
+    "labelCompensatoryLeaveConverted": "振替済",
+    "labelCompensatoryLeaveUsed": "使用済",
+    "labelCompensatoryLeaveRemainingShort": "残り {hours} 時間",
+    "@labelCompensatoryLeaveRemainingShort": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelCompensatoryLeaveHoursValue": "{hours} 時間",
+    "@labelCompensatoryLeaveHoursValue": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelCompensatoryConvertRecords": "振替記録",
+    "labelCompensatoryUseRecords": "使用記録",
+    "emptyCompensatoryConvertRecords": "振替記録はまだありません",
+    "emptyCompensatoryUseRecords": "使用記録はまだありません",
+    "btnConvertOvertimeToCompensatory": "残業から振替",
+    "titleConvertOvertimeToCompensatory": "残業を代休に振替",
+    "labelCompensatoryConvertMonth": "{year}年{month}月",
+    "@labelCompensatoryConvertMonth": {
+        "placeholders": {
+            "year": {},
+            "month": {}
+        }
+    },
+    "emptyConvertibleOvertime": "今月の残業記録がありません",
+    "labelConvertibleOvertimeHours": "振替可能 {hours} 時間",
+    "@labelConvertibleOvertimeHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "hintConvertCompensatoryHours": "時間（最小 0.5）",
+    "msgCompensatoryConvertMinHalfHour": "振替の最小単位は 0.5 時間です",
+    "msgCompensatoryUseMinOneHour": "代休の最小単位は 1 時間です",
+    "msgCompensatoryConvertExceed": "振替可能時間を超えています",
+    "msgConfirmDeleteCompensatoryConvert": "この振替を削除しますか？残高が減ります。",
+    "msgConfirmDeductOvertimePayAfterConvert": "残業代を再計算しますか？振替後の残り時間で計算します。残業時間は変わりません。",
+    "labelCompensatoryConvertFromDate": "残業 {date} から",
+    "@labelCompensatoryConvertFromDate": {
+        "placeholders": {
+            "date": {}
+        }
+    },
+    "labelSpecialLeaveQuota": "年間付与日数",
+    "hintSpecialLeaveQuotaDays": "日数を入力（例：7 または 7.5）",
+    "labelSpecialLeaveYear": "{year}年",
+    "@labelSpecialLeaveYear": {
+        "placeholders": {
+            "year": {}
+        }
+    },
+    "labelSpecialLeaveUsed": "使用済み",
+    "labelSpecialLeaveRemaining": "残り",
+    "labelSpecialLeaveRemainingShort": "残り {days} 日",
+    "@labelSpecialLeaveRemainingShort": {
+        "placeholders": {
+            "days": {}
+        }
+    },
+    "labelSpecialLeaveDaysValue": "{days} 日",
+    "@labelSpecialLeaveDaysValue": {
+        "placeholders": {
+            "days": {}
+        }
+    },
+    "labelSpecialLeaveRecords": "使用記録",
+    "emptySpecialLeaveRecords": "特別休暇の記録はまだありません",
+    "msgSpecialLeaveMinHalfDay": "特別休暇の最小単位は0.5日（4時間）です",
+    "actionEdit": "編集",
+    "actionDelete": "削除",
+    "msgNoDataToday": "本日の記録はありません。",
+    "symbolColon": "：",
+    "hourlyWorkHoursWage": "実働 {hours} 時間、給与：",
+    "@hourlyWorkHoursWage": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "hourlyOvertimeHoursFee": "残業 {hours} 時間、残業代：",
+    "@hourlyOvertimeHoursFee": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgConfirmSaveDeduction": "現在の控除設定を保存しますか？",
+    "dialogDeleteContentDeductionItem": "控除項目「{name}」を削除しますか？削除すると一覧に表示されなくなります。",
+    "@dialogDeleteContentDeductionItem": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "dialogDeleteContentAllowanceItem": "手当「{name}」を削除しますか？削除すると一覧に表示されなくなります。",
+    "@dialogDeleteContentAllowanceItem": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "msgItemDeleted": "削除しました",
+    "allowanceTierModeTitle": "支給ルール",
+    "allowanceTierModeSingle": "条件1つ",
+    "allowanceTierModeLadder": "段階条件（高い方だけ支給）",
+    "allowanceTierModeHint": "例：2時間で50、3時間で100。当日3時間なら100のみ（合算なし）。",
+    "allowanceTierAdd": "段階を追加",
+    "allowanceTierHoursLabel": "最低",
+    "allowanceTierAmountLabel": "金額",
+    "allowanceMsgInputValidTier": "各段階の時間と金額を入力してください",
+    "allowanceMsgDuplicateTierHours": "各段階の時間条件は重複できません",
+    "allowanceTierDetailTitle": "{name}の明細",
+    "@allowanceTierDetailTitle": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "allowanceTierDetailEmpty": "この期間に該当する日がありません",
+    "allowanceTierDetailRow": "{hours}時間（{threshold}時間以上）",
+    "@allowanceTierDetailRow": {
+        "placeholders": {
+            "hours": {},
+            "threshold": {}
+        }
+    },
+    "allowanceTierDetailTotal": "合計",
+    "allowanceHourlyDetailSummary": "単価 {rate} × 合計 {hours} 時間",
+    "@allowanceHourlyDetailSummary": {
+        "placeholders": {
+            "rate": {},
+            "hours": {}
+        }
+    },
+    "allowanceHourlyDetailNotMet": "合計 {hours} 時間（基準 {threshold} 時間未満）",
+    "@allowanceHourlyDetailNotMet": {
+        "placeholders": {
+            "hours": {},
+            "threshold": {}
+        }
+    },
+    "allowanceHourlyDetailDayHours": "{hours} 時間",
+    "@allowanceHourlyDetailDayHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelDeductionAmount": "控除金額",
+    "suffixYuan": "円",
+    "dialogTitleAddCustomItem": "項目のカスタム追加",
+    "hintEnterItemName": "項目名を入力してください",
+    "hintEnterAmount": "金額を入力してください",
+    "appBarTitleDeductionItems": "控除・差し引き項目",
+    "labelAmountMoney": "金額: ￥{amount}",
+    "@labelAmountMoney": {
+        "placeholders": {
+            "amount": {}
+        }
+    },
+    "btnAddCustomItem": "カスタム項目を追加",
+    "monthJan": "1月",
+    "monthFeb": "2月",
+    "monthMar": "3月",
+    "monthApr": "4月",
+    "monthMay": "5月",
+    "monthJun": "6月",
+    "monthJul": "7月",
+    "monthAug": "8月",
+    "monthSep": "9月",
+    "monthOct": "10月",
+    "monthNov": "11月",
+    "monthDec": "12月",
+    "titleStandardHoursSetting": "所定・法定労働時間設定",
+    "actionSet": "設定",
+    "shortWeekdaySun": "日",
+    "shortWeekdayMon": "月",
+    "shortWeekdayTue": "火",
+    "shortWeekdayWed": "水",
+    "shortWeekdayThu": "木",
+    "shortWeekdayFri": "金",
+    "shortWeekdaySat": "土",
+    "titleSelectWorkSystem": "給与・勤怠モード設定",
+    "settingsWorkHourMode": "勤怠モード",
+    "settingsSalaryRelated": "勤務と給与",
+    "labelWage": "基本給",
+    "labelOvertimeWage": "残業代",
+    "labelTotalIncomeSimple": "総支給額",
+    "menuLanguage": "言語",
+    "menuCountry": "国・地域",
+    "areaTaiwan": "台湾",
+    "areaJapan": "日本",
+    "areaKorea": "韓国",
+    "areaHongkong": "香港",
+    "languageEn": "English",
+    "languageZh": "简体中文",
+    "languageZhHant": "繁體中文",
+    "appBarTitleLanguage": "言語",
+    "appBarTitleCountry": "国・地域",
+    "appBarTitleExport": "データ出力・エクスポート",
+    "labelExportRange": "出力範囲",
+    "labelStartDate": "開始日",
+    "labelEndDate": "終了日",
+    "viewRangePickerTitle": "表示期間を選択",
+    "viewRangeResetPayPeriod": "締め日サイクルに戻す",
+    "viewRangeCustomHint": "一時的な表示です。手当・手取りは締め日サイクルでご確認ください。",
+    "hintMidCycleMonthlySalary": "この期間は {date} から新しい基本給 {salary} を使用します",
+    "@hintMidCycleMonthlySalary": {
+        "placeholders": {
+            "date": {},
+            "salary": {}
+        }
+    },
+    "msgExportSuccess": "出力が完了しました",
+    "msgNoDataToExport": "出力対象のデータがありません",
+    "btnSaveToLocal": "端末に保存",
+    "msgFileSaved": "ファイルが保存されました: {path}",
+    "@msgFileSaved": {
+        "placeholders": {
+            "path": {}
+        }
+    },
+    "calendarTotalHours": "総実働時間",
+    "calendarOvertimeHours": "総残業時間",
+    "calendarOvertimeIncome": "残業代",
+    "calendarOvertimeDetail": "残業明細",
+    "calendarMonthHours": "総労働時間",
+    "calendarMonthIncome": "給与予測額",
+    "calendarPeriodHoursWeekly": "週次総労働時間",
+    "calendarPeriodHoursBiweekly": "隔週総労働時間",
+    "calendarPeriodHoursSemiMonthly": "半月総労働時間",
+    "calendarPeriodIncomeWeekly": "週次給与",
+    "calendarPeriodIncomeBiweekly": "隔週給与",
+    "calendarPeriodIncomeSemiMonthly": "半月給与",
+    "labelNetIncomeWeekly": "週次手取り額",
+    "labelNetIncomeBiweekly": "隔週手取り額",
+    "labelNetIncomeSemiMonthly": "半月手取り額",
+    "btnViewDetail": "詳細を見る",
+    "calendarShortRest": "休",
+    "labelLeaveShort": "公休",
+    "labelPartTime": "アルバイト",
+    "formatHoursMinutes": "{h}h {m}m",
+    "@formatHoursMinutes": {
+        "placeholders": {
+            "h": {},
+            "m": {}
+        }
+    },
+    "formatHoursOnly": "{h}h",
+    "@formatHoursOnly": {
+        "placeholders": {
+            "h": {}
+        }
+    },
+    "formatZeroHours": "0時間0分",
+    "btnAddRecordShort": "手動追加",
+    "dialogSelectShift": "シフト",
+    "labelIncome": "見込給与",
+    "labelIncomeDetail": "給与明細",
+    "btnReset": "リセット",
+    "hintClickToSelect": "選択してください",
+    "allowanceSaveSuccess": "手当を保存しました",
+    "allowanceTitleEdit": "{item}の編集",
+    "@allowanceTitleEdit": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowancePayoutTypeAllowance": "支給タイプ",
+    "allowancePayoutTypeDeduction": "控除タイプ",
+    "allowanceMonthly": "月単位",
+    "allowanceDaily": "日単位",
+    "allowanceHourly": "時間単位",
+    "allowancePayoutHintMonthly": "毎月の定額支給。出勤日数の下限を条件にできます。",
+    "allowancePayoutHintDaily": "日額支給。地域の日区分と時間条件を付けられます。",
+    "allowancePayoutHintHourly": "単価×集計時間。時間の下限を条件にできます。",
+    "allowancePayoutHintDeductionMonthly": "毎月の控除。定額または割合で計算できます。",
+    "allowancePayoutHintDeductionDaily": "日額控除。日数は自動または手動です。",
+    "allowanceSuffixMonthly": "円/月",
+    "allowanceSuffixDaily": "円/日",
+    "allowanceSuffixHourly": "円/時間",
+    "allowanceHoursSource": "集計する時間",
+    "allowanceHoursOvertime": "残業時間",
+    "allowanceHoursLateNight": "深夜時間",
+    "allowanceHoursTotal": "労働時間",
+    "allowanceHoursCustom": "カスタム",
+    "allowanceHoursTitle": "時間数",
+    "allowanceHintHours": "時間を入力",
+    "allowanceUnitHour": "時間",
+    "allowanceMsgInputValidHours": "有効な時間を入力してください",
+    "allowanceConditionTitle": "支給条件",
+    "allowanceConditionNone": "条件なし（常に支給）",
+    "allowanceConditionEnabled": "条件を満たしたときのみ支給",
+    "allowanceConditionMonthlyEnabled": "出勤日数が足りるときのみ支給",
+    "allowanceConditionMonthlyLeaveDeduct": "Deduct from amount by leave type",
+    "allowanceConditionMonthlyLeaveDeductHint": "Same leave type on the same day deducts once; never below 0. Leave blank to skip that type.",
+    "allowanceLeaveDeductAmountHint": "Deduct amount",
+    "allowanceMsgInputLeaveDeductRule": "Set a deduct amount for at least one leave type",
+    "allowanceConditionDailyEnabled": "条件を満たした日だけ日額を支給",
+    "allowanceConditionHourlyEnabled": "時間の下限を満たすときのみ支給",
+    "allowanceConditionHoursSource": "集計する時間",
+    "allowanceConditionThreshold": "1日あたり少なくとも",
+    "allowanceConditionDailyThreshold": "1日あたりの条件",
+    "allowanceConditionMinDays": "出勤",
+    "allowanceConditionMinDaysHint": "出勤記録がある日を1日とします（休暇除く）。足りない月はこの支給は0です。",
+    "allowanceConditionDayType": "適用日区分",
+    "allowanceConditionDayTypeHint": "平日だけなら「平日」を選んでください。",
+    "allowanceConditionDayTypeAll": "すべての区分",
+    "allowanceMsgInputValidThreshold": "有効な時間条件を入力してください",
+    "allowanceMsgInputValidMinDays": "有効な日数を入力してください",
+    "allowanceAutoDays": "出勤日数を自動取得する（対象：{item}）",
+    "@allowanceAutoDays": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowanceHintAmount": "金額を入力してください",
+    "allowanceDaysTitle": "{item}日数",
+    "@allowanceDaysTitle": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowanceHintDays": "日数を入力してください",
+    "allowanceUnitDay": "日",
+    "allowanceCalcMode": "計算方法",
+    "allowanceCalcFixed": "固定額",
+    "allowanceCalcPercent": "割合",
+    "allowancePercentLabel": "控除割合",
+    "allowanceHintPercent": "割合を入力",
+    "allowanceSuffixPercent": "%",
+    "allowancePercentBase": "計算基準",
+    "allowanceBaseBasicSalary": "基本給",
+    "allowanceBasePayable": "支給総額",
+    "allowanceBaseCustom": "カスタム",
+    "allowanceMsgInputValidPercent": "有効な割合を入力してください",
+    "shiftManagementTitle": "シフト管理",
+    "shiftAddTitle": "シフトを追加",
+    "shiftAddHint": "例：早番、遅番、夜勤",
+    "shiftMaxShifts": "選択できるシフトは最大6個までです",
+    "shiftNameEmpty": "シフト名を入力してください",
+    "shiftNameExists": "このシフト名は既に登録されています",
+    "shiftDefaultTimeTitle": "デフォルト出退勤時刻",
+    "shiftDefaultTimeHint": "シフト選択時に自動入力し、勤務時間を計算します（任意）",
+    "shiftClearDefaultTime": "時刻をクリア",
+    "shiftSetDefaultTime": "タップして出退勤時刻を設定",
+    "overtimeTypeShort": "残業",
+    "attendanceTitle": "打刻・勤怠ルール設定",
+    "attendanceAutoCalc": "退勤時の労働時間自動計算",
+    "attendanceRest4to8": "実働4時間〜8時間未満",
+    "attendanceRestOver8": "実働8時間超え",
+    "attendanceRestNoDeduct": "自動控除なし",
+    "breakDeductionTitle": "休憩ルール",
+    "breakDeductionCustomRules": "カスタム休憩ルール",
+    "breakDeductionWorkFull": "勤務",
+    "breakDeductionDeduct": "控除",
+    "breakDeductionAddRule": "ルールを追加",
+    "breakDeductionHint": "出退勤時刻から総労働時間を算出する際、各「勤務 X 時間」しきい値に達すると対応する分を控除します（最も高い該当ルールを適用）。会社の制度に合わせて調整できます。",
+    "breakDeductionEditRule": "休憩ルールを編集",
+    "breakDeductionInvalidRule": "有効な時間（>0）と分（≥0）を入力してください。",
+    "workScheduleTitle": "勤務時間とリマインダー",
+    "workScheduleFixedTimesSection": "出退勤時刻",
+    "workScheduleFixedTimesHint": "いつもの出勤・退勤時刻を設定します。打刻リマインダーと勤務時間の計算に使います。",
+    "workScheduleReminderSection": "打刻リマインダー",
+    "workScheduleReminderHint": "出退勤の時刻に通知します。「シフト別打刻リマインダー」とは独立し、同時にオンにできます。",
+    "workScheduleNotSet": "未設定",
+    "workScheduleOvertimeSection": "残業計算",
+    "workScheduleSummaryReminderOn": "リマインダーON",
+    "workScheduleSummaryReminderOff": "リマインダーOFF",
+    "workScheduleOvertimeByEndTime": "退勤時刻から残業を自動計算",
+    "workScheduleOvertimeByEndTimeHint": "オンにすると、実際の退勤が上で設定した退勤時刻を超えた分を自動で残業として計算します。",
+    "attendanceWorkScheduleEntry": "固定の出退勤時刻とリマインダー",
+    "workScheduleNormalEndTime": "通常退勤時刻",
+    "workScheduleNormalEndTimeHint": "残業の起算点（例：17:00）",
+    "workScheduleClockInOptional": "任意。記録の事前入力に使用",
+    "workScheduleDailyTimesHint": "実際の出退勤時刻は記録ダイアログまたは打刻で入力してください。このページでは設定しません。",
+    "workScheduleSummaryOff": "総労働時間で計算",
+    "workScheduleSummaryOn": "{time} 以降を残業",
+    "@workScheduleSummaryOn": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "attendanceRestDeduct30": "30分控除",
+    "attendanceRestDeduct1h": "1時間控除",
+    "attendanceClockInReminder": "出勤打刻リマインダー",
+    "attendanceClockOutReminder": "退勤打刻リマインダー",
+    "attendanceFixedReminderSection": "固定出退勤の打刻リマインダー",
+    "attendanceFixedReminderHint": "毎日同じ出退勤時間向け。「シフト別打刻リマインダー」とは独立し、同時にオンにできます。",
+    "attendanceShiftReminderSection": "シフト別打刻リマインダー",
+    "attendanceShiftReminderHint": "交代勤務向け。シフトごとに曜日と時刻を個別設定できます。",
+    "attendanceHoursCalcSection": "勤務時間の計算",
+    "attendanceShortcutSection": "ホーム画面ショートカット",
+    "attendanceShortcutHint": "追加するとワンタップで出勤・退勤できます。表示名は状態に応じて自動更新されます。",
+    "attendanceShortcutIosHint": "iPhone では2つの方法があります：アプリアイコンの長押し、または「ショートカット」で本アプリの「出退勤打刻」をホーム画面に追加。",
+    "attendanceShortcutIosSectionHint": "iPhone では2つの方法があります。どちらか一方、または両方を使えます。",
+    "attendanceShortcutIosSectionHintLongPressOnly": "この iOS バージョンでは、アプリアイコンの長押し打刻のみ利用できます。",
+    "attendanceShortcutIosLongPressTitle": "アプリアイコンを長押し",
+    "attendanceShortcutIosMethod1Title": "方法1：アプリアイコンを長押し",
+    "attendanceShortcutIosMethod1Body": "有効化後、ホーム画面の {appName} を長押しし、「出勤打刻／退勤打刻」をタップします。",
+    "attendanceShortcutIosMethod2Title": "方法2：「ショートカット」→ ホーム画面に追加",
+    "attendanceShortcutIosMethod2Body": "「ショートカット」アプリに {appName} の「出退勤打刻」が自動表示されます。長押し →「ホーム画面に追加」で、タップ出勤／退勤できます。",
+    "attendanceShortcutIosEnableQuickAction": "長押し打刻を有効にする",
+    "attendanceShortcutIosCreateHome": "「ショートカット」を開いて追加",
+    "attendanceShortcutIosGuideTitle": "ホーム画面に追加（タップ打刻）",
+    "attendanceShortcutIosGuideSteps": "1.「ショートカット」で本アプリの「出退勤打刻」を見つける（打刻用アイコンが表示されます）\n2. 長押し →「ホーム画面に追加」\n3. 名前が「出退勤打刻」であることを確認して追加\n\nホーム画面がアプリアイコンのままの場合：下で打刻アイコンを写真に保存し、追加時にアイコンをタップしてその写真を選んでください。",
+    "attendanceShortcutIosCopyLink": "打刻リンクをコピー",
+    "attendanceShortcutIosOpenShortcuts": "「ショートカット」を開く",
+    "attendanceShortcutIosOpenShortcutsFailed": "「ショートカット」を開けませんでした。手動で開いてください。",
+    "attendanceShortcutIosShareIcon": "打刻アイコンを保存",
+    "attendanceShortcutIosIconShared": "共有シートから写真に保存してください",
+    "attendanceShortcutIosIconShareFailed": "打刻アイコンを保存できませんでした",
+    "attendanceShortcutIosLinkCopied": "打刻リンクをコピーしました",
+    "attendanceShortcutIosQuickActionEnabled": "長押し打刻を有効にしました。ホーム画面のアプリアイコンを長押しして使ってください。",
+    "attendanceShortcutIosQuickActionOn": "長押し打刻：オン",
+    "attendanceShortcutIosQuickActionOff": "長押し打刻：オフ",
+    "attendanceShortcutCreate": "ショートカットを追加",
+    "attendanceShortcutUpdateLabel": "表示名を更新",
+    "attendanceShortcutPinned": "ショートカットを追加済み",
+    "attendanceShortcutNotPinned": "まだ追加されていません",
+    "attendanceShortcutNotSupported": "この端末では非対応です",
+    "attendanceShortcutPinRequested": "システムダイアログで追加を確認してください",
+    "attendanceShortcutPinFailed": "ショートカットを追加できませんでした",
+    "attendanceShortcutCreated": "ショートカットを追加しました",
+    "attendanceShortcutCurrentAction": "表示：{action}",
+    "@attendanceShortcutCurrentAction": {
+        "placeholders": {
+            "action": {
+                "type": "String"
+            }
+        }
+    },
+    "attendanceShortcutLabelUpdated": "表示名を更新しました",
+    "shortcutLabelClockToggle": "出退勤打刻",
+    "shortcutLabelClockIn": "出勤打刻",
+    "shortcutLabelClockOut": "退勤打刻",
+    "shortcutLongLabelClockIn": "タップして出勤打刻",
+    "shortcutLongLabelClockOut": "タップして退勤打刻",
+    "shortcutLabelDoneToday": "本日完了",
+    "shortcutLongLabelDoneToday": "本日の出退勤は完了",
+    "msgShortcutAlreadyDoneToday": "本日の出勤・退勤は完了しています",
+    "shiftReminderSettingsTitle": "シフト別打刻リマインダー設定",
+    "shiftReminderSettingsEntry": "シフト別に打刻リマインダーを設定",
+    "shiftReminderSettingsHint": "「固定出退勤の打刻リマインダー」とは独立。有効にしたシフトごとに、選択した曜日の平日で14日分の打刻リマインダーを個別に予約します。同じ日に複数シフトがある場合はそれぞれ通知します。",
+    "shiftReminderEnabled": "リマインダーを有効にする",
+    "shiftReminderWeekdays": "曜日",
+    "shiftReminderSummaryOff": "未設定",
+    "shiftReminderSummaryNoWeekdays": "曜日を選択",
+    "shiftReminderWeekdaySep": "・",
+    "shiftReminderRestHint": "休みシフトは設定不要",
+    "attendanceWorkHoursReminder": "記録リマインダー",
+    "settingsAttendanceClockReminder": "出退勤打刻リマインダー",
+    "attendanceWorkHoursReminderTime": "リマインダー時刻",
+    "dialogSelectWorkHoursReminderTime": "リマインダー時刻を選択",
+    "settingsCoinSound": "記録サウンド",
+    "settingsWeekStart": "週の始まり",
+    "settingsWeekStartSunday": "日曜日",
+    "settingsWeekStartMonday": "月曜日",
+    "dialogSettingsTitle": "入力項目の表示設定",
+    "dialogSettingsHint": "ホーム画面の「勤務記録」入力項目の表示／非表示を切り替えます。給与計算には影響しません。",
+    "dialogSubtitleWorkDayType": "「平日／所定休日／法定休日」の選択項目を表示",
+    "labelStartEndTime": "始業・終業時刻",
+    "dialogSubtitleStartEndTime": "「始業・終業時刻」の入力欄を表示",
+    "dialogSubtitleJobName": "「勤務先・仕事名」の選択項目を表示",
+    "dialogSubtitleShift": "「シフト」の選択項目を表示（早番・遅番など）",
+    "dialogSubtitleDurationOvertime": "「残業時間」の入力欄を表示",
+    "dialogSubtitleDurationWork": "「実働時間」の入力欄を表示",
+    "dialogSubtitleOvertimeWage": "残業代の試算結果を表示",
+    "dialogSubtitleRemark": "「メモ」欄を表示",
+    "dialogSubtitleRequiredHours": "所定労働時間（標準8時間）を設定。超過分を残業として計算",
+    "labelCompanyName": "会社名・勤務先",
+    "hintCompanyName": "会社名または勤務先名を入力",
+    "msgSelectLeaveType": "休暇・欠勤の種類を選択してください",
+    "msgInputValidLeaveDuration": "正しい休暇時間を入力してください",
+    "msgInputValidOvertimeWage": "正確な残業手当の金額を入力してください",
+    "msgInputWorkDuration": "就業時間(実働)を入力してください",
+    "labelLeaveType": "休暇・欠勤の種類",
+    "labelLeaveDuration": "日数・時間",
+    "labelLeaveDeductionAmount": "欠勤控除額",
+    "labelCalculationRule": "計算ルール",
+    "labelFormula": "計算式",
+    "labelResult": "計算結果",
+    "labelCustomAmount": "カスタム金額",
+    "msgInputValidAmount": "正しい金額を入力してください",
+    "labelLeaveDeductionSettings": "休暇・欠勤控除の設定",
+    "labelLeaveTypeDeductionSettings": "{type}控除の設定",
+    "@labelLeaveTypeDeductionSettings": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelLeaveTypeDeductionMode": "{type}控除モード",
+    "@labelLeaveTypeDeductionMode": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelLeaveTypeDeductionRecords": "{type}控除履歴",
+    "@labelLeaveTypeDeductionRecords": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelFormulaColon": "計算公式：",
+    "labelDeductionAmountColon": "控除金額：",
+    "suffixPerHour": "/時間",
+    "labelLeaveTypeDeductionAmount": "{type} 控除合計額",
+    "@labelLeaveTypeDeductionAmount": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "formulaLeaveDeduction": "{amount}/h × {hours} 時間 = {total}",
+    "@formulaLeaveDeduction": {
+        "placeholders": {
+            "amount": {},
+            "hours": {},
+            "total": {}
+        }
+    },
+    "formulaLeaveDeductionPercent": "{mult}% × {salary} × {hours} 時間 = {total}",
+    "@formulaLeaveDeductionPercent": {
+        "placeholders": {
+            "mult": {},
+            "salary": {},
+            "hours": {},
+            "total": {}
+        }
+    },
+    "labelWorkDuration": "実働時間",
+    "labelRequiredHours": "所定労働時間",
+    "hintRequiredHoursSubtitle": "※休憩時間を除いた「実働時間」を入力してください（通常は 8.0）",
+    "labelOvertimeFee": "残業手当",
+    "hintInputAmount": "金額を入力してください",
+    "msgAutoCalcFailed": "自動計算に失敗しました ({error})",
+    "@msgAutoCalcFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgComprehensiveHours": "実働時間 {hours}",
+    "@msgComprehensiveHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "suffixHours": "時間",
+    "formatDateMW": "{month} {weekday}",
+    "@formatDateMW": {
+        "placeholders": {
+            "month": {},
+            "weekday": {}
+        }
+    },
+    "formatDateMDW": "{month}月{day}日({weekday})",
+    "@formatDateMDW": {
+        "placeholders": {
+            "month": {},
+            "day": {},
+            "weekday": {}
+        }
+    },
+    "workSystemOvertime": "残業管理",
+    "workSystemHourly": "時給・日給",
+    "workSystemComprehensive": "勤務記録",
+    "workSystemMonthlyThreshold": "月次精算",
+    "appBarTitleWorkSystem": "勤怠モード選択",
+    "workSystemFullTitle0": "残業管理 ｜ 残業のみ記録",
+    "workSystemFullTitle1": "時給・日給 ｜ アルバイト・パート向け",
+    "workSystemFullTitle2": "勤務記録 ｜ 出退勤記録",
+    "workSystemDescription0Tw": "普段の記録は不要で、残業時間のみ入力。1.34/1.67倍の割増賃金を自動計算。",
+    "workSystemDescription1Tw": "時給または日給に対応。稼働時間を記録し、給与と残業代を自動計算。",
+    "workSystemDescription2Tw": "総労働時間または出退勤を記録。国定祝日を判定し、残業代を自動計算。",
+    "workSystemDescription3Tw": "月間の規定労働時間を超えた分を、月末にまとめて残業代として精算。",
+    "workSystemDescription0Jp": "残業時間だけを直接入力。毎日の打刻なしで残業代を計算。",
+    "workSystemDescription1Jp": "時給または日給に対応。働いた時間を入力し、深夜手当や残業代を自動計算。",
+    "workSystemDescription2Jp": "毎日の勤務時間を記録。1日8hや週40hを超えた残業代を日ごとに自動で集計。",
+    "workSystemDescription3Jp": "毎日の残業は計算せず、月末に月法定上限（171.4h等）を超えた分だけを集計。",
+    "workSystemDescription0Ko": "残業時間のみ入力。1.5倍の延長・休日割増賃金を自動計算。",
+    "workSystemDescription1Ko": "時給または日給に対応。労働時間を入力し、夜間割増と残業代を自動計算。",
+    "workSystemDescription2Ko": "毎日の労働時間を記録。1日8時間超の残業代と夜間割増を自動集計。",
+    "workSystemDescription3Ko": "毎日の残業は計算せず、月末に月の所定労働時間を超えた分だけを集計して割増賃金を計算。",
+    "workSystemDescription0Th": "残業時間のみ記録。タイ労働法に基づく割増率を自動計算。",
+    "workSystemDescription1Th": "時給または日給に対応。稼働時間を記録し、給与と残業代を計算。",
+    "workSystemDescription2Th": "全労働時間を記録。通常勤務日／週休／祝日に分けて残業を計算。",
+    "workSystemDescription0Contract": "{area}記加班：残業時間のみ入力。契約倍率で残業代を自動計算。",
+    "@workSystemDescription0Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "workSystemDescription1Contract": "{area}時給・日給：稼働時間を記録し、契約倍率で給与と残業代を自動計算。",
+    "@workSystemDescription1Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "workSystemDescription2Contract": "{area}総労働時間：出退勤を記録し、日タイプ別に契約倍率で残業代を計算。",
+    "@workSystemDescription2Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "contractRateSectionTitle": "残業倍率",
+    "contractRateSectionHint": "契約に基づき残業倍率を設定（0可）。{area}に法定残業公式はありません。",
+    "@contractRateSectionHint": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "contractRateMultiplierUnit": "倍",
+    "contractRateInputHint": "例：1.5",
+    "contractRateWeekday": "平日残業倍率",
+    "contractRateRestDay": "休日残業倍率",
+    "contractRateHoliday": "祝日残業倍率",
+    "contractNightPremiumEnable": "深夜割増",
+    "contractRateNight": "深夜割増倍率",
+    "contractNightWindowTitle": "深夜時間帯",
+    "contractNightWindowHint": "この時間帯の労働には、通常賃金に加えて深夜割増を加算します。開始が終了より後の場合は日をまたぎます（例：22:00〜05:00）。",
+    "contractNightStart": "開始時刻",
+    "contractNightEnd": "終了時刻",
+    "contractLateNightFieldLabel": "深夜労働時間",
+    "contractDayTypeWeekday": "平日",
+    "contractDayTypeRestDay": "休日",
+    "contractDayTypeHoliday": "祝日",
+    "contractOvertimeLabelWeekday": "平日残業",
+    "contractOvertimeLabelRestDay": "休日残業",
+    "contractOvertimeLabelHoliday": "祝日残業",
+    "contractOvertimeLabelNight": "深夜割増",
+    "contractHourlyRuleWeekday": "平日：所定内は通常賃金；超過分 × 時給 × 平日倍率",
+    "contractHourlyRuleRestDay": "休日：全時間 × 時給 × 休日倍率",
+    "contractHourlyRuleHoliday": "祝日：全時間 × 時給 × 祝日倍率",
+    "contractMonthlyRuleWeekday": "平日：所定内は月給に含む；超過分 × 時給 × 平日倍率",
+    "contractMonthlyRuleRestDay": "休日：全時間 × 時給 × 休日倍率",
+    "contractMonthlyRuleHoliday": "祝日：全時間 × 時給 × 祝日倍率",
+    "contractNightRule": "深夜割増＝深夜時間 × 時給 × 倍率。追加分のみで、通常賃金は含みません。例：0.5＝1時間あたり +0.5倍。",
+    "contractRateNightHint": "例：0.5（+0.5倍）",
+    "contractHourlyAutoCalcHint": "月給 {monthly} ÷ {divisor} = 時給 {hourly}",
+    "@contractHourlyAutoCalcHint": {
+        "placeholders": {
+            "monthly": {},
+            "divisor": {},
+            "hourly": {}
+        }
+    },
+    "workSystemFullTitle3": "月次精算 ｜ フレックス向け",
+    "labelMonthlyStandardHours": "月間所定労働時間",
+    "hintMonthlyStandardHours": "当月の累計労働時間がこの値を超えた分を残業（時間外労働）として計算",
+    "hintMonthlyStandardHoursAuto": "デフォルト：{workDays} 営業日 × 8 時間（土日・祝日を除く）",
+    "@hintMonthlyStandardHoursAuto": {
+        "placeholders": {
+            "workDays": {
+                "type": "int"
+            }
+        }
+    },
+    "hintMonthlyStandardHoursGrid": "月をタップして、その月の所定労働時間を設定できます。未設定の月は営業日（土日・祝日を除く）× 8 時間で自動計算されます。",
+    "onboardingSelectTitle": "給与形態を選択してください",
+    "onboardingSkipSetup": "後で設定する",
+    "onboardingOptionTitle0": "月給制（固定勤務）",
+    "onboardingOptionDesc0": "土日休みなど、毎日決まった時間で働く方",
+    "onboardingOptionTitle1": "月給制（シフト・変形勤務）",
+    "onboardingOptionDesc1": "日によって勤務時間が変わる方",
+    "onboardingOptionTitle2": "時給・日給",
+    "onboardingOptionDesc2": "時給または日給で働く方。日々の収入を把握したい",
+    "onboardingOptionTitle3": "フレックスタイム制",
+    "onboardingOptionDesc3": "毎日の残業ではなく、月ごとの総労働時間で管理する方",
+    "onboarding2Title": "主にどの項目を記録したいですか？",
+    "onboarding2OptionTitle0": "残業時間だけ記録",
+    "onboarding2OptionDesc0": "打刻不要。残業代を自動計算",
+    "onboarding2OptionTitle1": "出退勤を記録",
+    "onboarding2OptionDesc1": "出退勤を入力。勤務時間と残業を自動計算",
+    "onboarding2OptionTitle2": "勤務時間を記録",
+    "onboarding2OptionDesc2": "時刻入力不要。1日の総時間をシンプルに入力",
+    "labelFormulaShort": "ロジック：",
+    "labelDescriptionShort": "説明：",
+    "msgSaveSuccessShort": "保存完了",
+    "labelFixedAmount": "固定金額控除",
+    "labelPercentOfHourly": "時給ベースの割合控除",
+    "labelSelectDeductionMode": "控除計算方法の選択",
+    "hintDeductionFormula": "説明：控除割合(%) × 基準時給 ＝ 1時間あたりの控除額",
+    "hintDeductionPerHour": "ヒント：ここに表示されているのは1時間あたりの控除額です。実際の控除額は、入力された休暇時間に基づいて自動算出されます。",
+    "labelCustomLeaveTypes": "カスタム休暇",
+    "btnAddCustomLeaveType": "休暇を追加",
+    "dialogAddCustomLeaveTypeTitle": "休暇を追加",
+    "labelLeaveTypeName": "休暇名",
+    "labelCustomLeavePaid": "有給（控除なし）",
+    "labelPaidLeaveShort": "有給",
+    "labelUnpaidLeaveShort": "無給",
+    "hintCustomLeaveTypesEmpty": "会社独自の休暇（結婚・忌引・生理休暇など）を追加できます。",
+    "dialogDeleteCustomLeaveType": "休暇「{name}」を削除しますか？既存の記録は残りますが、以降は選択できません。",
+    "@dialogDeleteCustomLeaveType": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "msgCustomLeaveTypeAdded": "休暇を追加しました",
+    "msgCustomLeaveTypeDeleted": "休暇を削除しました",
+    "msgCustomLeaveTypeNameEmpty": "休暇名を入力してください",
+    "msgCustomLeaveTypeDuplicate": "同じ名前の休暇が既にあります",
+    "labelDate": "日付",
+    "autoPrefillLastRecordToast": "前回の勤務記録の内容を自動反映しました（設定でオフにできます）",
+    "btnAutofillLastRecord": "コピー",
+    "copyLastRecordSuccessToast": "前回の勤務記録を反映しました",
+    "copyLastRecordNotFoundToast": "コピー可能な過去の記録がありません",
+    "btnClearPrefill": "クリア",
+    "dialogAutoPrefillLastRecord": "前回記録を自動入力",
+    "dialogSubtitleAutoPrefillLastRecord": "新規入力時に、直近14日以内の記録内容を自動で引き継ぎます",
+    "dialogSubtitleOvertimeByEndTime": "退勤時刻 {time}。この時刻を超えた分が残業になります",
+    "@dialogSubtitleOvertimeByEndTime": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "labelExportFields": "出力項目の選択",
+    "exportSelectedFieldCount": "{count} 個の項目を選択中",
+    "@exportSelectedFieldCount": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "displayMonthlySalary": "月給：{symbol}{value}",
+    "@displayMonthlySalary": {
+        "placeholders": {
+            "symbol": {},
+            "value": {}
+        }
+    },
+    "hintCustomHours": "カスタム時間",
+    "errorRequiredHoursPositive": "正の数値を入力してください",
+    "labelNoWorkRecords": "勤務データなし",
+    "displayOvertimeFee": "残業手当：{amount}",
+    "@displayOvertimeFee": {
+        "placeholders": {
+            "amount": {}
+        }
+    },
+    "displayHourlySalary": "時給：{symbol}{value}/h",
+    "@displayHourlySalary": {
+        "placeholders": {
+            "symbol": {},
+            "value": {}
+        }
+    },
+    "languageJa": "日本語",
+    "languageKo": "한국어",
+    "labelStandardHours": "所定労働時間",
+    "labelActualHours": "実働時間",
+    "labelMonthlyQuotaExcess": "所定超過",
+    "hintThresholdQuotaExcess": "実労働時間から所定労働時間を引いた値です。",
+    "labelThresholdPremiumBreakdown": "割増賃金内訳",
+    "hintThresholdPremiumNote": "法定休日・深夜等は上記の所定超過とは別に計算され、同一時間の二重計算はありません。",
+    "labelNoThresholdPremiumData": "この期間に割増賃金内訳はありません",
+    "labelSalaryBreakdownTitle": "月給の内訳",
+    "hintSalaryBreakdown": "給与明細・雇用契約書の記載に合わせて入力してください",
+    "hintHourlySalaryUsage": "残業代の計算に使用します。手動で変更できます。",
+    "labelColumnItem": "項目名",
+    "labelColumnHours": "時間数",
+    "labelColumnAmount": "金額",
+    "dialogRatingTitle": "EasySalaryを気に入っていますか？",
+    "dialogRatingMessage": "ご意見は改善の参考になります。",
+    "btnRatingLater": "後で",
+    "btnRatingRate": "👍 気に入った",
+    "btnRatingFeedback": "💬 フィードバック",
+    "weeklyHolidayAllowanceName": "週休手当",
+    "weeklyHolidayAllowanceDetailTitle": "{name} ({jobName})",
+    "@weeklyHolidayAllowanceDetailTitle": {
+        "placeholders": {
+            "name": {},
+            "jobName": {}
+        }
+    },
+    "labelCalculationMethod": "計算方法",
+    "labelWeeklyBreakdown": "週別内訳",
+    "labelWeekPeriod": "週",
+    "labelAttendanceDays": "出勤日数",
+    "labelEligibleWeekCount": "対象週",
+    "suffixWeekUnit": "週",
+    "labelTotalAmount": "合計",
+    "weeklyHolidayAllowanceFormulaLine": "{name} = (週 {hours}時間 ÷ {days}日) × {hourlyWage}\n= {dailyHours}時間 × {hourlyWage} = {weeklyAmount}",
+    "@weeklyHolidayAllowanceFormulaLine": {
+        "placeholders": {
+            "name": {},
+            "hours": {},
+            "days": {},
+            "hourlyWage": {},
+            "dailyHours": {},
+            "weeklyAmount": {}
+        }
+    },
+    "weeklyHolidayAllowanceAttendanceDays": "{actual}/{required}日",
+    "@weeklyHolidayAllowanceAttendanceDays": {
+        "placeholders": {
+            "actual": {},
+            "required": {}
+        }
+    },
+    "weeklyHolidayAllowanceWorkDaysLabel": "週所定労働日数",
+    "weeklyHolidayAllowanceHoursLabel": "週所定労働時間",
+    "suffixWorkDayUnit": "日",
+    "workSystemDescription0Id": "残業時間のみ記録。インドネシアPP 35/2021の段階割増で計算。",
+    "workSystemDescription1Id": "時給または日給に対応。平日1.5/2.0、休祝日2/3/4の段階で計算。",
+    "workSystemDescription2Id": "全勤務を記録。日区分と所定労働時間で段階残業を計算。",
+    "workSystemDescription0Sg": "残業のみ記録。シンガポールMOMの休日日給段階と1.5倍残業。",
+    "workSystemDescription1Sg": "時給または日給に対応。平日は所定超1.5倍、休日は日給段階、祝日は実働×時給＋追加1日分＋超過分の残業。",
+    "workSystemDescription2Sg": "全勤務を記録。平日・休日・祝日と所定時間で割増を計算。",
+    "workSystemDescription0Us": "OT-only. Nonexempt FLSA Federal or California overtime rules.",
+    "workSystemDescription1Us": "Hourly or day rate. Federal weekly 40h OT or California daily/7th-day/weekly rules.",
+    "workSystemDescription2Us": "Record all hours; overtime by selected US rules (Federal or California).",
+    "aiAssistantTitle": "AIアシスタント",
+    "aiAssistantGreetingOt": "こんにちは。EasySalaryアシスタントです。\n例：「今日残業2時間」「今月の残業は？」「休日出勤の計算は？」",
+    "aiAssistantGreetingFull": "こんにちは。EasySalaryアシスタントです。\n例：「今日11時間働いた」「今月の残業は？」「休日出勤の計算は？」",
+    "aiAssistantGreetingHourly": "こんにちは。EasySalaryアシスタントです。\n例：「今日6時間働いた」「今月の収入は？」「休日出勤の計算は？」",
+    "aiModeText": "文字",
+    "aiModeVoice": "音声",
+    "aiInputHintOt": "残業記録・今月確認・ルール質問…",
+    "aiInputHintFull": "勤務記録・残業確認・ルール質問…",
+    "aiInputHintHourly": "勤務記録・収入確認・ルール質問…",
+    "aiVoiceTapToSpeak": "長押しで話す",
+    "aiVoiceStop": "離すと送信",
+    "aiVoiceTranscribing": "認識中…",
+    "aiVoiceSending": "送信中…",
+    "aiRequestFailed": "リクエスト失敗：{error}",
+    "@aiRequestFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "aiEmptyReply": "返信を生成できませんでした。言い方を変えてもう一度お試しください。",
+    "aiProcessedOk": "完了しました。",
+    "aiSpeechUnavailable": "音声入力にはマイクの許可が必要です。設定で許可するか、文字入力をご利用ください。",
+    "aiVoiceEmpty": "聞き取れませんでした。もう一度話すか、文字で入力してください。",
+    "aiInputTooLong": "長すぎます（最大 {max} 文字）。",
+    "@aiInputTooLong": {
+        "placeholders": {
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "aiErrorAppCheck": "App Checkの検証に失敗しました。Firebase Consoleでこの端末のdebug tokenを登録してください。",
+    "aiErrorTimeout": "AIの応答がタイムアウトしました。ネットワークを確認して再試行してください。",
+    "aiErrorRateLimit": "App Checkの試行が多すぎます。5〜10分待ってから再試行してください。",
+    "aiErrorFirebaseTimeout": "Firebaseの初期化がタイムアウトしました。ネットワークとApp Checkを確認してください。",
+    "aiErrorDailyLimit": "本日のAI利用上限（{limit}回）に達しました。明日またお試しいただくか、手動入力をご利用ください。",
+    "@aiErrorDailyLimit": {
+        "placeholders": {
+            "limit": {
+                "type": "int"
+            }
+        }
+    },
+    "aiChatHistory": "チャット履歴",
+    "aiChatNew": "新しいチャット",
+    "aiChatEmpty": "まだ会話がありません。\n「新しいチャット」で開始できます。",
+    "aiChatUntitled": "無題のチャット",
+    "aiChatDeleteTitle": "チャットを削除しますか？",
+    "aiChatDeleteContent": "この会話はこの端末から削除されます。",
+    "aiChatMessageCount": "{count} 件のメッセージ",
+    "schedulePageTitle": "シフト",
+    "scheduleManagementTitle": "シフト表管理",
+    "workPatternFixed": "固定勤務",
+    "workPatternRoster": "シフト",
+    "scheduleShiftTypes": "勤務区分",
+    "scheduleNoRule": "まだシフトがありません。何日で一周するか、曜日で決められます。",
+    "scheduleSetCycle": "何日で一周",
+    "scheduleSetWeekdays": "曜日で",
+    "scheduleCycleSummary": "{work}勤{rest}休",
+    "scheduleWeekdaySummary": "毎週固定",
+    "schedulePlannedHoursValue": "出勤日 {hours} 時間",
+    "scheduleStartDate": "開始日",
+    "scheduleWorkDays": "出勤日数",
+    "scheduleRestDays": "休日数",
+    "schedulePlannedHours": "所定労働時間",
+    "scheduleRestMark": "休",
+    "scheduleHolidayMark": "祝",
+    "scheduleHolidayNote": "祝日。この日のシフトはそのまま",
+    "scheduleSkipHolidays": "祝日は周期に数えない",
+    "scheduleSkipHolidaysHint": "この日は休み。以降のシフトは繰り下がる",
+    "scheduleHolidaySkipNote": "祝日。この日は休み、以降のシフトは繰り下がる",
+    "scheduleEditDay": "この日を変更",
+    "scheduleFollowRule": "ルールに戻す",
+    "scheduleMarkRest": "この日は休み",
+    "scheduleClearDay": "この日を解除",
+    "scheduleThisDayEmpty": "シフトなし",
+    "scheduleThisDayRest": "休み",
+    "scheduleSave": "保存",
+    "schedulePickWeekday": "1日以上選んでください",
+    "scheduleCycleDay": "{day}日目",
+    "scheduleEndDate": "終了日",
+    "scheduleNoEnd": "ずっと繰り返す",
+    "scheduleThisMonth": "今月",
+    "scheduleThisWeek": "今週",
+    "scheduleDeleteSegment": "このシフトを削除",
+    "scheduleAddShift": "もう1つ追加",
+    "scheduleRemoveShift": "このシフトを外す",
+    "scheduleSecondShift": "2つ目",
+    "@aiChatMessageCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
+}

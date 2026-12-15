@@ -1,0 +1,81 @@
+{
+  "name": "BoringSSL-GRPC",
+  "version": "0.0.37",
+  "summary": "BoringSSL is a fork of OpenSSL that is designed to meet Google's needs.",
+  "description": "BoringSSL is a fork of OpenSSL that is designed to meet Google's needs.\n\nAlthough BoringSSL is an open source project, it is not intended for general use, as OpenSSL is.\nWe don't recommend that third parties depend upon it. Doing so is likely to be frustrating\nbecause there are no guarantees of API stability. Only the latest version of this pod is\nsupported, and every new version is a new major version.\n\nWe update Google libraries and programs that use BoringSSL as needed when deciding to make API\nchanges. This allows us to mostly avoid compromises in the name of compatibility. It works for\nus, but it may not work for you.\n\nAs a Cocoapods pod, it has the advantage over OpenSSL's pods that the library doesn't need to\nbe precompiled. This eliminates the 10 - 20 minutes of wait the first time a user does \"pod\ninstall\", lets it be used as a dynamic framework (pending solution of Cocoapods' issue #4605),\nand works with bitcode automatically. It's also thought to be smaller than OpenSSL (which takes\n1MB - 2MB per ARM architecture), but we don't have specific numbers yet.\n\nBoringSSL arose because Google used OpenSSL for many years in various ways and, over time, built\nup a large number of patches that were maintained while tracking upstream OpenSSL. As Google's\nproduct portfolio became more complex, more copies of OpenSSL sprung up and the effort involved\nin maintaining all these patches in multiple places was growing steadily.\n\nCurrently BoringSSL is the SSL library in Chrome/Chromium, Android (but it's not part of the\nNDK) and a number of other apps/programs.",
+  "homepage": "https://github.com/google/boringssl",
+  "license": {
+    "type": "Mixed",
+    "file": "LICENSE"
+  },
+  "authors": [
+    "Adam Langley",
+    "David Benjamin",
+    "Matt Braithwaite"
+  ],
+  "source": {
+    "path": "."
+  },
+  "platforms": {
+    "ios": "10.0",
+    "osx": "10.12",
+    "tvos": "12.0",
+    "watchos": "6.0",
+    "visionos": "1.0"
+  },
+  "module_name": "openssl_grpc",
+  "header_mappings_dir": "src/include/openssl",
+  "header_dir": "openssl_grpc",
+  "compiler_flags": [
+    "-DOPENSSL_NO_ASM",
+    "-w",
+    "-DBORINGSSL_PREFIX=GRPC"
+  ],
+  "requires_arc": false,
+  "pod_target_xcconfig": {
+    "USE_HEADERMAP": "NO"
+  },
+  "subspecs": [
+    {
+      "name": "Interface",
+      "header_mappings_dir": "src/include/openssl",
+      "private_header_files": "src/include/openssl/time.h",
+      "source_files": [
+        "src/include/openssl/*.h",
+        "src/include/openssl/**/*.h"
+      ]
+    },
+    {
+      "name": "Implementation",
+      "header_mappings_dir": "src",
+      "resource_bundles": {
+        "openssl_grpc": "src/PrivacyInfo.xcprivacy"
+      },
+      "source_files": [
+        "src/ssl/*.{h,c,cc}",
+        "src/ssl/**/*.{h,c,cc}",
+        "src/crypto/*.{h,c,cc}",
+        "src/crypto/**/*.{h,c,cc,inc}",
+        "src/third_party/fiat/*.{h,c,cc}",
+        "src/gen/crypto/err_data.c"
+      ],
+      "private_header_files": [
+        "src/ssl/*.h",
+        "src/ssl/**/*.h",
+        "src/crypto/*.h",
+        "src/crypto/**/*.h",
+        "src/third_party/fiat/*.h"
+      ],
+      "exclude_files": [
+        "src/**/*_test.*",
+        "src/**/test_*.*",
+        "src/**/test/*.*"
+      ],
+      "dependencies": {
+        "BoringSSL-GRPC/Interface": [
+          "0.0.37"
+        ]
+      }
+    }
+  ]
+}

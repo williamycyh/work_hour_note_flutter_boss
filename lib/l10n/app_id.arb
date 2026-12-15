@@ -1,0 +1,1588 @@
+{
+  "appTitle": "EasySalary Boss",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "tabHome": "Rumah",
+  "tabClockIn": "Jam Masuk",
+  "tabMine": "AKU",
+  "btnAddOvertime": "Lembur",
+  "btnAddRecord": "Catatan Cepat",
+  "btnAddHours": "Jam",
+  "labelNetSalary": "Pembayaran Bawa Pulang",
+  "labelWorkHours": "Jam Kerja",
+  "labelWorkIncome": "Penghasilan",
+  "actionCalendar": "Kalender",
+  "actionExport": "Ekspor",
+  "actionBackup": "Data Cadangan",
+  "actionStatistics": "Statistik",
+  "sectionTodayRecords": "Rekor Hari Ini",
+  "emptyTodayRecords": "Tidak ada catatan untuk hari ini, ketuk untuk menambahkan.",
+  "emptyTodayRecordsTitle": "Tidak ada catatan untuk hari ini.",
+  "emptyTodayRecordsHint": "Ketuk untuk mencatat jam kerja Anda",
+  "dialogDeleteTitle": "Konfirmasi Hapus",
+  "dialogDeleteContent": "Apakah Anda yakin ingin menghapus catatan ini?",
+  "btnCancel": "Batal",
+  "btnDelete": "Hapus",
+  "btnConfirm": "Konfirmasi",
+  "btnStart": "Awal",
+  "splashTagline": "Lacak jam kerja, sederhanakan pembayaran Anda",
+  "splashAgreeText": "Dengan mengetuk \"Mulai\" Anda menyetujuinya",
+  "loginAgreePrefix": "Dengan mendaftar atau masuk, Anda menyetujui kami",
+  "loginAgreeAnd": "Dan",
+  "splashPrivacyPolicy": "Kebijakan Privasi",
+  "labelJobFilter": "Filter pekerjaan:",
+  "labelAllJobs": "Semua Pekerjaan",
+  "labelSelectColor": "Pilih Warna",
+  "labelRecordColorHint": "Pilih warna untuk menandai catatan ini. Itu akan muncul di kalender dan daftar rumah.",
+  "btnLogin": "Masuk",
+  "msgBackupStarted": "Pencadangan dimulai...",
+  "msgBackupCompleted": "Pencadangan selesai",
+  "msgBackupFailed": "Pencadangan gagal: {error}",
+  "@msgBackupFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "msgManualBackupSuccess": "Pencadangan berhasil: data {count}.",
+  "@msgManualBackupSuccess": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "msgBackupNothingPending": "Tidak ada yang perlu cadangan.",
+  "labelLocating": "Menemukan...",
+  "labelLocationUnknownPermission": "Tidak Diketahui (Tanpa Izin)",
+  "labelLocationUnknown": "Tidak dikenal",
+  "msgClockInSuccess": "Jam berhasil",
+  "msgClockInBeforeClockOut": "Silakan masuk terlebih dahulu",
+  "msgClockOutSuccess": "Jam keluar berhasil",
+  "msgUpdateClockInFailed": "Tidak dapat memperbarui jam masuk setelah jam keluar",
+  "msgUpdateClockInSuccess": "Jam tepat waktu diperbarui",
+  "msgUpdateClockOutSuccess": "Waktu keluar jam diperbarui",
+  "msgClockOutSuccessWithHours": "Selesai. Jam: {hours}",
+  "@msgClockOutSuccessWithHours": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "msgUpdateClockOutSuccessWithHours": "Diperbarui. Jam: {hours}",
+  "@msgUpdateClockOutSuccessWithHours": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "msgPleaseClockInFirst": "Silakan masuk terlebih dahulu",
+  "msgUndoClockOutNoMatch": "Tidak menemukan catatan absensi yang cocok. Status pulang sudah dibersihkan, cek atau hapus di Kalender",
+  "msgJobWorkHours": "{job} bekerja {hours}",
+  "@msgJobWorkHours": {
+    "placeholders": {
+      "job": {},
+      "hours": {}
+    }
+  },
+  "msgPleaseAddJobFirst": "Silakan tambahkan pekerjaan terlebih dahulu",
+  "msgPleaseSetHourlyBase": "Harap tetapkan basis per jam terlebih dahulu",
+  "msgPleaseSetSalary": "Silakan tentukan gaji Anda terlebih dahulu",
+  "msgSaveFailed": "Gagal menyimpan: {error}",
+  "@msgSaveFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "labelPleaseSelectJob": "Silakan pilih pekerjaan",
+  "labelPleaseSetCompanyName": "Harap tetapkan nama perusahaan terlebih dahulu",
+  "labelJobDefault": "Pekerjaan",
+  "btnUpdateClock": "Perbarui jam",
+  "labelNotClocked": "Tidak memiliki jam",
+  "msgClockedAt": "{time} jam",
+  "@msgClockedAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "btnClockIn": "Jam Masuk",
+  "btnClockOut": "Jam Keluar",
+  "btnClocked": "Jam",
+  "incompletePunchBannerTitle": "Absensi belum selesai",
+  "incompletePunchBannerMessage": "{date} {time} masuk, belum keluar",
+  "@incompletePunchBannerMessage": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "btnMakeUpClockOut": "Lengkapi keluar",
+  "btnClockOutNow": "Pulang sekarang",
+  "btnDismissIncompletePunch": "Abaikan",
+  "dialogDismissIncompleteTitle": "Abaikan absensi ini?",
+  "dialogDismissIncompleteContent": "Catatan masuk hari itu akan dihapus dan tidak dihitung sebagai jam kerja.",
+  "notificationIncompletePunchTitle": "Absensi belum selesai",
+  "notificationIncompletePunchBody": "{date} {time} masuk — silakan lengkapi jam keluar",
+  "@notificationIncompletePunchBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "labelLoginClick": "Klik untuk Masuk",
+  "labelGuestMode": "Modus Tamu",
+  "labelClickAvatarLogin": "Masuk untuk menyinkronkan data",
+  "labelDataEncryptionOn": "Perlindungan enkripsi data aktif",
+  "labelUser": "Pengguna",
+  "labelNotLoggedIn": "Tidak Masuk",
+  "labelClockIn": "Jam Masuk",
+  "labelClockOut": "Jam Keluar",
+  "notificationClockInTitle": "Selamat pagi! Ingatlah untuk mencatat waktu",
+  "notificationClockInBody": "Siap untuk bekerja? Jangan lupa mencatat waktu mulai Anda!",
+  "notificationClockOutTitle": "Kerja bagus! Waktunya keluar",
+  "notificationClockOutBody": "Saatnya pulang! Jangan lupa untuk mencatat waktu berakhir Anda.",
+  "notificationShiftClockInTitle": "{shift}: Pengingat masuk",
+  "@notificationShiftClockInTitle": {
+    "placeholders": {
+      "shift": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationShiftClockOutTitle": "{shift}: Pengingat pulang",
+  "@notificationShiftClockOutTitle": {
+    "placeholders": {
+      "shift": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationWorkHoursTitle": "Pengingat Jam Kerja",
+  "notificationWorkHoursBody": "Jangan lupa mencatat jam kerja Anda hari ini!",
+  "msgLogout": "Keluar",
+  "menuDeleteAccount": "Hapus Akun",
+  "dialogDeleteAccountTitle": "Hapus Akun",
+  "dialogDeleteAccountContent": "Tindakan ini tidak dapat dibatalkan. Akun Anda dan semua data cadangan cloud akan dihapus secara permanen. Apakah Anda yakin ingin melanjutkan?",
+  "msgDeleteAccountSuccess": "Akun dihapus",
+  "msgDeleteAccountFailed": "Gagal menghapus akun: {error}",
+  "@msgDeleteAccountFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "msgDeleteAccountReauthRequired": "Demi keamanan, harap keluar, masuk lagi, lalu hapus akun Anda",
+  "btnDeleteAccountConfirm": "Hapus",
+  "dialogLogoutTitle": "Keluar",
+  "dialogLogoutContent": "Apakah Anda yakin ingin keluar?",
+  "msgLoginRequired": "Silakan login terlebih dahulu",
+  "msgInviteShare": "Saya menggunakan Aplikasi Catatan Lembur. Gunakan kode undangan saya: {inviteCode} untuk mendapatkan VIP!",
+  "@msgInviteShare": {
+    "placeholders": {
+      "inviteCode": {}
+    }
+  },
+  "dialogInviteCodeTitle": "Masukkan Kode Undangan",
+  "inputInviteCodeHint": "Masukkan kode undangan teman",
+  "msgInviteCodeSuccess": "Kode undangan telah ditukarkan!",
+  "msgInviteCodeFailed": "Penukaran gagal, periksa kode atau apakah sudah ditukarkan",
+  "btnLogout": "Keluar",
+  "btnLoginImmediately": "Masuk Sekarang",
+  "menuVipStatus": "Status Pro",
+  "labelActivated": "Diaktifkan",
+  "labelNotActivated": "Tidak Diaktifkan",
+  "menuPro": "{appName} Premium",
+  "proPaywallTitle": "Tingkatkan ke Premium",
+  "proPaywallHeadline": "Tingkatkan ke {appName} Premium",
+  "proSaveBadge": "Hemat {percent}%",
+  "@proSaveBadge": {"placeholders": {"percent": {"type": "int"}}},
+  "proYearlyPerMonthHint": "Sekitar {price}/bln",
+  "@proYearlyPerMonthHint": {"placeholders": {"price": {"type": "String"}}},
+  "proMonthlyBilledHint": "{price}/bln",
+  "@proMonthlyBilledHint": {"placeholders": {"price": {"type": "String"}}},
+  "proLinkTerms": "Ketentuan Layanan",
+  "proLinkPrivacy": "Kebijakan Privasi",
+  "proPaywallSubtitle": "Cadangan otomatis, pulihkan dari cloud, dan ekspor laporan.",
+  "proFeatureAi": "Kuota asisten AI harian lebih besar",
+  "proFeatureBackup": "Cadangan data otomatis ke cloud",
+  "proFeatureRestore": "Pulihkan data dari cloud",
+  "proFeatureExport": "Ekspor laporan jam kerja dan gaji",
+  "proSubscribeMonthly": "Bulanan",
+  "proSubscribeYearly": "Tahunan",
+  "proSubscribeLifetime": "Sekali bayar seumur hidup",
+  "proManageSubscription": "Kelola langganan",
+  "proLifetimeOwnedCta": "Selesai",
+  "proActiveHeadline": "Premium sudah aktif",
+  "proActiveLead": "Fitur di bawah sudah dapat digunakan. Batalkan atau ubah paket di pengaturan {store}.",
+  "proActiveLeadLifetime": "Anda telah membeli Premium selamanya. Fitur di bawah tetap tersedia.",
+  "proBenefitsTitle": "Manfaat Premium",
+  "proPlansTitle": "Pilih paket",
+  "proUpgradeCta": "Tingkatkan sekarang",
+  "proRestorePurchases": "Pulihkan pembelian",
+  "proRestoreSuccess": "Premium dipulihkan",
+  "proRestoreNothing": "Tidak ada pembelian yang dapat dipulihkan",
+  "proPurchaseSuccess": "Premium sudah aktif",
+  "proPurchaseFailed": "Pembelian gagal. Silakan coba lagi.",
+  "proOfferingsUnavailable": "Tidak dapat memuat paket. Silakan coba lagi nanti.",
+  "proNotConfigured": "Pembelian sementara tidak tersedia. Silakan coba lagi nanti.",
+  "proLegalNote": "Ditagih melalui {store} dan diperpanjang otomatis. Batalkan kapan saja di pengaturan {store}.",
+  "proAiQuotaExceeded": "Kuota AI hari ini sudah habis. Tingkatkan ke Premium untuk kuota harian lebih besar.",
+  "proAutoBackupNeedsPro": "Cadangan otomatis adalah fitur Premium. Cadangan sekali ketuk tetap gratis.",
+  "proCloudRestoreNeedsPro": "Pulihkan dari cloud adalah fitur Premium.",
+  "proBadgeLabel": "Premium",
+  "exportFormatCsv": "CSV",
+  "exportFormatPdf": "Laporan PDF",
+  "exportPdfTitle": "Laporan kerja",
+  "menuAutoBackup": "Pencadangan Otomatis",
+  "msgLoginRequiredBackup": "Silakan masuk ke cadangan",
+  "menuBackupNow": "Cadangkan Sekarang",
+  "labelUnsyncedItems": "{count} belum sinkron",
+  "@labelUnsyncedItems": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "labelAllBackedUp": "Semua dicadangkan",
+  "menuRestoreFromCloud": "Pulihkan dari Cloud",
+  "dialogSyncCloudTitle": "Sinkronkan Data Cloud",
+  "dialogSyncCloudDesc": "Gabungkan catatan di seluruh perangkat secara otomatis agar data Anda selalu terbaru. Perubahan lokal Anda akan dipertahankan dan tidak ditimpa.",
+  "labelSyncProgress": "Sinkronisasi Kemajuan",
+  "msgSyncCompleted": "Sinkronisasi selesai",
+  "msgSyncCompletedWithCounts": "Catatan kerja {workRecords} dipulihkan.",
+  "@msgSyncCompletedWithCounts": {
+    "placeholders": {
+      "workRecords": {}
+    }
+  },
+  "msgSyncFailed": "Sinkronisasi gagal: {error}",
+  "@msgSyncFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "btnSyncNow": "Sinkronkan Sekarang",
+  "msgLoginRequiredBackupNow": "Silakan login untuk membuat cadangan data",
+  "menuInvite": "Undang Teman ({count} diundang)",
+  "@menuInvite": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "menuInviteSubtitle": "Undang pengguna baru, keduanya mendapat waktu VIP",
+  "menuInputInviteCode": "Masukkan Kode Undangan",
+  "menuSettings": "Pengaturan",
+  "menuAbout": "Tentang Aplikasi",
+  "menuShareApp": "Bagikan Aplikasi",
+  "msgShareApp": "Baru-baru ini pakai EasySalary buat catat jam kerja dan hitung gaji, jauh lebih praktis! Lembur sama gaji langsung dihitung. Coba juga yuk~",
+  "menuFeedback": "Masukan",
+  "menuRateApp": "Nilai Kami ⭐⭐⭐⭐⭐",
+  "export_header_shift": "Menggeser",
+  "export_header_normal_wage": "Upah Normal",
+  "export_header_leave_deduction": "Tinggalkan Jumlah Pengurangan",
+  "export_header_leave_duration_hours": "Durasi Cuti (jam)",
+  "export_header_work_day_type": "Jenis Hari Kerja",
+  "export_header_is_emergency": "Pekerjaan Darurat",
+  "export_header_late_night_duration": "Durasi Larut Malam (jam)",
+  "export_header_late_night_wage": "Pembayaran Larut Malam",
+  "export_dialog_select_fields": "Pilih bidang ekspor",
+  "export_dialog_section_basic": "Bidang Dasar",
+  "export_dialog_section_income": "Terkait Pendapatan",
+  "export_dialog_section_leave": "Tinggalkan & Jenis",
+  "export_error_file_not_exists": "Berkas sudah tidak ada lagi",
+  "export_error_cannot_open_file": "Tidak dapat membuka file: {msg}",
+  "@export_error_cannot_open_file": {
+    "placeholders": {
+      "msg": {}
+    }
+  },
+  "export_error_share_failed": "Gagal berbagi",
+  "export_confirm_delete_title": "Hapus Konfirmasi",
+  "export_confirm_delete_content": "Hapus file yang diekspor ini?\n{fileName}",
+  "@export_confirm_delete_content": {
+    "placeholders": {
+      "fileName": {}
+    }
+  },
+  "export_button_delete": "Menghapus",
+  "export_error_select_one_field": "Silakan pilih setidaknya satu bidang",
+  "export_history_prev_cycle": "Siklus Sebelumnya",
+  "export_history_next_cycle": "Siklus Berikutnya",
+  "export_history_title": "Ekspor Riwayat",
+  "export_button_share": "Membagikan",
+  "labelDeviceId": "ID Perangkat: {deviceId}",
+  "@labelDeviceId": {
+    "placeholders": {
+      "deviceId": {}
+    }
+  },
+  "reminderBefore5Min": "5 menit sebelum bekerja",
+  "reminderBefore10Min": "10 menit sebelum bekerja",
+  "reminderBefore15Min": "15 menit sebelum bekerja",
+  "reminderBefore30Min": "30 menit sebelum bekerja",
+  "reminderBefore1Hour": "1 jam sebelum bekerja",
+  "reminderAfter5Min": "5 menit setelah bekerja",
+  "reminderAfter10Min": "10 menit setelah bekerja",
+  "reminderAfter15Min": "15 menit setelah bekerja",
+  "reminderAfter30Min": "30 menit setelah bekerja",
+  "reminderAfter1Hour": "1 jam setelah bekerja",
+  "reminderAtClockOutTime": "Waktu habis",
+  "dialogSelectReminderTime": "Pilih Waktu Pengingat",
+  "dialogSelectClockInTime": "Pilih Jam Dalam Waktu",
+  "dialogSelectClockOutTime": "Pilih Waktu Keluar Jam",
+  "labelClockInTime": "Jam Dalam Waktu",
+  "labelClockOutTime": "Waktu Keluar Jam",
+  "labelReminderTime": "Waktu Pengingat",
+  "msgUrlLaunchFailed": "Tidak dapat meluncurkan URL: {url}",
+  "@msgUrlLaunchFailed": {
+    "placeholders": {
+      "url": {}
+    }
+  },
+  "msgCheckingUpdate": "Memeriksa pembaruan...",
+  "menuCheckUpdate": "Periksa Pembaruan",
+  "dialogCheckUpdateTitle": "Periksa Pembaruan",
+  "msgAppIsLatest": "Aplikasi sudah diperbarui",
+  "appBarTitleAbout": "Tentang Kami",
+  "menuTerms": "Perjanjian Pengguna",
+  "menuPrivacy": "Kebijakan Privasi",
+  "menuContact": "Hubungi Pengembang",
+  "dialogAddHourlyWageTitle": "Tambahkan Pekerjaan",
+  "dialogEditHourlyWageTitle": "Sunting Pekerjaan",
+  "labelJobName": "Nama Pekerjaan",
+  "hintJobName": "Masukkan nama pekerjaan",
+  "labelHourlyWage": "Upah Per Jam",
+  "emptyHourlyWageJobs": "Belum ada pekerjaan, ketuk untuk menambahkan",
+  "hourlyJobReorderHint": "Tekan lama lalu seret untuk mengatur urutan",
+  "btnAdd": "Tambah",
+  "labelAgreedHourlyWage": "Upah per jam yang disepakati",
+  "labelWageModeHourly": "Per jam",
+  "labelWageModeDaily": "Harian",
+  "labelDailyWage": "Upah harian",
+  "labelStandardHoursPerDay": "Jam kerja standar per hari",
+  "hintStandardHoursPerDay": "Masukkan jam kerja standar per hari",
+  "labelDerivedHourlyWage": "Setara upah per jam",
+  "btnFullAttendance": "Sehari penuh",
+  "hintDailyWage": "Masukkan upah harian",
+  "hintAgreedHourlyWage": "Masukkan upah per jam yang disepakati",
+  "labelHasAllowance": "Punya Tunjangan?",
+  "labelAllowanceAmount": "Tunjangan Lainnya",
+  "hintAllowanceAmount": "Masukkan jumlah tunjangan",
+  "labelNormalWorkingHours": "Jam Kerja Normal Bulan Ini",
+  "hintNormalWorkingHours": "Masukkan jam kerja normal",
+  "labelOvertimeBaseHourlyWage": "Upah Per Jam Hari Kerja",
+  "labelYes": "Ya",
+  "labelNo": "TIDAK",
+  "suffixHourlySalary": "/jam",
+  "dialogSetAttendanceDayTitle": "Tetapkan Hari Mulai Kehadiran",
+  "dialogSetAttendanceDayDesc": "Siklus kehadiran dimulai pada hari ini setiap bulan",
+  "hintInputAttendanceDay": "Masuk hari (1-31)",
+  "suffixDay": "",
+  "dialogSetWorkDaysTitle": "Tetapkan Hari Kerja",
+  "sectionCurrentWorkSystem": "Sistem Kerja Saat Ini",
+  "sectionRelatedSettings": "Pengaturan Terkait",
+  "settingSalarySettings": "Pengaturan Gaji",
+  "labelBaseSalary": "Gaji Pokok: {salary}/bulan",
+  "@labelBaseSalary": {
+    "placeholders": {
+      "salary": {}
+    }
+  },
+  "labelOvertimeHourlySalary": "Gaji Lembur/Per Jam",
+  "settingAttendanceCycle": "Periode gaji",
+  "payPeriodSettingsTitle": "Periode gaji",
+  "payPeriodSettingsPageTitle": "Pengaturan periode gaji",
+  "payPeriodSalaryCycleTitle": "Periode gaji",
+  "payPeriodSalaryCycleDesc": "Gaji pokok, tunjangan, potongan, dan kehadiran dihitung dalam periode ini",
+  "payPeriodOvertimeCycleTitle": "Periode upah lembur",
+  "payPeriodOvertimeCycleDesc": "Jam dan upah lembur dihitung dalam periode ini; bisa berbeda dari gaji",
+  "payPeriodTypeWeekly": "Mingguan",
+  "payPeriodTypeBiweekly": "Dwi-mingguan",
+  "payPeriodTypeSemiMonthly": "Setengah bulan",
+  "payPeriodTypeMonthly": "Bulanan",
+  "payPeriodWeekStartLabel": "Hari mulai periode gaji",
+  "payPeriodBiweeklyAnchorHint": "Periode berulang setiap 14 hari dari tanggal ini",
+  "payPeriodSemiMonthlyDesc": "Tanggal 1–15 / 16–akhir bulan",
+  "payPeriodPickBiweeklyAnchor": "Pilih tanggal mulai",
+  "payPeriodPreviewCurrent": "Periode gaji: {range}",
+  "@payPeriodPreviewCurrent": {"placeholders": {"range": {}}},
+  "payPeriodSummaryWeekly": "Mingguan · dari {weekday}",
+  "@payPeriodSummaryWeekly": {"placeholders": {"weekday": {}}},
+  "payPeriodSummaryBiweekly": "Dwi-mingguan {range}",
+  "@payPeriodSummaryBiweekly": {"placeholders": {"range": {}}},
+  "overtimePayPeriodSplitTitle": "Periode lembur",
+  "overtimePayPeriodSplitDesc": "Upah lembur dapat dihitung dalam periode terpisah dari gaji",
+  "overtimePayPeriodStartDesc": "Tanggal mulai setiap bulan",
+  "overtimePayPeriodPreview": "Periode lembur: {range}",
+  "@overtimePayPeriodPreview": {"placeholders": {"range": {}}},
+  "overtimePayPeriodStatsHint": "Periode lembur: {range}",
+  "@overtimePayPeriodStatsHint": {"placeholders": {"range": {}}},
+  "overtimePayPeriodModeSame": "Sama dengan periode gaji",
+  "overtimePayPeriodModePrevious": "Periode sebelumnya",
+  "overtimePayPeriodModeNext": "Periode berikutnya",
+  "overtimePayPeriodModeCustom": "Kustom (bulanan dari tanggal tertentu)",
+  "overtimePayPeriodPreviewSalary": "Periode gaji: {range}",
+  "@overtimePayPeriodPreviewSalary": {"placeholders": {"range": {}}},
+  "overtimePayPeriodPreviewOvertime": "Periode lembur: {range}",
+  "@overtimePayPeriodPreviewOvertime": {"placeholders": {"range": {}}},
+  "labelAttendanceCycleCustom": "{startDay} ke bulan depan {endDay}",
+  "@labelAttendanceCycleCustom": {
+    "placeholders": {
+      "startDay": {},
+      "endDay": {}
+    }
+  },
+  "labelAttendanceCycleDefault": "tanggal 1 hingga akhir bulan",
+  "labelAttendanceCyclePickerDefault": "Bulanan: tanggal 1 hingga akhir bulan",
+  "labelAttendanceCyclePickerOption": "Bulanan: {startDay} hingga bulan depan {endDay}",
+  "@labelAttendanceCyclePickerOption": {
+    "placeholders": {
+      "startDay": {},
+      "endDay": {}
+    }
+  },
+  "settingMonthlyStandardHours": "Jam Standar Bulanan",
+  "settingWorkDays": "Pengaturan Hari Kerja",
+  "workSystemOvertime": "Hanya Lembur",
+  "workSystemHourly": "Upah per jam atau harian",
+  "workSystemComprehensive": "Kehadiran Penuh",
+  "workSystemMonthlyThreshold": "Lembur Bulanan",
+  "appBarTitleWorkSystem": "Sistem kerja",
+  "weekdayMon": "Senin",
+  "weekdayTue": "Selasa",
+  "weekdayWed": "Menikahi",
+  "weekdayThu": "Kam",
+  "weekdayFri": "Jumat",
+  "weekdaySat": "Duduk",
+  "weekdaySun": "Matahari",
+  "appBarTitleSalarySettings": "Pengaturan Gaji",
+  "labelMonthlySalary": "Gaji Bulanan",
+  "labelSalaryEffectiveDate": "Tanggal Berlaku",
+  "appBarTitleSalaryHistory": "Riwayat Gaji",
+  "msgSalaryHistoryEmpty": "Belum ada riwayat gaji. Entri muncul setelah Anda menyimpan pengaturan gaji.",
+  "dialogDeleteSalaryHistoryContent": "Setelah dihapus, tanggal berlaku ini tidak lagi dipakai untuk gaji pokok. Hapus?",
+  "hintVoidLaterSalaryHistory": "Setelah disimpan, riwayat gaji yang lebih baru dari tanggal berlaku ini akan dibatalkan. Gaji pokok mengikuti penyimpanan ini.\nCatatan absen dan jam kerja Anda tidak terpengaruh.",
+  "labelSalaryHistoryCurrent": "Berlaku sekarang",
+  "labelSalaryHistoryVoided": "Tidak berlaku lagi",
+  "btnChangeJob": "Ganti pekerjaan",
+  "appBarTitleNewJobSalarySettings": "Pengaturan gaji pekerjaan baru",
+  "dialogChangeJobTitle": "Ganti pekerjaan",
+  "dialogChangeJobContent": "Anda akan membuka pengaturan pekerjaan baru dan mengisi perusahaan serta gaji lagi. Absensi dan riwayat lama tetap ada, dan pekerjaan baru dicatat di riwayat gaji.",
+  "labelHourlySalary": "Gaji Per Jam",
+  "labelDeduction": "Deduksi",
+  "sectionOvertimeSettings": "Pengaturan Lembur",
+  "labelOvertimeMultiplier": "Pengganda Perpanjangan Waktu:",
+  "dialogConfirmSaveTitle": "Konfirmasi Simpan",
+  "btnSave": "Simpan",
+  "btnSaveChanges": "Simpan Perubahan",
+  "msgSaveSuccess": "Berhasil disimpan",
+  "overtimeNormal": "Lembur Biasa",
+  "overtimeWeekend": "Lembur Akhir Pekan",
+  "overtimeHoliday": "Lembur Liburan",
+  "actionAdd": "Tambah",
+  "titleHourlyWage": "Upah Per Jam",
+  "hintInputName": "Masukkan nama",
+  "hintInputRate": "Masukkan tarif",
+  "overtimeNight": "Lembur Malam",
+  "overtimeOther": "Lembur Lainnya",
+  "labelNormal": "Biasa",
+  "labelWeekend": "Akhir pekan",
+  "labelHoliday": "Hari libur",
+  "labelWeekday": "Hari kerja",
+  "labelRestDay": "Hari istirahat",
+  "labelHolidayDay": "Hari libur",
+  "labelStatutoryHoliday": "Hari Libur Wajib",
+  "labelWorkDayType": "Jenis Hari Kerja",
+  "labelNight": "Malam",
+  "labelOther": "Lainnya",
+  "suffixMultiplier": "X",
+  "currencySymbol": "$",
+  "suffixHourlyRate": "$/jam",
+  "tabOvertimeStats": "Statistik Lembur",
+  "tabMonthlySalary": "Rincian Gaji",
+  "labelOvertimeIncome": "Pendapatan Lembur",
+  "labelOvertimeDays": "Hari Lembur",
+  "labelOvertimeDuration": "Jam Lembur",
+  "labelOvertimeDurationDist": "Distribusi Durasi",
+  "labelSummary": "Ringkasan",
+  "labelOvertimeOverview": "Ikhtisar Lembur",
+  "overtimeOverviewByDayType": "Menurut jenis hari",
+  "overtimeOverviewByRate": "Menurut tarif",
+  "labelNoOvertimeData": "Tidak ada data lembur untuk siklus ini",
+  "labelOvertimeIncomeAnalysis": "Analisis Pendapatan",
+  "labelNoData": "Tidak Ada Data",
+  "labelBasicItems": "Barang Dasar",
+  "labelBasicSalary": "Gaji Pokok",
+  "labelOvertimeSalary": "Gaji Lembur",
+  "labelSubsidyItems": "Barang Subsidi",
+  "btnManageSubsidies": "Kelola Subsidi",
+  "labelDeductionItems": "Item Pengurangan",
+  "btnManageDeductions": "Kelola Pengurangan",
+  "labelNetIncomeMonthly": "Pendapatan Bersih (Bulanan)",
+  "labelTotalIncome": "Pendapatan",
+  "labelTotalDeduction": "Potongan:",
+  "btnImportLastMonthConfig": "Impor Konfigurasi Periode Sebelumnya",
+  "msgImportLastMonthNoData": "Tidak ada data konfigurasi untuk periode sebelumnya",
+  "msgImportLastMonthSuccess": "Item {count} yang diimpor",
+  "@msgImportLastMonthSuccess": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "msgImportLastMonthPartial": "Item {imported} yang diimpor, {skipped} sudah ada dan dilewati",
+  "@msgImportLastMonthPartial": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "msgImportLastMonthAllExists": "Semua barang sudah ada, tidak ada yang perlu di import",
+  "msgImportLastMonthFailed": "Impor gagal: {error}",
+  "@msgImportLastMonthFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "labelPayableAmount": "Bruto:",
+  "labelHourlyWorkIncome": "Gaji Kerja Per Jam",
+  "btnDeletePermanent": "Hapus Secara Permanen",
+  "dialogEditTitle": "Sunting - {name}",
+  "@dialogEditTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "labelItemName": "Nama Barang",
+  "btnDeleteItem": "Hapus Barang",
+  "dialogAddTitle": "Tambahkan {title}",
+  "@dialogAddTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "btnCustomAdd": "Kustom Tambahkan {title}",
+  "@btnCustomAdd": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "tooltipBack": "Kembali",
+  "labelWelcomeBack": "Selamat Datang kembali",
+  "labelLoginMethod": "Pilih metode masuk",
+  "btnLoginGoogle": "Lanjutkan dengan Google",
+  "btnLoginApple": "Lanjutkan dengan Apple",
+  "btnLoginEmail": "Masuk/Daftar dengan Email",
+  "titleCreateAccount": "Buat Akun",
+  "titleEmailLogin": "Masuk Email",
+  "labelEmail": "E-mail",
+  "hintEmail": "nama@contoh.com",
+  "labelPassword": "Kata sandi",
+  "btnSignUp": "Daftar",
+  "btnLoginAction": "Masuk",
+  "labelHasAccount": "Punya akun?",
+  "labelNoAccount": "Tidak ada akun?",
+  "btnGoSignUp": "Daftar",
+  "msgInputEmailPassword": "Masukkan email dan kata sandi",
+  "titleEmailRegistered": "Email Terdaftar",
+  "contentEmailRegistered": "Email ini sudah terdaftar.\n\nJika Anda menggunakan Google atau Apple, silakan gunakan tombol tersebut.\n\nJika itu akun email, silakan login.",
+  "btnGoEmailLogin": "Pergi ke Masuk",
+  "msgWeakPassword": "Kata sandi terlalu lemah",
+  "btnForgotPassword": "Lupa kata sandi?",
+  "titleForgotPassword": "Lupa Kata Sandi",
+  "titleEmailSent": "Periksa Email Anda",
+  "btnResetPassword": "Atur Ulang Kata Sandi",
+  "msgForgotPasswordHint": "Masukkan email Anda dan kami akan mengirimkan Anda tautan reset",
+  "msgPasswordResetSent": "Email pengaturan ulang kata sandi terkirim, silakan periksa kotak masuk Anda",
+  "msgEnterEmailToReset": "Silakan masukkan alamat email Anda terlebih dahulu",
+  "msgInvalidEmail": "Format email tidak valid",
+  "msgLoginError": "Gagal masuk.\nPetunjuk: Coba login Google/Apple jika pernah digunakan sebelumnya.",
+  "msgUserNotFound": "Email ini tidak terdaftar. Silakan mendaftar terlebih dahulu.",
+  "msgWrongPassword": "Kata sandi salah. Silakan coba lagi.",
+  "msgTooManyRequests": "Terlalu banyak upaya yang gagal. Silakan coba lagi nanti.",
+  "msgUserDisabled": "Akun ini telah dinonaktifkan.",
+  "msgLoggingInPleaseWait": "Masuk, harap tunggu...",
+  "msgOperationFailed": "Operasi gagal: {error}",
+  "@msgOperationFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "labelDurationOvertime": "Durasi Lembur",
+  "labelDurationWork": "Lama pengerjaan",
+  "labelDurationComprehensive": "Durasi Jam",
+  "labelHourlyMultiplier": "Pengganda Per Jam",
+  "btnConfirmOvertime": "Konfirmasi Lembur",
+  "btnConfirmHourly": "Konfirmasi Setiap Jam",
+  "btnConfirmComprehensive": "Konfirmasi Jam",
+  "titleCustomMultiplier": "{label} khusus",
+  "@titleCustomMultiplier": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "hintMultiplier": "misalnya 1.25, 2.5...",
+  "labelStartTime": "Waktu Mulai",
+  "labelEndTime": "Akhir Waktu",
+  "labelRemark": "Komentar",
+  "labelTip": "Tip",
+  "dialogSubtitleTip": "Tampilkan input tip",
+  "hintEnterTip": "Masukkan tip",
+  "labelClickToEdit": "Klik untuk mengedit",
+  "labelHourlySalaryValue": "Setiap Jam: {value}",
+  "@labelHourlySalaryValue": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "hintRemark": "Masukkan komentar...",
+  "labelDateColon": "Tanggal:",
+  "labelSettlementMultiplierColon": "Pengganda Penyelesaian:",
+  "msgConfirmSave": "Simpan informasi ini?",
+  "titleConfirmModify": "Konfirmasi Modifikasi",
+  "labelOvertimeMultiplierSimple": "Pengganda Lembur",
+  "suffixHour": "Jam",
+  "suffixMinute": "menit",
+  "appBarTitleSwitchWorkSystem": "Ganti Sistem Kerja",
+  "dialogSwitchSystemTitle": "Ganti Sistem Kerja",
+  "msgSwitchSystemConfirm": "Beralih ke \"{title}\"? Metode penghitungan dapat berubah.",
+  "@msgSwitchSystemConfirm": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "msgSwitchSuccess": "Beralih ke: {title}",
+  "@msgSwitchSuccess": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "labelSelected": "Terpilih",
+  "separatorComma": ",",
+  "shiftMorning": "Pagi",
+  "shiftMid": "Siang",
+  "shiftNight": "Malam",
+  "shiftDay": "Hari",
+  "shiftOvernight": "Semalam",
+  "shiftRest": "Istirahat",
+  "sectionLeave": "Cuti",
+  "dialogTabOvertime": "Lembur",
+  "dialogTabWorkHours": "Jam Kerja",
+  "leavePaid": "Cuti Berbayar",
+  "leavePersonal": "Cuti Pribadi",
+  "leaveSick": "Cuti sakit",
+  "leaveOther": "Cuti Lainnya",
+  "leaveSpecial": "Cuti Tahunan",
+  "leaveCompensatory": "Cuti Pengganti",
+  "labelLeaveManagement": "Kelola Cuti",
+  "labelCompensatoryLeaveBalance": "Saldo",
+  "labelCompensatoryLeaveConverted": "Dikonversi",
+  "labelCompensatoryLeaveUsed": "Terpakai",
+  "labelCompensatoryLeaveRemainingShort": "Sisa {hours} jam",
+  "@labelCompensatoryLeaveRemainingShort": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "labelCompensatoryLeaveHoursValue": "{hours} jam",
+  "@labelCompensatoryLeaveHoursValue": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "labelCompensatoryConvertRecords": "Konversi",
+  "labelCompensatoryUseRecords": "Penggunaan",
+  "emptyCompensatoryConvertRecords": "Belum ada konversi",
+  "emptyCompensatoryUseRecords": "Belum ada penggunaan",
+  "btnConvertOvertimeToCompensatory": "Konversi dari lembur",
+  "titleConvertOvertimeToCompensatory": "Konversi lembur ke cuti pengganti",
+  "labelCompensatoryConvertMonth": "{month}/{year}",
+  "@labelCompensatoryConvertMonth": {
+    "placeholders": {
+      "year": {},
+      "month": {}
+    }
+  },
+  "emptyConvertibleOvertime": "Tidak ada lembur bulan ini",
+  "labelConvertibleOvertimeHours": "Tersedia {hours} jam",
+  "@labelConvertibleOvertimeHours": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "hintConvertCompensatoryHours": "Jam (min 0.5)",
+  "msgCompensatoryConvertMinHalfHour": "Minimal konversi 0.5 jam",
+  "msgCompensatoryUseMinOneHour": "Cuti pengganti minimal 1 jam",
+  "msgCompensatoryConvertExceed": "Melebihi jam lembur yang bisa dikonversi",
+  "msgConfirmDeleteCompensatoryConvert": "Hapus konversi ini? Saldo akan berkurang.",
+  "msgConfirmDeductOvertimePayAfterConvert": "Hitung ulang upah lembur? Pakai sisa jam setelah konversi. Durasi lembur tidak berubah.",
+  "labelCompensatoryConvertFromDate": "Dari lembur {date}",
+  "@labelCompensatoryConvertFromDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "labelSpecialLeaveQuota": "Kuota tahunan",
+  "hintSpecialLeaveQuotaDays": "Masukkan hari, mis. 7 atau 7.5",
+  "labelSpecialLeaveYear": "{year}",
+  "@labelSpecialLeaveYear": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "labelSpecialLeaveUsed": "Terpakai",
+  "labelSpecialLeaveRemaining": "Sisa",
+  "labelSpecialLeaveRemainingShort": "Sisa {days} hari",
+  "@labelSpecialLeaveRemainingShort": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "labelSpecialLeaveDaysValue": "{days} hari",
+  "@labelSpecialLeaveDaysValue": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "labelSpecialLeaveRecords": "Catatan penggunaan",
+  "emptySpecialLeaveRecords": "Belum ada catatan cuti tahunan",
+  "msgSpecialLeaveMinHalfDay": "Cuti tahunan minimal 0.5 hari (4 jam)",
+  "actionEdit": "Sunting",
+  "actionDelete": "Hapus",
+  "msgNoDataToday": "Tidak ada data untuk hari ini.",
+  "symbolColon": ":",
+  "hourlyWorkHoursWage": "Kerja {hours} jam, upah:",
+  "@hourlyWorkHoursWage": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "hourlyOvertimeHoursFee": "Lembur {hours} jam, upah lembur:",
+  "@hourlyOvertimeHoursFee": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "msgConfirmSaveDeduction": "Simpan pengaturan pemotongan saat ini?",
+  "dialogDeleteContentDeductionItem": "Hapus potongan \"{name}\"? Setelah dihapus, tidak akan muncul lagi di daftar.",
+  "@dialogDeleteContentDeductionItem": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "dialogDeleteContentAllowanceItem": "Hapus tunjangan \"{name}\"? Setelah dihapus, tidak akan muncul lagi di daftar.",
+  "@dialogDeleteContentAllowanceItem": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "msgItemDeleted": "Berhasil dihapus",
+  "allowanceTierModeTitle": "Aturan pembayaran",
+  "allowanceTierModeSingle": "Satu syarat",
+  "allowanceTierModeLadder": "Beberapa tingkatan — ambil yang tertinggi",
+  "allowanceTierModeHint": "Contoh: 2 jam → 50, 3 jam → 100; hari dengan 3 jam hanya dapat 100 (tidak dijumlah).",
+  "allowanceTierAdd": "Tambah tingkatan",
+  "allowanceTierHoursLabel": "Minimal",
+  "allowanceTierAmountLabel": "Jumlah",
+  "allowanceMsgInputValidTier": "Isi jam dan jumlah untuk setiap tingkatan",
+  "allowanceMsgDuplicateTierHours": "Jam syarat tiap tingkatan tidak boleh sama",
+  "allowanceTierDetailTitle": "Rincian {name}",
+  "@allowanceTierDetailTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "allowanceTierDetailEmpty": "Belum ada hari yang memenuhi syarat di periode ini",
+  "allowanceTierDetailRow": "{hours} jam (≥{threshold})",
+  "@allowanceTierDetailRow": {
+    "placeholders": {
+      "hours": {},
+      "threshold": {}
+    }
+  },
+  "allowanceTierDetailTotal": "Total",
+  "allowanceHourlyDetailSummary": "Tarif {rate} × total {hours} jam",
+  "@allowanceHourlyDetailSummary": {
+    "placeholders": {
+      "rate": {},
+      "hours": {}
+    }
+  },
+  "allowanceHourlyDetailNotMet": "Total {hours} jam — belum mencapai {threshold} jam",
+  "@allowanceHourlyDetailNotMet": {
+    "placeholders": {
+      "hours": {},
+      "threshold": {}
+    }
+  },
+  "allowanceHourlyDetailDayHours": "{hours} jam",
+  "@allowanceHourlyDetailDayHours": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "labelDeductionAmount": "Jumlah Pengurangan",
+  "suffixYuan": "",
+  "dialogTitleAddCustomItem": "Tambahkan Item Khusus",
+  "hintEnterItemName": "Masukkan Nama Barang",
+  "hintEnterAmount": "Masukkan Jumlah",
+  "appBarTitleDeductionItems": "Item Pengurangan",
+  "labelAmountMoney": "Jumlah: {amount}",
+  "@labelAmountMoney": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "btnAddCustomItem": "Tambahkan Item Khusus",
+  "monthJan": "Januari",
+  "monthFeb": "Februari",
+  "monthMar": "Merusak",
+  "monthApr": "April",
+  "monthMay": "Mungkin",
+  "monthJun": "Juni",
+  "monthJul": "Juli",
+  "monthAug": "Agustus",
+  "monthSep": "September",
+  "monthOct": "Oktober",
+  "monthNov": "November",
+  "monthDec": "Desember",
+  "titleStandardHoursSetting": "Pengaturan Jam Standar",
+  "actionSet": "Atur",
+  "shortWeekdaySun": "Matahari",
+  "shortWeekdayMon": "Senin",
+  "shortWeekdayTue": "Selasa",
+  "shortWeekdayWed": "Menikahi",
+  "shortWeekdayThu": "Kam",
+  "shortWeekdayFri": "Jumat",
+  "shortWeekdaySat": "Duduk",
+  "titleSelectWorkSystem": "Pengaturan Pekerjaan & Gaji",
+  "settingsWorkHourMode": "Sistem kerja",
+  "settingsSalaryRelated": "Kerja dan gaji",
+  "labelWage": "Gaji",
+  "labelOvertimeWage": "Upah Lembur",
+  "labelTotalIncomeSimple": "Jumlah",
+  "menuLanguage": "Bahasa",
+  "menuCountry": "Negara/Wilayah",
+  "areaTaiwan": "Taiwan",
+  "areaJapan": "Jepang",
+  "areaKorea": "Korea Selatan",
+  "areaHongkong": "Hong Kong",
+  "languageEn": "Bahasa Inggris",
+  "languageZh": "简体中文",
+  "languageZhHant": "繁體中文",
+  "languageJa": "日本語",
+  "languageKo": "한국어",
+  "appBarTitleLanguage": "Pengaturan Bahasa",
+  "appBarTitleCountry": "Negara/Wilayah",
+  "appBarTitleExport": "Ekspor Data",
+  "labelExportRange": "Rentang Ekspor",
+  "labelStartDate": "Tanggal Mulai",
+  "labelEndDate": "Tanggal Berakhir",
+  "viewRangePickerTitle": "Pilih Rentang Tampilan",
+  "viewRangeResetPayPeriod": "Kembali ke Periode Gaji",
+  "viewRangeCustomHint": "Tampilan sementara. Subsidi dan gaji bersih mengikuti periode gaji Anda.",
+  "hintMidCycleMonthlySalary": "Dalam periode ini, gaji bulanan baru {salary} berlaku sejak {date}",
+  "@hintMidCycleMonthlySalary": {
+    "placeholders": {
+      "date": {},
+      "salary": {}
+    }
+  },
+  "msgExportSuccess": "Ekspor Berhasil",
+  "msgNoDataToExport": "Tidak ada data untuk diekspor",
+  "btnSaveToLocal": "Simpan ke Lokal",
+  "msgFileSaved": "File disimpan ke: {path}",
+  "@msgFileSaved": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "calendarTotalHours": "Jumlah Jam",
+  "calendarOvertimeHours": "Jam Lembur",
+  "calendarOvertimeIncome": "Pendapatan Lembur",
+  "calendarOvertimeDetail": "Detail Lembur",
+  "calendarMonthHours": "Jam Bulan",
+  "calendarMonthIncome": "Pendapatan Bulan",
+  "calendarPeriodHoursWeekly": "Jam Minggu Ini",
+  "calendarPeriodHoursBiweekly": "Jam Dwi-minggu",
+  "calendarPeriodHoursSemiMonthly": "Jam Setengah Bulan",
+  "calendarPeriodIncomeWeekly": "Pendapatan Minggu Ini",
+  "calendarPeriodIncomeBiweekly": "Pendapatan Dwi-minggu",
+  "calendarPeriodIncomeSemiMonthly": "Pendapatan Setengah Bulan",
+  "labelNetIncomeWeekly": "Pendapatan Bersih (Mingguan)",
+  "labelNetIncomeBiweekly": "Pendapatan Bersih (Dwi-mingguan)",
+  "labelNetIncomeSemiMonthly": "Pendapatan Bersih (Setengah Bulan)",
+  "btnViewDetail": "Lihat Detil",
+  "calendarShortRest": "Off",
+  "labelLeaveShort": "Meninggalkan",
+  "labelPartTime": "Paruh waktu",
+  "formatHoursMinutes": "{h} jam {m} mnt",
+  "@formatHoursMinutes": {
+    "placeholders": {
+      "h": {},
+      "m": {}
+    }
+  },
+  "formatHoursOnly": "{h} jam",
+  "@formatHoursOnly": {
+    "placeholders": {
+      "h": {}
+    }
+  },
+  "formatZeroHours": "0 jam 0 menit",
+  "btnAddRecordShort": "Tambahkan Rekam",
+  "dialogSelectShift": "Pilih Bergeser",
+  "labelIncome": "Penghasilan",
+  "labelIncomeDetail": "Detil Pendapatan",
+  "btnReset": "Atur Ulang",
+  "hintClickToSelect": "Ketuk pilih",
+  "allowanceSaveSuccess": "Berhasil disimpan",
+  "allowanceTitleEdit": "Pengaturan {item}",
+  "@allowanceTitleEdit": {
+    "placeholders": {
+      "item": {}
+    }
+  },
+  "allowancePayoutTypeAllowance": "Jenis Pembayaran",
+  "allowancePayoutTypeDeduction": "Jenis Pengurangan",
+  "allowanceMonthly": "Bulanan",
+  "allowanceDaily": "Sehari-hari",
+  "allowanceHourly": "Per jam",
+  "allowancePayoutHintMonthly": "Jumlah tetap bulanan. Bisa syarat hari kehadiran minimum.",
+  "allowancePayoutHintDaily": "Dibayar per hari. Bisa syarat jam dan jenis hari sesuai wilayah.",
+  "allowancePayoutHintHourly": "Tarif × jam. Bisa syarat jam minimum.",
+  "allowancePayoutHintDeductionMonthly": "Potongan bulanan, tetap atau persen.",
+  "allowancePayoutHintDeductionDaily": "Potongan harian, hari otomatis atau manual.",
+  "allowanceSuffixMonthly": "per bulan",
+  "allowanceSuffixDaily": "per hari",
+  "allowanceSuffixHourly": "per jam",
+  "allowanceHoursSource": "Jam yang dihitung",
+  "allowanceHoursOvertime": "Jam lembur",
+  "allowanceHoursLateNight": "Jam malam",
+  "allowanceHoursTotal": "Jam kerja",
+  "allowanceHoursCustom": "Kustom",
+  "allowanceHoursTitle": "Jam",
+  "allowanceHintHours": "Masukkan jam",
+  "allowanceUnitHour": "jam",
+  "allowanceMsgInputValidHours": "Masukkan jumlah jam yang valid",
+  "allowanceConditionTitle": "Syarat pembayaran",
+  "allowanceConditionNone": "Tanpa syarat — selalu bayar",
+  "allowanceConditionEnabled": "Bayar jika syarat terpenuhi",
+  "allowanceConditionMonthlyEnabled": "Bayar hanya jika hari hadir cukup",
+  "allowanceConditionMonthlyLeaveDeduct": "Deduct from amount by leave type",
+  "allowanceConditionMonthlyLeaveDeductHint": "Same leave type on the same day deducts once; never below 0. Leave blank to skip that type.",
+  "allowanceLeaveDeductAmountHint": "Deduct amount",
+  "allowanceMsgInputLeaveDeductRule": "Set a deduct amount for at least one leave type",
+  "allowanceConditionDailyEnabled": "Bayar hanya pada hari yang memenuhi syarat",
+  "allowanceConditionHourlyEnabled": "Bayar hanya jika jam mencapai minimum",
+  "allowanceConditionHoursSource": "Jam yang dihitung",
+  "allowanceConditionThreshold": "Minimal per hari",
+  "allowanceConditionDailyThreshold": "Syarat harian",
+  "allowanceConditionMinDays": "Hadir minimal",
+  "allowanceConditionMinDaysHint": "Hari dengan catatan kerja dihitung 1 (cuti tidak). Di bawah minimum, item ini 0 bulan ini.",
+  "allowanceConditionDayType": "Jenis hari yang berlaku",
+  "allowanceConditionDayTypeHint": "Kalau hanya hari kerja, pilih \"Hari Kerja\".",
+  "allowanceConditionDayTypeAll": "Semua jenis",
+  "allowanceMsgInputValidThreshold": "Masukkan ambang jam yang valid",
+  "allowanceMsgInputValidMinDays": "Masukkan jumlah hari yang valid",
+  "allowanceAutoDays": "Kalkulasi otomatis {item} hari",
+  "@allowanceAutoDays": {
+    "placeholders": {
+      "item": {}
+    }
+  },
+  "allowanceHintAmount": "Masukkan jumlah",
+  "allowanceDaysTitle": "{item} hari",
+  "@allowanceDaysTitle": {
+    "placeholders": {
+      "item": {}
+    }
+  },
+  "allowanceHintDays": "Masukkan hari",
+  "allowanceUnitDay": "hari",
+  "allowanceCalcMode": "Cara hitung",
+  "allowanceCalcFixed": "Jumlah tetap",
+  "allowanceCalcPercent": "Persentase",
+  "allowancePercentLabel": "Persentase potongan",
+  "allowanceHintPercent": "Masukkan persentase",
+  "allowanceSuffixPercent": "%",
+  "allowancePercentBase": "Dasar hitung",
+  "allowanceBaseBasicSalary": "Gaji pokok",
+  "allowanceBasePayable": "Pendapatan bruto",
+  "allowanceBaseCustom": "Kustom",
+  "allowanceMsgInputValidPercent": "Masukkan persentase yang valid",
+  "shiftManagementTitle": "Manajemen Pergeseran",
+  "shiftAddTitle": "Tambahkan Pergeseran",
+  "shiftAddHint": "misalnya Pagi A / Siang B",
+  "shiftMaxShifts": "Maksimum 6 shift diperbolehkan",
+  "shiftNameEmpty": "Nama shift tidak boleh kosong",
+  "shiftNameExists": "Pergeseran sudah ada",
+  "shiftDefaultTimeTitle": "Jam masuk/pulang default",
+  "shiftDefaultTimeHint": "Otomatis terisi saat pilih shift dan hitung jam kerja; opsional",
+  "shiftClearDefaultTime": "Hapus waktu",
+  "shiftSetDefaultTime": "Ketuk untuk atur jam masuk/pulang",
+  "overtimeTypeShort": "Lembur",
+  "attendanceTitle": "Pengaturan Jam Masuk",
+  "attendanceAutoCalc": "Hitung jam secara otomatis saat jam habis",
+  "attendanceRest4to8": "Waktu istirahat (4–8 jam)",
+  "attendanceRestOver8": "Waktu istirahat (lebih dari 8 jam)",
+  "attendanceRestNoDeduct": "Tidak ada pengurangan",
+  "attendanceRestDeduct30": "Kurangi 30 menit",
+  "attendanceRestDeduct1h": "Kurangi 1 jam",
+  "breakDeductionTitle": "Aturan Istirahat",
+  "breakDeductionCustomRules": "Aturan istirahat khusus",
+  "breakDeductionWorkFull": "Setelah bekerja",
+  "breakDeductionDeduct": "Mengurangi",
+  "breakDeductionAddRule": "Tambahkan aturan",
+  "breakDeductionHint": "Ketika total waktu kerja dari jam masuk/keluar mencapai setiap ambang batas, pengurangan pencocokan berlaku (aturan pencocokan tertinggi). Sesuaikan agar sesuai dengan kebijakan perusahaan Anda.",
+  "breakDeductionEditRule": "Edit aturan istirahat",
+  "breakDeductionInvalidRule": "Masukkan jam yang valid (>0) dan menit (≥0).",
+  "workScheduleTitle": "Jam masuk/pulang & pengingat",
+  "workScheduleFixedTimesSection": "Jam masuk & pulang",
+  "workScheduleFixedTimesHint": "Atur jam masuk dan pulang biasa Anda. Digunakan untuk pengingat absen dan perhitungan jam kerja.",
+  "workScheduleReminderSection": "Pengingat absen",
+  "workScheduleReminderHint": "Diberi tahu saat waktunya absen. Terpisah dari «pengingat per shift»; keduanya bisa aktif bersamaan.",
+  "workScheduleNotSet": "Belum diatur",
+  "workScheduleOvertimeSection": "Perhitungan lembur",
+  "workScheduleSummaryReminderOn": "Pengingat aktif",
+  "workScheduleSummaryReminderOff": "Pengingat nonaktif",
+  "workScheduleOvertimeByEndTime": "Hitung lembur dari jam pulang",
+  "workScheduleOvertimeByEndTimeHint": "Saat aktif, waktu pulang aktual yang melewati jam pulang di atas otomatis dihitung sebagai lembur.",
+  "attendanceWorkScheduleEntry": "Jam tetap & pengingat",
+  "workScheduleNormalEndTime": "Jam pulang normal",
+  "workScheduleNormalEndTimeHint": "Mulai lembur setelah waktu ini, mis. 17:00",
+  "workScheduleClockInOptional": "Opsional, untuk pengisian awal catatan",
+  "workScheduleDailyTimesHint": "Isi waktu masuk/pulang aktual di dialog catatan atau saat absen, bukan di halaman ini.",
+  "workScheduleSummaryOff": "Dari total jam",
+  "workScheduleSummaryOn": "Lembur setelah {time}",
+  "@workScheduleSummaryOn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceClockInReminder": "Pengingat Jam Masuk",
+  "attendanceClockOutReminder": "Pengingat jam habis",
+  "attendanceFixedReminderSection": "Pengingat jam tetap",
+  "attendanceFixedReminderHint": "Untuk jam masuk/pulang tetap setiap hari. Terpisah dari «pengingat per shift»; keduanya bisa aktif.",
+  "attendanceShiftReminderSection": "Pengingat absen per shift",
+  "attendanceShiftReminderHint": "Untuk shift bergilir. Setiap shift bisa punya hari dan jam absen sendiri.",
+  "attendanceHoursCalcSection": "Perhitungan jam kerja",
+  "attendanceShortcutSection": "Pintasan layar utama",
+  "attendanceShortcutHint": "Tambahkan pintasan layar utama untuk absen masuk atau keluar dengan satu ketukan. Nama diperbarui otomatis sesuai status hari ini.",
+  "attendanceShortcutIosHint": "iPhone mendukung dua cara: tekan lama ikon aplikasi, atau temukan “Absen masuk/keluar” milik app ini di Pintasan lalu tambahkan ke Layar Utama.",
+  "attendanceShortcutIosSectionHint": "iPhone menyediakan dua cara — pilih salah satu atau keduanya.",
+  "attendanceShortcutIosSectionHintLongPressOnly": "Versi iOS ini hanya mendukung absen dengan menekan lama ikon aplikasi.",
+  "attendanceShortcutIosLongPressTitle": "Tekan lama ikon aplikasi",
+  "attendanceShortcutIosMethod1Title": "Cara 1: Tekan lama ikon aplikasi",
+  "attendanceShortcutIosMethod1Body": "Setelah diaktifkan, tekan lama {appName} di Layar Utama lalu ketuk Absen masuk atau Absen keluar.",
+  "attendanceShortcutIosMethod2Title": "Cara 2: Pintasan → Tambah ke Layar Utama",
+  "attendanceShortcutIosMethod2Body": "“Absen masuk/keluar” milik {appName} muncul otomatis di app Pintasan. Tekan lama → Tambahkan ke Layar Utama, lalu ketuk sekali untuk masuk dan ketuk lagi untuk keluar.",
+  "attendanceShortcutIosEnableQuickAction": "Aktifkan absen tekan lama",
+  "attendanceShortcutIosCreateHome": "Buka Pintasan untuk menambah",
+  "attendanceShortcutIosGuideTitle": "Tambah ke Layar Utama (ketuk untuk absen)",
+  "attendanceShortcutIosGuideSteps": "1. Buka Pintasan dan temukan “Absen masuk/keluar” di bawah app ini (ikon absen seharusnya tampil)\n2. Tekan lama → Tambahkan ke Layar Utama\n3. Pastikan namanya “Absen masuk/keluar”, lalu ketuk Tambah\n\nJika Layar Utama masih ikon app: simpan ikon absen di bawah ke Foto, lalu saat menambah ketuk ikon dan pilih foto itu",
+  "attendanceShortcutIosCopyLink": "Salin tautan absen",
+  "attendanceShortcutIosOpenShortcuts": "Buka Pintasan",
+  "attendanceShortcutIosOpenShortcutsFailed": "Tidak dapat membuka Pintasan. Buka secara manual.",
+  "attendanceShortcutIosShareIcon": "Simpan ikon absen",
+  "attendanceShortcutIosIconShared": "Gunakan menu berbagi untuk menyimpan ke Foto",
+  "attendanceShortcutIosIconShareFailed": "Gagal membagikan ikon absen",
+  "attendanceShortcutIosLinkCopied": "Tautan absen disalin",
+  "attendanceShortcutIosQuickActionEnabled": "Absen tekan lama diaktifkan. Tekan lama ikon aplikasi di Layar Utama untuk menggunakannya.",
+  "attendanceShortcutIosQuickActionOn": "Absen tekan lama: Aktif",
+  "attendanceShortcutIosQuickActionOff": "Absen tekan lama: Nonaktif",
+  "attendanceShortcutCreate": "Tambah pintasan",
+  "attendanceShortcutUpdateLabel": "Perbarui nama pintasan",
+  "attendanceShortcutPinned": "Pintasan ditambahkan",
+  "attendanceShortcutNotPinned": "Pintasan belum ditambahkan",
+  "attendanceShortcutNotSupported": "Tidak didukung di perangkat ini",
+  "attendanceShortcutPinRequested": "Konfirmasi di dialog sistem untuk menambahkan",
+  "attendanceShortcutPinFailed": "Gagal menambahkan pintasan",
+  "attendanceShortcutCreated": "Pintasan ditambahkan",
+  "attendanceShortcutCurrentAction": "Menampilkan: {action}",
+  "@attendanceShortcutCurrentAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "attendanceShortcutLabelUpdated": "Nama pintasan diperbarui",
+  "shortcutLabelClockToggle": "Absen masuk/keluar",
+  "shortcutLabelClockIn": "Absen masuk",
+  "shortcutLabelClockOut": "Absen keluar",
+  "shortcutLongLabelClockIn": "Ketuk untuk absen masuk",
+  "shortcutLongLabelClockOut": "Ketuk untuk absen keluar",
+  "shortcutLabelDoneToday": "Selesai hari ini",
+  "shortcutLongLabelDoneToday": "Absen hari ini selesai",
+  "msgShortcutAlreadyDoneToday": "Absen masuk dan keluar hari ini sudah selesai",
+  "shiftReminderSettingsTitle": "Pengaturan pengingat absen per shift",
+  "shiftReminderSettingsEntry": "Atur pengingat absen per shift",
+  "shiftReminderSettingsHint": "Terpisah dari «pengingat jam tetap». Setiap shift yang diaktifkan menjadwalkan 14 hari pengingat absen pada hari yang dipilih (hari kerja saja). Beberapa shift di hari yang sama masing-masing diingatkan.",
+  "shiftReminderEnabled": "Aktifkan pengingat",
+  "shiftReminderWeekdays": "Hari kerja",
+  "shiftReminderSummaryOff": "Belum diatur",
+  "shiftReminderSummaryNoWeekdays": "Pilih hari",
+  "shiftReminderWeekdaySep": " ",
+  "shiftReminderRestHint": "Shift istirahat tidak perlu diatur",
+  "attendanceWorkHoursReminder": "Pengingat Jam Kerja",
+  "settingsAttendanceClockReminder": "Pengingat jam masuk/pulang",
+  "attendanceWorkHoursReminderTime": "Waktu Pengingat",
+  "dialogSelectWorkHoursReminderTime": "Pilih Waktu Pengingat Jam Kerja",
+  "settingsCoinSound": "Suara pencatatan",
+  "settingsWeekStart": "Minggu dimulai pada",
+  "settingsWeekStartSunday": "Minggu",
+  "settingsWeekStartMonday": "Senin",
+  "dialogSettingsTitle": "Pengaturan Tampilan Dialog",
+  "dialogSettingsHint": "Mengontrol item mana yang muncul dalam dialog tambah jam kerja (mode non-cuti). Tidak mempengaruhi logika perhitungan.",
+  "dialogSubtitleWorkDayType": "Tampilkan pemilih jenis hari kerja/istirahat/hari libur",
+  "labelStartEndTime": "Waktu Mulai/Berakhir",
+  "dialogSubtitleStartEndTime": "Tampilkan pemilih waktu masuk dan keluar",
+  "dialogSubtitleJobName": "Tampilkan pemilih nama pekerjaan",
+  "dialogSubtitleShift": "Tampilkan pemilih shift (pagi/siang/malam/dll.)",
+  "dialogSubtitleDurationOvertime": "Tampilkan pemilih durasi lembur (wajib)",
+  "dialogSubtitleDurationWork": "Tampilkan pemilih durasi kerja (wajib)",
+  "dialogSubtitleOvertimeWage": "Tampilkan hasil upah lembur",
+  "dialogSubtitleRemark": "Tampilkan masukan komentar",
+  "dialogSubtitleRequiredHours": "Tetapkan jam kerja (default: 8 jam). Lembur dihitung secara otomatis.",
+  "labelCompanyName": "Nama perusahaan",
+  "hintCompanyName": "Masukkan nama perusahaan",
+  "msgSelectLeaveType": "Silakan pilih jenis cuti",
+  "msgInputValidLeaveDuration": "Silakan masukkan durasi cuti yang valid",
+  "msgInputValidOvertimeWage": "Silakan masukkan upah lembur yang valid",
+  "msgInputWorkDuration": "Silakan masukkan durasi kerja",
+  "labelLeaveType": "Tinggalkan Jenis",
+  "labelLeaveDuration": "Tinggalkan Durasi",
+  "labelLeaveDeductionAmount": "Jumlah Pengurangan",
+  "labelCalculationRule": "Aturan Perhitungan",
+  "labelFormula": "Rumus",
+  "labelResult": "Hasil",
+  "labelCustomAmount": "Jumlah Khusus",
+  "msgInputValidAmount": "Silakan masukkan jumlah yang valid",
+  "labelLeaveDeductionSettings": "Pengaturan potongan cuti",
+  "labelLeaveTypeDeductionSettings": "Pengaturan Pengurangan {type}",
+  "@labelLeaveTypeDeductionSettings": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "labelLeaveTypeDeductionMode": "Mode Pengurangan {type}",
+  "@labelLeaveTypeDeductionMode": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "labelLeaveTypeDeductionRecords": "Catatan Pengurangan {type}",
+  "@labelLeaveTypeDeductionRecords": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "labelFormulaColon": "Rumus:",
+  "labelDeductionAmountColon": "Deduksi:",
+  "suffixPerHour": "/H",
+  "labelLeaveTypeDeductionAmount": "Pengurangan {type}",
+  "@labelLeaveTypeDeductionAmount": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "formulaLeaveDeduction": "{amount}/jam × {hours} jam = {total}",
+  "@formulaLeaveDeduction": {
+    "placeholders": {
+      "amount": {},
+      "hours": {},
+      "total": {}
+    }
+  },
+  "formulaLeaveDeductionPercent": "{mult}% × {salary} × {hours} jam = {total}",
+  "@formulaLeaveDeductionPercent": {
+    "placeholders": {
+      "mult": {},
+      "salary": {},
+      "hours": {},
+      "total": {}
+    }
+  },
+  "labelWorkDuration": "Lama pengerjaan",
+  "labelRequiredHours": "Jam Kerja yang Diperlukan",
+  "hintRequiredHoursSubtitle": "※ Silakan masukkan jam kerja bersih Anda, tidak termasuk waktu istirahat (biasanya 8.0).",
+  "labelOvertimeFee": "Biaya Lembur",
+  "hintInputAmount": "Masukkan jumlah",
+  "msgAutoCalcFailed": "Penghitungan otomatis gagal: {error}",
+  "@msgAutoCalcFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "msgComprehensiveHours": "Kehadiran penuh {hours}",
+  "@msgComprehensiveHours": {
+    "placeholders": {
+      "hours": {}
+    }
+  },
+  "suffixHours": "H",
+  "formatDateMW": "{month} {weekday}",
+  "@formatDateMW": {
+    "placeholders": {
+      "month": {},
+      "weekday": {}
+    }
+  },
+  "formatDateMDW": "{month}/{day} {weekday}",
+  "@formatDateMDW": {
+    "placeholders": {
+      "month": {},
+      "day": {},
+      "weekday": {}
+    }
+  },
+  "workSystemFullTitle0": "Hanya Lembur | Untuk Gaji Bulanan",
+  "workSystemFullTitle1": "Upah per jam atau harian | Untuk paruh waktu & pekerja lepas",
+  "workSystemFullTitle2": "Modus Penuh | Catatan Gaji All-in-One",
+  "workSystemDescription0Tw": "Lewati catatan harian; hanya mencatat jam lembur. Menghitung tarif 1,34 / 1,67x secara otomatis.",
+  "workSystemDescription1Tw": "Upah per jam atau harian; catat jam untuk menghitung gaji dan lembur secara otomatis.",
+  "workSystemDescription2Tw": "Lacak total jam atau jam masuk/keluar. Menghitung secara otomatis upah lembur dan hari libur nasional.",
+  "workSystemDescription3Tw": "Untuk batas jam bulanan tetap; jumlah pada akhir bulan dan menghitung waktu lembur di luar ambang batas.",
+  "workSystemDescription0Jp": "Masukkan jam lembur saja; menghitung gaji tanpa jam masuk/keluar harian.",
+  "workSystemDescription1Jp": "Upah per jam atau harian; catat jam, hitung otomatis gaji larut malam dan lembur.",
+  "workSystemDescription2Jp": "Catat jam harian; total waktu lembur melebihi 8 jam/hari atau 40 jam/minggu.",
+  "workSystemDescription3Jp": "Melewatkan lembur setiap hari; pada akhir bulan total jam melebihi batas menurut undang-undang (misalnya 171,4 jam).",
+  "workSystemDescription0Ko": "Masukkan jam lembur saja; menghitung otomatis 1,5x pembayaran diperpanjang / hari libur.",
+  "workSystemDescription1Ko": "Upah per jam atau harian; catat jam, hitung otomatis kerja malam dan upah lembur.",
+  "workSystemDescription2Ko": "Catat jam harian; total waktu lembur melebihi 8 jam/hari dengan biaya tambahan kerja malam.",
+  "workSystemDescription3Ko": "Melewatkan lembur setiap hari; pada akhir bulan total jam melebihi kuota kontrak bulanan.",
+  "workSystemDescription0Th": "Catat jam lembur saja; menghitung tarif secara otomatis sesuai undang-undang ketenagakerjaan Thailand.",
+  "workSystemDescription1Th": "Upah per jam atau harian; catat jam untuk menghitung upah dan lembur.",
+  "workSystemDescription2Th": "Catat semua jam kerja; dibagi berdasarkan hari biasa/istirahat mingguan/hari libur dan menghitung lembur.",
+  "workSystemDescription0Contract": "{area} khusus lembur: masukkan jam lembur; membayar dari tarif kontrak Anda.",
+  "@workSystemDescription0Contract": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "workSystemDescription1Contract": "{area} per jam atau harian: catat jam; upah dan lembur dari tarif kontrak Anda.",
+  "@workSystemDescription1Contract": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "workSystemDescription2Contract": "{area} komprehensif: jam lacak; lembur berdasarkan jenis hari sesuai kontrak Anda.",
+  "@workSystemDescription2Contract": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "contractRateSectionTitle": "Tarif lembur",
+  "contractRateSectionHint": "Tetapkan pengganda per kontrak Anda (0 diperbolehkan). {area} tidak memiliki rumus lembur menurut undang-undang.",
+  "@contractRateSectionHint": {
+    "placeholders": {
+      "area": {}
+    }
+  },
+  "contractRateMultiplierUnit": "×",
+  "contractRateInputHint": "misalnya 1.5",
+  "contractRateWeekday": "Tarif lembur hari kerja",
+  "contractRateRestDay": "Tarif lembur hari istirahat",
+  "contractRateHoliday": "Tarif lembur hari libur nasional",
+  "contractNightPremiumEnable": "Premi malam",
+  "contractRateNight": "Tarif premium",
+  "contractNightWindowTitle": "Periode malam",
+  "contractNightWindowHint": "Jam kerja dalam periode ini mendapatkan premi malam tambahan di luar gaji reguler. Jika waktu mulai lebih lambat dari waktu berakhir, periodenya melewati tengah malam (misalnya 22:00–05:00).",
+  "contractNightStart": "Dimulai",
+  "contractNightEnd": "Berakhir",
+  "contractLateNightFieldLabel": "Jam malam",
+  "contractDayTypeWeekday": "Hari kerja",
+  "contractDayTypeRestDay": "Hari istirahat",
+  "contractDayTypeHoliday": "Hari libur umum",
+  "contractOvertimeLabelWeekday": "Lembur hari kerja",
+  "contractOvertimeLabelRestDay": "Hari istirahat lembur",
+  "contractOvertimeLabelHoliday": "Lembur hari libur nasional",
+  "contractOvertimeLabelNight": "Premi malam",
+  "contractHourlyRuleWeekday": "Hari kerja: pembayaran normal dalam jam yang disyaratkan; kelebihan × tarif per jam × pengganda hari kerja",
+  "contractHourlyRuleRestDay": "Hari istirahat: semua jam × tarif per jam × pengganda hari istirahat",
+  "contractHourlyRuleHoliday": "Hari libur umum: semua jam × tarif per jam × pengganda hari libur",
+  "contractMonthlyRuleWeekday": "Hari kerja: gaji mencakup jam kerja; kelebihan × tarif per jam × pengganda hari kerja",
+  "contractMonthlyRuleRestDay": "Hari istirahat: semua jam × tarif per jam × pengganda hari istirahat",
+  "contractMonthlyRuleHoliday": "Hari libur umum: semua jam × tarif per jam × pengganda hari libur",
+  "contractNightRule": "Premi malam = jam malam × tarif per jam × tarif. Hanya gaji tambahan—bukan upah penuh untuk jam-jam tersebut. Contoh: 0,5 berarti +50% per jam malam.",
+  "contractRateNightHint": "misalnya 0,5 (+50%)",
+  "contractHourlyAutoCalcHint": "{monthly} bulanan {divisor} = {hourly} per jam",
+  "@contractHourlyAutoCalcHint": {
+    "placeholders": {
+      "monthly": {},
+      "divisor": {},
+      "hourly": {}
+    }
+  },
+  "workSystemFullTitle3": "Lembur Bulanan ｜ Penggajian Bulanan",
+  "labelMonthlyStandardHours": "Jam standar bulanan",
+  "hintMonthlyStandardHours": "Lembur dihitung berdasarkan jam yang melebihi total bulanan ini",
+  "hintMonthlyStandardHoursAuto": "Default: {workDays} hari kerja × 8 jam (tidak termasuk akhir pekan dan hari libur nasional)",
+  "@hintMonthlyStandardHoursAuto": {
+    "placeholders": {
+      "workDays": {
+        "type": "int"
+      }
+    }
+  },
+  "hintMonthlyStandardHoursGrid": "Ketuk satu bulan untuk menyetel jam standarnya. Bulan tanpa nilai khusus dihitung sebagai hari kerja (tidak termasuk akhir pekan dan hari libur nasional) × 8 jam.",
+  "onboardingSelectTitle": "Pilih Jenis Pembayaran Anda",
+  "onboardingSkipSetup": "Siapkan nanti",
+  "onboardingOptionTitle0": "Gaji Bulanan (Jam Tetap)",
+  "onboardingOptionDesc0": "Memperbaiki hari kerja 8 jam, libur akhir pekan",
+  "onboardingOptionTitle1": "Gaji Bulanan (Shift / Jam Variabel)",
+  "onboardingOptionDesc1": "Jadwal fleksibel; jam kerja sehari-hari mungkin melebihi 8",
+  "onboardingOptionTitle2": "Upah per jam atau harian",
+  "onboardingOptionDesc2": "Dibayar per jam atau per hari, ingin melacak total penghasilan",
+  "onboardingOptionTitle3": "Setelmen Bulanan (Waktu Fleksibel)",
+  "onboardingOptionDesc3": "Lewati lembur setiap hari; total jam melebihi batas bulanan pada akhir bulan",
+  "onboarding2Title": "Apa yang ingin Anda rekam?",
+  "onboarding2OptionTitle0": "Catat saja \"Jam Lembur\"",
+  "onboarding2OptionDesc0": "Bagus jika Anda tidak masuk/keluar dan hanya ingin menghitung upah lembur dengan cepat.",
+  "onboarding2OptionTitle1": "Rekam \"Jam masuk / Jam keluar\"",
+  "onboarding2OptionDesc1": "Menghitung otomatis total jam dan lembur. Sempurna untuk mencocokkan catatan waktu-jam.",
+  "onboarding2OptionTitle2": "Catat \"Jam Total Harian\"",
+  "onboarding2OptionDesc2": "Cukup masukkan berapa jam Anda bekerja hari ini. Cocok untuk pekerja shift atau logging cepat.",
+  "labelFormulaShort": "Rumus:",
+  "labelDescriptionShort": "Ringkasan:",
+  "msgSaveSuccessShort": "Disimpan",
+  "labelFixedAmount": "Jumlah tetap",
+  "labelPercentOfHourly": "Persen setiap jam",
+  "labelSelectDeductionMode": "Pilih mode pengurangan",
+  "hintDeductionFormula": "Persen × Per Jam = Pengurangan per jam",
+    "hintDeductionPerHour": "Menunjukkan pengurangan per jam; total = jam × tarif.",
+    "labelCustomLeaveTypes": "Jenis cuti khusus",
+    "btnAddCustomLeaveType": "Tambah jenis cuti",
+    "dialogAddCustomLeaveTypeTitle": "Tambah jenis cuti",
+    "labelLeaveTypeName": "Nama jenis cuti",
+    "labelCustomLeavePaid": "Cuti berbayar (tanpa potongan)",
+    "labelPaidLeaveShort": "Berbayar",
+    "labelUnpaidLeaveShort": "Tidak berbayar",
+    "hintCustomLeaveTypesEmpty": "Tambahkan jenis cuti perusahaan, mis. cuti menikah, duka, menstruasi.",
+    "dialogDeleteCustomLeaveType": "Hapus jenis cuti \"{name}\"? Catatan lama tetap ada, tetapi jenis ini tidak bisa dipilih lagi.",
+    "@dialogDeleteCustomLeaveType": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "msgCustomLeaveTypeAdded": "Jenis cuti ditambahkan",
+    "msgCustomLeaveTypeDeleted": "Jenis cuti dihapus",
+    "msgCustomLeaveTypeNameEmpty": "Masukkan nama jenis cuti",
+    "msgCustomLeaveTypeDuplicate": "Jenis cuti dengan nama ini sudah ada",
+    "labelDate": "Tanggal",
+  "autoPrefillLastRecordToast": "Catatan kerja terakhir terisi otomatis. Matikan di Pengaturan.",
+  "btnAutofillLastRecord": "Salin",
+  "copyLastRecordSuccessToast": "Catatan kerja terakhir disalin.",
+  "copyLastRecordNotFoundToast": "Tidak ada catatan sebelumnya yang ditemukan",
+  "btnClearPrefill": "Jernih",
+  "dialogAutoPrefillLastRecord": "Isi Otomatis Catatan Sebelumnya",
+  "dialogSubtitleAutoPrefillLastRecord": "Saat menambahkan catatan pekerjaan, secara otomatis mengisi catatan pekerjaan terbaru dari 14 hari terakhir.",
+  "dialogSubtitleOvertimeByEndTime": "Jam pulang {time}. Melewati jam ini dihitung lembur",
+  "@dialogSubtitleOvertimeByEndTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "labelExportFields": "Ekspor Bidang",
+  "exportSelectedFieldCount": "{count} bidang dipilih",
+  "@exportSelectedFieldCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "displayMonthlySalary": "Bulanan: {symbol}{value}",
+  "@displayMonthlySalary": {
+    "placeholders": {
+      "symbol": {},
+      "value": {}
+    }
+  },
+  "hintCustomHours": "Jam khusus",
+  "errorRequiredHoursPositive": "Silakan masukkan angka positif",
+  "labelNoWorkRecords": "Tidak ada catatan kerja",
+  "displayOvertimeFee": "Biaya Lembur: {amount}",
+  "@displayOvertimeFee": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "displayHourlySalary": "Setiap jam: {symbol}{value}/jam",
+  "@displayHourlySalary": {
+    "placeholders": {
+      "symbol": {},
+      "value": {}
+    }
+  },
+  "labelStandardHours": "Jam Standar",
+  "labelActualHours": "Jam Sebenarnya",
+  "labelMonthlyQuotaExcess": "Melebihi kuota",
+  "hintThresholdQuotaExcess": "Jam sebenarnya dikurangi jam standar bulanan.",
+  "labelThresholdPremiumBreakdown": "Perincian premium",
+  "hintThresholdPremiumNote": "Premi hari libur dan malam dihitung terpisah dari kelebihan di atas; jam yang sama tidak dihitung dua kali.",
+  "labelNoThresholdPremiumData": "Tidak ada rincian premi untuk periode ini",
+  "labelSalaryBreakdownTitle": "Rincian pembayaran",
+  "hintSalaryBreakdown": "Masukkan jumlah yang sesuai dengan slip gaji atau kontrak kerja Anda.",
+  "hintHourlySalaryUsage": "Digunakan untuk menghitung pembayaran premi. Anda dapat mengedit secara manual.",
+  "labelColumnItem": "Barang",
+  "labelColumnHours": "Jam",
+  "labelColumnAmount": "Jumlah",
+  "dialogRatingTitle": "Menikmati EasySalary?",
+  "dialogRatingMessage": "Masukan Anda membantu kami berkembang.",
+  "btnRatingLater": "Nanti",
+  "btnRatingRate": "👍 Suka",
+  "btnRatingFeedback": "💬 Masukan",
+  "weeklyHolidayAllowanceName": "Tunjangan Hari Raya Mingguan",
+  "weeklyHolidayAllowanceDetailTitle": "{name} ({jobName})",
+  "@weeklyHolidayAllowanceDetailTitle": {
+    "placeholders": {
+      "name": {},
+      "jobName": {}
+    }
+  },
+  "labelCalculationMethod": "Metode Perhitungan",
+  "labelWeeklyBreakdown": "Perincian Mingguan",
+  "labelWeekPeriod": "Pekan",
+  "labelAttendanceDays": "Hari Bekerja",
+  "labelEligibleWeekCount": "Minggu yang Memenuhi Syarat",
+  "suffixWeekUnit": "minggu",
+  "labelTotalAmount": "Jumlah",
+  "weeklyHolidayAllowanceFormulaLine": "{name} = ({hours} jam/minggu, {days} hari) × {hourlyWage}\n= {dailyHours} jam × {hourlyWage} = {weeklyAmount}",
+  "@weeklyHolidayAllowanceFormulaLine": {
+    "placeholders": {
+      "name": {},
+      "hours": {},
+      "days": {},
+      "hourlyWage": {},
+      "dailyHours": {},
+      "weeklyAmount": {}
+    }
+  },
+  "weeklyHolidayAllowanceAttendanceDays": "{actual}/{required} hari",
+  "@weeklyHolidayAllowanceAttendanceDays": {
+    "placeholders": {
+      "actual": {},
+      "required": {}
+    }
+  },
+  "weeklyHolidayAllowanceWorkDaysLabel": "Hari kerja kontrak (mingguan)",
+  "weeklyHolidayAllowanceHoursLabel": "Jam kontrak (mingguan)",
+  "suffixWorkDayUnit": "hari",
+  "workSystemDescription0Id": "Catat hanya jam lembur; tarif bertingkat sesuai PP 35/2021 Indonesia.",
+  "workSystemDescription1Id": "Upah per jam atau harian; tarif hari kerja 1,5/2,0 serta hari istirahat/libur 2/3/4 setelah jam kerja wajib.",
+  "workSystemDescription2Id": "Catat semua jam kerja; tingkat lembur berdasarkan jenis hari dengan jam kerja wajib dari dialog.",
+  "workSystemDescription0Sg": "Catat hanya lembur; tangga gaji harian hari istirahat MOM Singapura dan OT 1,5×.",
+  "workSystemDescription1Sg": "Upah per jam atau harian: hari kerja 1,5× di luar jam wajib; istirahat tangga gaji harian; libur resmi = jam kerja + 1 hari gaji tambahan + OT di luar jam wajib.",
+  "workSystemDescription2Sg": "Catat semua jam; hitung menurut hari kerja/istirahat/libur resmi dan jam wajib.",
+  "workSystemDescription0Us": "OT-only. Nonexempt FLSA Federal or California overtime rules.",
+  "workSystemDescription1Us": "Hourly or day rate. Federal weekly 40h OT or California daily/7th-day/weekly rules.",
+  "workSystemDescription2Us": "Record all hours; overtime by selected US rules (Federal or California).",
+  "aiAssistantTitle": "Asisten AI",
+  "aiAssistantGreetingOt": "Hai, saya asisten EasySalary.\nCoba: “lembur 2 jam hari ini”, “berapa jam OT bulan ini?”, “cara hitung OT hari libur?”",
+  "aiAssistantGreetingFull": "Hai, saya asisten EasySalary.\nCoba: “kerja 11 jam hari ini”, “berapa jam OT bulan ini?”, “cara hitung OT hari libur?”",
+  "aiAssistantGreetingHourly": "Hai, saya asisten EasySalary.\nCoba: “kerja 6 jam hari ini”, “berapa penghasilan bulan ini?”, “cara hitung OT hari libur?”",
+  "aiModeText": "Teks",
+  "aiModeVoice": "Suara",
+  "aiInputHintOt": "Catat OT, cek bulan ini, tanya aturan…",
+  "aiInputHintFull": "Catat jam, cek OT, tanya aturan…",
+  "aiInputHintHourly": "Catat jam, cek penghasilan, tanya aturan…",
+  "aiVoiceTapToSpeak": "Tahan untuk bicara",
+  "aiVoiceStop": "Lepas untuk kirim",
+  "aiVoiceTranscribing": "Mengenali…",
+  "aiVoiceSending": "Mengirim…",
+  "aiRequestFailed": "Permintaan gagal: {error}",
+  "@aiRequestFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "aiEmptyReply": "Tidak bisa membuat balasan. Coba ubah kalimatnya.",
+  "aiProcessedOk": "Selesai.",
+  "aiSpeechUnavailable": "Izin mikrofon diperlukan untuk suara. Aktifkan di pengaturan, atau ketik teks.",
+  "aiVoiceEmpty": "Tidak terdengar jelas. Coba lagi, atau ketik teks.",
+  "aiInputTooLong": "Pesan terlalu panjang (maks {max} karakter).",
+  "@aiInputTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "aiErrorAppCheck": "App Check gagal. Daftarkan debug token perangkat ini di Firebase Console.",
+  "aiErrorTimeout": "Permintaan AI kehabisan waktu. Periksa jaringan lalu coba lagi.",
+  "aiErrorRateLimit": "Terlalu banyak percobaan App Check. Tunggu 5–10 menit lalu coba lagi.",
+  "aiErrorFirebaseTimeout": "Inisialisasi Firebase kehabisan waktu. Periksa jaringan dan App Check.",
+  "aiErrorDailyLimit": "Batas AI harian tercapai ({limit} pesan). Coba lagi besok, atau input manual.",
+  "@aiErrorDailyLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatHistory": "Riwayat chat",
+  "aiChatNew": "Chat baru",
+  "aiChatEmpty": "Belum ada percakapan.\nKetuk Chat baru untuk mulai.",
+  "aiChatUntitled": "Chat tanpa judul",
+  "aiChatDeleteTitle": "Hapus chat?",
+  "aiChatDeleteContent": "Percakapan ini akan dihapus dari perangkat ini.",
+  "aiChatMessageCount": "{count} pesan",
+  "schedulePageTitle": "Jadwal",
+  "scheduleManagementTitle": "Kelola Jadwal",
+  "workPatternFixed": "Jadwal tetap",
+  "workPatternRoster": "Jadwal shift",
+  "scheduleShiftTypes": "Shift",
+  "scheduleNoRule": "Belum ada jadwal. Ulangi setiap beberapa hari, atau tentukan tiap hari dalam seminggu.",
+  "scheduleSetCycle": "Setiap beberapa hari",
+  "scheduleSetWeekdays": "Per hari seminggu",
+  "scheduleCycleSummary": "Kerja {work} libur {rest}",
+  "scheduleWeekdaySummary": "Hari tetap tiap minggu",
+  "schedulePlannedHoursValue": "Hari kerja {hours} jam",
+  "scheduleStartDate": "Tanggal mulai",
+  "scheduleWorkDays": "Hari kerja",
+  "scheduleRestDays": "Hari libur",
+  "schedulePlannedHours": "Jam yang dihitung",
+  "scheduleRestMark": "Libur",
+  "scheduleHolidayMark": "Nas",
+  "scheduleHolidayNote": "Hari libur nasional. Shift tetap di hari ini.",
+  "scheduleSkipHolidays": "Lewati hari libur nasional",
+  "scheduleSkipHolidaysHint": "Hari ini libur. Shift berikutnya geser.",
+  "scheduleHolidaySkipNote": "Hari libur nasional. Hari ini libur, shift berikutnya geser.",
+  "scheduleEditDay": "Ubah hari ini",
+  "scheduleFollowRule": "Ikuti aturan",
+  "scheduleMarkRest": "Hari ini libur",
+  "scheduleClearDay": "Hapus hari ini",
+  "scheduleThisDayEmpty": "Tidak ada jadwal",
+  "scheduleThisDayRest": "Libur",
+  "scheduleSave": "Simpan",
+  "schedulePickWeekday": "Pilih minimal satu hari",
+  "scheduleCycleDay": "Hari ke-{day}",
+  "scheduleEndDate": "Tanggal selesai",
+  "scheduleNoEnd": "Terus berulang",
+  "scheduleThisMonth": "Bulan ini",
+  "scheduleThisWeek": "Minggu ini",
+  "scheduleDeleteSegment": "Hapus jadwal ini",
+  "scheduleAddShift": "Tambah shift",
+  "scheduleRemoveShift": "Hapus shift ini",
+  "scheduleSecondShift": "Shift kedua",
+  "@aiChatMessageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

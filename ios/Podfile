@@ -1,0 +1,76 @@
+# Uncomment this line to define a global platform for your project
+platform :ios, '15.0'
+
+# CocoaPods analytics sends network stats synchronously affecting flutter build latency.
+ENV['COCOAPODS_DISABLE_STATS'] = 'true'
+
+project 'Runner', {
+  'Debug' => :debug,
+  'Profile' => :release,
+  'Release' => :release,
+}
+
+def flutter_root
+  generated_xcode_build_settings_path = File.expand_path(File.join('..', 'Flutter', 'Generated.xcconfig'), __FILE__)
+  unless File.exist?(generated_xcode_build_settings_path)
+    raise "#{generated_xcode_build_settings_path} must exist. If you're running pod install manually, make sure flutter pub get is executed first"
+  end
+
+  File.foreach(generated_xcode_build_settings_path) do |line|
+    matches = line.match(/FLUTTER_ROOT\=(.*)/)
+    return matches[1].strip if matches
+  end
+  raise "FLUTTER_ROOT not found in #{generated_xcode_build_settings_path}. Try deleting Generated.xcconfig, then run flutter pub get"
+end
+
+require File.expand_path(File.join('packages', 'flutter_tools', 'bin', 'podhelper'), flutter_root)
+
+flutter_ios_podfile_setup
+
+# Match firebase_core 4.15.2 / cloud_firestore ≥6.10.1（eMudhra 证书补丁 → 12.19.3）.
+$FirebaseSDKVersion = '12.19.3'
+
+target 'Runner' do
+  use_frameworks!
+
+  # TEMP: local pods to avoid GitHub clone failures
+  pod 'BoringSSL-GRPC', :path => 'LocalPods/BoringSSL-GRPC'
+  pod 'PromisesSwift', :path => 'LocalPods/PromisesSwift'
+
+  flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  target 'RunnerTests' do
+    inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+    # Xcode 26 只接受 iOS 15+。podspec 里写的 9–13 会在 Pods 工程里报部署目标过低。
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
+  end
+  installer.pods_project.build_configurations.each do |config|
+    config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+  end
+
+  # firebase_auth 6.6+ adds an empty Swift SceneLifeCycle conformance that fails
+  # to compile in some setups ("Cannot find type 'FlutterSceneLifeCycleDelegate'").
+  # Removing it is safe for our Auth use (Google/Apple sign-in via AppDelegate).
+  auth_swift = File.join(__dir__, '.symlinks', 'plugins', 'firebase_auth', 'ios',
+                         'firebase_auth', 'Sources', 'firebase_auth',
+                         'FLTFirebaseAuthPlugin.swift')
+  if File.exist?(auth_swift)
+    contents = File.read(auth_swift)
+    patched = contents.gsub(
+      /\n#if os\(iOS\)\n\s*extension FLTFirebaseAuthPlugin: FlutterSceneLifeCycleDelegate \{\}\n#endif\n/,
+      "\n"
+    )
+    if patched != contents
+      FileUtils.chmod(0o644, auth_swift)
+      File.write(auth_swift, patched)
+      puts 'Patched firebase_auth: removed FlutterSceneLifeCycleDelegate extension'
+    end
+  end
+end

@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "EasySalary";
+"CFBundleName" = "EasySalary";
+"NSLocationWhenInUseUsageDescription" = "ใช้เพื่อบันทึกตำแหน่งเมื่อลงเวลาเข้างานหรือออกงาน";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "ใช้เพื่อบันทึกตำแหน่งเมื่อลงเวลาเข้างานหรือออกงาน (ต้องใช้สิทธิ์ตำแหน่งเฉพาะขณะใช้งานแอป)";
+"NSUserNotificationUsageDescription" = "ใช้สำหรับแจ้งเตือนการทำงาน";

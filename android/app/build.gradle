@@ -1,0 +1,108 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+android {
+    namespace "com.easysalary.hours"
+    compileSdk flutter.compileSdkVersion
+    // Flutter 3.38 默认要 28.2.13676358；本机该包未下完，改用已安装的同系 NDK。
+    ndkVersion "28.0.13004108"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "com.easysalary.timesheet.boss"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+//    keytool -genkey -v -keystore easysalaryhour26.keystore -alias easysalaryhour26 -keyalg RSA -keysize 2048 -validity 20000 -storepass easysalaryhour26 -keypass easysalaryhour26
+    signingConfigs {
+        releaseConfig {
+            keyAlias 'easysalaryhour26'
+            keyPassword 'easysalaryhour26'
+            storeFile file('easysalaryhour26.keystore')
+            storePassword 'easysalaryhour26'
+        }
+    }
+    //SHA1: 62:F1:CF:5C:B0:D5:AF:03:F0:70:A8:01:F8:8D:D1:30:E7:1F:BF:B9
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.releaseConfig
+        }
+        debug {
+            signingConfig signingConfigs.releaseConfig
+        }
+    }
+
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    implementation 'androidx.core:core-ktx:1.15.0'
+}
+
+// Release AAB → easysalary-release-<versionName>.aab
+afterEvaluate {
+    def releaseAabName = "easysalary-release-${flutterVersionName}.aab"
+    tasks.named("bundleRelease").configure {
+        doLast {
+            def outDir = file("${project.buildDir}/outputs/bundle/release")
+            def src = new File(outDir, "app-release.aab")
+            def dst = new File(outDir, releaseAabName)
+            if (!src.exists()) {
+                println("AAB rename skipped: ${src} not found")
+                return
+            }
+            if (dst.exists()) {
+                dst.delete()
+            }
+            if (!src.renameTo(dst)) {
+                dst.bytes = src.bytes
+                src.delete()
+            }
+            println("AAB renamed to: ${dst.absolutePath}")
+        }
+    }
+}

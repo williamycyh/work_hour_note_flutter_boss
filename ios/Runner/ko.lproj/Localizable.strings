@@ -1,0 +1,3 @@
+/* App Shortcut / App Intent */
+"clock_app_shortcut_title" = "출퇴근 기록";
+"clock_app_shortcut_description" = "미출근이면 출근, 출근 중이면 퇴근";

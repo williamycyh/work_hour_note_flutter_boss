@@ -1,0 +1,3 @@
+"Clock with ${applicationName}" = "Clock in or out with ${applicationName}";
+"Clock in with ${applicationName}" = "Clock in with ${applicationName}";
+"Clock out with ${applicationName}" = "Clock out with ${applicationName}";

@@ -1,0 +1,3 @@
+"Clock with ${applicationName}" = "${applicationName}で出退勤打刻";
+"Clock in with ${applicationName}" = "${applicationName}で出勤打刻";
+"Clock out with ${applicationName}" = "${applicationName}で退勤打刻";

@@ -1,0 +1,3 @@
+/* App Shortcut / App Intent */
+"clock_app_shortcut_title" = "上下班打卡";
+"clock_app_shortcut_description" = "未上班则上班，已上班则下班";

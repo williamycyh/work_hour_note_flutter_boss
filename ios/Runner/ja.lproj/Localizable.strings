@@ -1,0 +1,3 @@
+/* App Shortcut / App Intent */
+"clock_app_shortcut_title" = "出退勤打刻";
+"clock_app_shortcut_description" = "未出勤なら出勤、出勤中なら退勤";

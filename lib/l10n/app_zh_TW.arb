@@ -1,0 +1,1616 @@
+{
+    "appTitle": "薪水算算老闆版",
+    "@appTitle": {
+        "description": "The title of the application"
+    },
+    "tabHome": "首頁",
+    "tabClockIn": "打卡",
+    "tabMine": "我的",
+    "btnAddOvertime": "加班",
+    "btnAddRecord": "記工時",
+    "btnAddHours": "工時",
+    "labelNetSalary": "實領薪資",
+    "labelWorkHours": "工作時數",
+    "labelWorkIncome": "預計收入",
+    "actionCalendar": "日曆",
+    "actionExport": "匯出",
+    "actionBackup": "備份資料",
+    "actionStatistics": "統計",
+    "sectionTodayRecords": "今日紀錄",
+    "emptyTodayRecords": "尚無紀錄，點擊開始記工時。",
+    "emptyTodayRecordsTitle": "今日尚無紀錄。",
+    "emptyTodayRecordsHint": "輕觸開始記工時",
+    "dialogDeleteTitle": "確認刪除",
+    "dialogDeleteContent": "確定要刪除這筆紀錄嗎？",
+    "btnCancel": "取消",
+    "btnDelete": "刪除",
+    "btnConfirm": "確定",
+    "btnStart": "開始",
+    "splashTagline": "簡單記工時，精準算薪水",
+    "splashAgreeText": "點擊『開始』即代表您同意",
+    "loginAgreePrefix": "註冊或登入即表示您同意本程式的",
+    "loginAgreeAnd": "與",
+    "splashPrivacyPolicy": "隱私權政策",
+    "labelJobFilter": "工作篩選：",
+    "labelAllJobs": "全部工作",
+    "labelSelectColor": "選擇顏色",
+    "labelRecordColorHint": "為此紀錄選擇一個顏色，將會同步顯示在日曆中。",
+    "btnLogin": "立即登入",
+    "msgBackupStarted": "開始備份...",
+    "msgBackupCompleted": "備份完成",
+    "msgBackupFailed": "備份失敗: {error}",
+    "@msgBackupFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgManualBackupSuccess": "備份成功 {count} 筆",
+    "@msgManualBackupSuccess": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "msgBackupNothingPending": "沒有需要備份的",
+    "labelLocating": "定位中...",
+    "labelLocationUnknownPermission": "無法定位 (需權限)",
+    "labelLocationUnknown": "未知位置",
+    "msgClockInSuccess": "上班打卡成功",
+    "msgClockInBeforeClockOut": "尚未上班打卡，請先進行上班打卡",
+    "msgClockOutSuccess": "下班打卡成功，辛苦了！",
+    "msgUpdateClockInFailed": "已下班，無法修改上班打卡時間",
+    "msgUpdateClockInSuccess": "上班時間已更新",
+    "msgUpdateClockOutSuccess": "下班時間已更新",
+    "msgClockOutSuccessWithHours": "下班成功，工時：{hours}",
+    "@msgClockOutSuccessWithHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgUpdateClockOutSuccessWithHours": "已更新，工時：{hours}",
+    "@msgUpdateClockOutSuccessWithHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgPleaseClockInFirst": "尚未上班打卡，請先進行上班打卡",
+    "msgUndoClockOutNoMatch": "找不到對應打卡記錄，下班狀態已清除，請到日曆核對或刪除記錄",
+    "msgJobWorkHours": "{job}工作{hours}",
+    "@msgJobWorkHours": {
+        "placeholders": {
+            "job": {},
+            "hours": {}
+        }
+    },
+    "msgPleaseAddJobFirst": "請先新增工作項目",
+    "msgPleaseSetHourlyBase": "請先設定時薪",
+    "msgPleaseSetSalary": "請先設定薪資",
+    "msgSaveFailed": "儲存失敗：{error}",
+    "@msgSaveFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelPleaseSelectJob": "選擇工作",
+    "labelPleaseSetCompanyName": "請先輸入公司名稱",
+    "labelJobDefault": "工作",
+    "btnUpdateClock": "更新時間",
+    "labelNotClocked": "尚未打卡",
+    "msgClockedAt": "{time}已打卡",
+    "@msgClockedAt": {
+        "placeholders": {
+            "time": {}
+        }
+    },
+    "btnClockIn": "上班打卡",
+    "btnClockOut": "下班打卡",
+    "btnClocked": "已打卡",
+    "incompletePunchBannerTitle": "未完成打卡",
+    "incompletePunchBannerMessage": "{date} {time} 已上班，尚未下班",
+    "@incompletePunchBannerMessage": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "btnMakeUpClockOut": "補打下班",
+    "btnClockOutNow": "立即下班",
+    "btnDismissIncompletePunch": "放棄",
+    "dialogDismissIncompleteTitle": "放棄此次打卡？",
+    "dialogDismissIncompleteContent": "將清除該日的上班打卡記錄，且不會記入工時。",
+    "notificationIncompletePunchTitle": "尚有未完成打卡",
+    "notificationIncompletePunchBody": "{date} {time} 已上班，請補打下班",
+    "@notificationIncompletePunchBody": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            },
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "labelLoginClick": "點擊登入",
+    "labelGuestMode": "訪客模式",
+    "labelClickAvatarLogin": "登入帳戶以同步資料",
+    "labelDataEncryptionOn": "資料加密保護中",
+    "labelUser": "名稱",
+    "labelNotLoggedIn": "未登入",
+    "labelClockIn": "上班",
+    "labelClockOut": "下班",
+    "notificationClockInTitle": "早安！記得打卡上班喔",
+    "notificationClockInBody": "開啟活力的一天，別忘了打卡紀錄出勤！",
+    "notificationClockOutTitle": "辛苦了！下班記得打卡",
+    "notificationClockOutBody": "忙完就快點回家休息，別忘了打卡再走喔！",
+    "notificationShiftClockInTitle": "「{shift}」上班打卡提醒",
+    "@notificationShiftClockInTitle": {
+        "placeholders": {
+            "shift": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationShiftClockOutTitle": "「{shift}」下班打卡提醒",
+    "@notificationShiftClockOutTitle": {
+        "placeholders": {
+            "shift": {
+                "type": "String"
+            }
+        }
+    },
+    "notificationWorkHoursTitle": "工時紀錄提醒",
+    "notificationWorkHoursBody": "記得記錄今天的工時哦！",
+    "msgLogout": "已登出",
+    "menuDeleteAccount": "刪除帳號",
+    "dialogDeleteAccountTitle": "刪除帳號",
+    "dialogDeleteAccountContent": "此操作無法復原。您的帳號及雲端備份資料將被永久刪除，確定要繼續嗎？",
+    "msgDeleteAccountSuccess": "帳號已刪除",
+    "msgDeleteAccountFailed": "刪除失敗：{error}",
+    "@msgDeleteAccountFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgDeleteAccountReauthRequired": "為了帳號安全，請先登出並重新登入後再刪除帳號",
+    "btnDeleteAccountConfirm": "確認刪除",
+    "dialogLogoutTitle": "確認登出",
+    "dialogLogoutContent": "確定要登出目前帳號嗎？",
+    "msgLoginRequired": "請先登入",
+    "msgInviteShare": "我在使用《打卡記工時》App，推薦你也一起用！註冊時填寫我的邀請碼：{inviteCode}，即可獲得專屬 VIP 福利喔！",
+    "@msgInviteShare": {
+        "placeholders": {
+            "inviteCode": {}
+        }
+    },
+    "dialogInviteCodeTitle": "輸入邀請碼",
+    "inputInviteCodeHint": "請輸入好友的邀請碼",
+    "msgInviteCodeSuccess": "兌換成功！",
+    "msgInviteCodeFailed": "兌換失敗，請確認邀請碼是否正確",
+    "btnLogout": "登出",
+    "btnLoginImmediately": "立即登入",
+    "menuVipStatus": "專業版狀態",
+    "labelActivated": "已啟用",
+    "labelNotActivated": "未啟用",
+    "menuPro": "{appName}專業版",
+    "proPaywallTitle": "升級專業版",
+    "proPaywallHeadline": "升級{appName}專業版",
+    "proSaveBadge": "省 {percent}%",
+    "@proSaveBadge": {"placeholders": {"percent": {"type": "int"}}},
+    "proYearlyPerMonthHint": "約合 {price}/月",
+    "@proYearlyPerMonthHint": {"placeholders": {"price": {"type": "String"}}},
+    "proMonthlyBilledHint": "每月 {price}",
+    "@proMonthlyBilledHint": {"placeholders": {"price": {"type": "String"}}},
+    "proLinkTerms": "服務條款",
+    "proLinkPrivacy": "隱私權政策",
+    "proPaywallSubtitle": "自動備份、雲端還原、報表匯出。",
+    "proFeatureAi": "AI 助理每日可用次數更多",
+    "proFeatureBackup": "自動備份資料到雲端",
+    "proFeatureRestore": "從雲端還原資料",
+    "proFeatureExport": "匯出工時與薪資報表",
+    "proSubscribeMonthly": "每月訂閱",
+    "proSubscribeYearly": "每年訂閱",
+    "proSubscribeLifetime": "一次買斷",
+    "proManageSubscription": "管理訂閱",
+    "proLifetimeOwnedCta": "完成",
+    "proActiveHeadline": "您已啟用專業版",
+    "proActiveLead": "以下功能已可使用。如需取消或變更方案，請至 {store} 設定。",
+    "proActiveLeadLifetime": "您已一次買斷專業版，以下功能已永久可用。",
+    "proBenefitsTitle": "專業版權益",
+    "proPlansTitle": "選擇方案",
+    "proUpgradeCta": "立即升級",
+    "proRestorePurchases": "恢復購買",
+    "proRestoreSuccess": "已恢復專業版",
+    "proRestoreNothing": "找不到可恢復的購買紀錄",
+    "proPurchaseSuccess": "已啟用專業版",
+    "proPurchaseFailed": "購買失敗，請稍後再試",
+    "proOfferingsUnavailable": "暫時無法載入訂閱方案，請稍後再試",
+    "proNotConfigured": "暫時無法完成購買，請稍後再試",
+    "proLegalNote": "費用將透過 {store} 收取並自動續訂，可隨時在 {store} 設定中取消。",
+    "proAiQuotaExceeded": "今日 AI 次數已用完。升級專業版可提高每日可用次數。",
+    "proAutoBackupNeedsPro": "自動備份為專業版功能，「立即備份」仍可免費使用。",
+    "proCloudRestoreNeedsPro": "從雲端還原為專業版功能。",
+    "proBadgeLabel": "專業版",
+    "exportFormatCsv": "CSV",
+    "exportFormatPdf": "PDF 報表",
+    "exportPdfTitle": "工時報表",
+    "menuAutoBackup": "自動備份",
+    "msgLoginRequiredBackup": "請先登入帳號",
+    "menuBackupNow": "立即雲端備份",
+    "labelUnsyncedItems": "{count} 筆資料待備份",
+    "@labelUnsyncedItems": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "labelAllBackedUp": "已全部備份",
+    "menuRestoreFromCloud": "還原雲端紀錄",
+    "dialogSyncCloudTitle": "同步雲端資料",
+    "dialogSyncCloudDesc": "將自動整合多裝置紀錄，確保您的資料更新至最新狀態；此過程會保留您目前的本地更動，不會進行覆蓋",
+    "labelSyncProgress": "同步進度",
+    "msgSyncCompleted": "同步完成",
+    "msgSyncCompletedWithCounts": "已還原 {workRecords} 筆工時紀錄。",
+    "@msgSyncCompletedWithCounts": {
+        "placeholders": {
+            "workRecords": {}
+        }
+    },
+    "msgSyncFailed": "同步失敗：{error}",
+    "@msgSyncFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "btnSyncNow": "立即同步",
+    "msgLoginRequiredBackupNow": "請先登入帳號以進行備份",
+    "menuInvite": "邀請好友 (已成功邀請 {count} 人)",
+    "@menuInvite": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "menuInviteSubtitle": "邀請新好友註冊，雙方皆可獲得 VIP 天數",
+    "menuInputInviteCode": "輸入邀請碼",
+    "menuSettings": "設定",
+    "menuAbout": "關於程式",
+    "menuShareApp": "分享 App",
+    "msgShareApp": "最近用「薪水算算」記工時、算薪水，真的方便很多！加班費、薪資直接算，推薦你也試試看～",
+    "menuFeedback": "意見回饋",
+    "menuRateApp": "給我們評分 ⭐⭐⭐⭐⭐",
+    "export_header_shift": "排班",
+    "export_header_normal_wage": "基本薪資",
+    "export_header_leave_deduction": "請假扣款",
+    "export_header_leave_duration_hours": "請假時數 (小時)",
+    "export_header_work_day_type": "當日性質",
+    "export_header_is_emergency": "是否為緊急出勤",
+    "export_header_late_night_duration": "深夜時數 (小時)",
+    "export_header_late_night_wage": "深夜津貼",
+    "export_dialog_select_fields": "選擇匯出欄位",
+    "export_dialog_section_basic": "基本欄位",
+    "export_dialog_section_income": "薪資相關",
+    "export_dialog_section_leave": "請假與假別",
+    "export_error_file_not_exists": "檔案已不存在",
+    "export_error_cannot_open_file": "無法開啟檔案：{msg}",
+    "@export_error_cannot_open_file": {
+        "placeholders": {
+            "msg": {}
+        }
+    },
+    "export_error_share_failed": "分享失敗",
+    "export_confirm_delete_title": "確認刪除",
+    "export_confirm_delete_content": "確定要刪除此匯出檔案嗎？\n{fileName}",
+    "@export_confirm_delete_content": {
+        "placeholders": {
+            "fileName": {}
+        }
+    },
+    "export_button_delete": "刪除",
+    "export_error_select_one_field": "請至少選擇一個欄位",
+    "export_history_prev_cycle": "上一區間",
+    "export_history_next_cycle": "下一區間",
+    "export_history_title": "匯出紀錄",
+    "export_button_share": "分享",
+    "labelDeviceId": "Device ID: {deviceId}",
+    "@labelDeviceId": {
+        "placeholders": {
+            "deviceId": {}
+        }
+    },
+    "reminderBefore5Min": "上班前 5 分鐘",
+    "reminderBefore10Min": "上班前 10 分鐘",
+    "reminderBefore15Min": "上班前 15 分鐘",
+    "reminderBefore30Min": "上班前 30 分鐘",
+    "reminderBefore1Hour": "上班前 1 小時",
+    "reminderAfter5Min": "下班後 5 分鐘",
+    "reminderAfter10Min": "下班後 10 分鐘",
+    "reminderAfter15Min": "下班後 15 分鐘",
+    "reminderAfter30Min": "下班後 30 分鐘",
+    "reminderAfter1Hour": "下班後 1 小時",
+    "reminderAtClockOutTime": "下班時間",
+    "dialogSelectReminderTime": "選擇提醒時間",
+    "dialogSelectClockInTime": "設定上班時間",
+    "dialogSelectClockOutTime": "設定下班時間",
+    "labelClockInTime": "上班時間",
+    "labelClockOutTime": "下班時間",
+    "labelReminderTime": "提醒時間",
+    "msgUrlLaunchFailed": "無法開啟連結: {url}",
+    "@msgUrlLaunchFailed": {
+        "placeholders": {
+            "url": {}
+        }
+    },
+    "msgCheckingUpdate": "正在檢查更新...",
+    "menuCheckUpdate": "版本更新",
+    "dialogCheckUpdateTitle": "版本更新",
+    "msgAppIsLatest": "目前已是最新版本",
+    "appBarTitleAbout": "關於我們",
+    "menuTerms": "服務條款",
+    "menuPrivacy": "隱私權政策",
+    "menuContact": "聯絡開發者",
+    "dialogAddHourlyWageTitle": "新增工作項目",
+    "dialogEditHourlyWageTitle": "編輯工作項目",
+    "labelJobName": "工作名稱",
+    "hintJobName": "請輸入工作名稱",
+    "labelHourlyWage": "時薪",
+    "emptyHourlyWageJobs": "尚無工作，點擊新增",
+    "hourlyJobReorderHint": "長按並拖曳可調整排序",
+    "btnAdd": "新增",
+    "labelAgreedHourlyWage": "約定時薪",
+    "labelWageModeHourly": "時薪",
+    "labelWageModeDaily": "日薪",
+    "labelDailyWage": "日薪",
+    "labelStandardHoursPerDay": "每日規定工時",
+    "hintStandardHoursPerDay": "請輸入每日規定工時",
+    "labelDerivedHourlyWage": "折合時薪",
+    "btnFullAttendance": "做滿一天",
+    "hintDailyWage": "請輸入日薪",
+    "hintAgreedHourlyWage": "請輸入約定時薪",
+    "labelHasAllowance": "是否有額外加給？",
+    "labelAllowanceAmount": "每月固定加給",
+    "hintAllowanceAmount": "請輸入每月加給總額",
+    "labelNormalWorkingHours": "當月正常工時",
+    "hintNormalWorkingHours": "請輸入當月正常工時",
+    "labelOvertimeBaseHourlyWage": "加班基準時薪",
+    "labelYes": "是",
+    "labelNo": "否",
+    "suffixHourlySalary": "元/小時",
+    "dialogSetAttendanceDayTitle": "設定計薪起始日",
+    "dialogSetAttendanceDayDesc": "薪水週期從每月該日起算",
+    "hintInputAttendanceDay": "請輸入日期 (1-28)",
+    "suffixDay": "號",
+    "dialogSetWorkDaysTitle": "設定工作日",
+    "sectionCurrentWorkSystem": "目前工時模式",
+    "sectionRelatedSettings": "相關設定",
+    "settingSalarySettings": "薪資設定",
+    "labelBaseSalary": "基本薪資：{salary}元/月",
+    "@labelBaseSalary": {
+        "placeholders": {
+            "salary": {}
+        }
+    },
+    "labelOvertimeHourlySalary": "時薪",
+    "settingAttendanceCycle": "結算週期",
+    "payPeriodSettingsTitle": "結算週期",
+    "payPeriodSettingsPageTitle": "結算週期設定",
+    "payPeriodSalaryCycleTitle": "薪水計算週期",
+    "payPeriodSalaryCycleDesc": "底薪、津貼、扣款與出勤天數依此週期統計",
+    "payPeriodOvertimeCycleTitle": "加班費計算週期",
+    "payPeriodOvertimeCycleDesc": "加班時數與加班費依此週期統計，可與薪水週期不同",
+    "payPeriodTypeWeekly": "每週",
+    "payPeriodTypeBiweekly": "每 2 週",
+    "payPeriodTypeSemiMonthly": "每半月",
+    "payPeriodTypeMonthly": "每月",
+    "payPeriodWeekStartLabel": "薪資週期起始日",
+    "payPeriodBiweeklyAnchorHint": "每 2 週從此日期起算",
+    "payPeriodSemiMonthlyDesc": "1 號～15 號 / 16 號～月末",
+    "payPeriodPickBiweeklyAnchor": "選擇週期開始日期",
+    "payPeriodPreviewCurrent": "薪水週期：{range}",
+    "@payPeriodPreviewCurrent": {
+        "placeholders": {
+            "range": {}
+        }
+    },
+    "payPeriodSummaryWeekly": "每週·{weekday}起",
+    "@payPeriodSummaryWeekly": {
+        "placeholders": {
+            "weekday": {}
+        }
+    },
+    "payPeriodSummaryBiweekly": "每 2 週 {range}",
+    "@payPeriodSummaryBiweekly": {
+        "placeholders": {
+            "range": {}
+        }
+    },
+    "overtimePayPeriodSplitTitle": "加班費計算週期",
+    "overtimePayPeriodSplitDesc": "加班費可依獨立週期統計，可與薪水週期不同",
+    "overtimePayPeriodStartDesc": "每月幾號起算",
+    "overtimePayPeriodPreview": "加班費週期：{range}",
+    "@overtimePayPeriodPreview": {
+        "placeholders": {
+            "range": {}
+        }
+    },
+    "overtimePayPeriodStatsHint": "加班費週期：{range}",
+    "@overtimePayPeriodStatsHint": {
+        "placeholders": {
+            "range": {}
+        }
+    },
+    "overtimePayPeriodModeSame": "與薪水週期相同",
+    "overtimePayPeriodModePrevious": "前一個週期",
+    "overtimePayPeriodModeNext": "後一個週期",
+    "overtimePayPeriodModeCustom": "自訂（每月指定日期起）",
+    "overtimePayPeriodPreviewSalary": "薪水週期：{range}",
+    "@overtimePayPeriodPreviewSalary": {
+        "placeholders": {
+            "range": {}
+        }
+    },
+    "overtimePayPeriodPreviewOvertime": "加班費週期：{range}",
+    "@overtimePayPeriodPreviewOvertime": {
+        "placeholders": {
+            "range": {}
+        }
+    },
+    "labelAttendanceCycleCustom": "每月 {startDay} 號 至 下月 {endDay} 號",
+    "@labelAttendanceCycleCustom": {
+        "placeholders": {
+            "startDay": {},
+            "endDay": {}
+        }
+    },
+    "labelAttendanceCycleDefault": "每月 1 號至月底",
+    "labelAttendanceCyclePickerDefault": "每月 1 號～月底",
+    "labelAttendanceCyclePickerOption": "每月 {startDay} 號～下月 {endDay} 號",
+    "@labelAttendanceCyclePickerOption": {
+        "placeholders": {
+            "startDay": {},
+            "endDay": {}
+        }
+    },
+    "settingMonthlyStandardHours": "每月法定工時",
+    "settingWorkDays": "上班日設定",
+    "workSystemOvertime": "快速記加班",
+    "workSystemHourly": "時薪或日薪",
+    "workSystemComprehensive": "全記錄模式",
+    "workSystemMonthlyThreshold": "月度加班計算",
+    "appBarTitleWorkSystem": "薪資與工時模式",
+    "weekdayMon": "週一",
+    "weekdayTue": "週二",
+    "weekdayWed": "週三",
+    "weekdayThu": "週四",
+    "weekdayFri": "週五",
+    "weekdaySat": "週六",
+    "weekdaySun": "週日",
+    "appBarTitleSalarySettings": "薪資設定",
+    "labelMonthlySalary": "基本月薪",
+    "labelSalaryEffectiveDate": "生效日期",
+    "appBarTitleSalaryHistory": "薪資履歷",
+    "msgSalaryHistoryEmpty": "尚無薪資履歷。儲存薪資設定後會顯示在這裡。",
+    "dialogDeleteSalaryHistoryContent": "刪除後，該生效日將不再參與基本月薪計算。確定刪除？",
+    "hintVoidLaterSalaryHistory": "儲存後，比本次生效日更晚的薪資履歷會作廢，基本月薪以本次為準。\n您的打卡、工時記錄不會受影響。",
+    "labelSalaryHistoryCurrent": "目前生效",
+    "labelSalaryHistoryVoided": "不再生效",
+    "btnChangeJob": "換工作",
+    "appBarTitleNewJobSalarySettings": "新工作薪資設定",
+    "dialogChangeJobTitle": "換工作",
+    "dialogChangeJobContent": "將進入新工作設定頁，請重新填寫公司與薪資。儲存後舊工作的打卡與履歷會保留，並作為一份新的工作記入履歷。",
+    "labelHourlySalary": "時薪",
+    "labelDeduction": "扣款",
+    "sectionOvertimeSettings": "加班費計算",
+    "labelOvertimeMultiplier": "加班費倍率：",
+    "dialogConfirmSaveTitle": "確認儲存",
+    "btnSave": "儲存",
+    "btnSaveChanges": "儲存修改",
+    "msgSaveSuccess": "儲存成功",
+    "overtimeNormal": "平日加班",
+    "overtimeWeekend": "休息日加班",
+    "overtimeHoliday": "國定假日",
+    "actionAdd": "新增",
+    "titleHourlyWage": "時薪",
+    "hintInputName": "請輸入名稱",
+    "hintInputRate": "請輸入金額",
+    "overtimeNight": "夜間加班",
+    "overtimeOther": "其他加班",
+    "labelNormal": "平日",
+    "labelWeekend": "週末",
+    "labelHoliday": "國定假日",
+    "labelNight": "夜間",
+    "labelOther": "其他",
+    "labelWeekday": "平日",
+    "labelRestDay": "休息日",
+    "labelHolidayDay": "國定假日",
+    "labelStatutoryHoliday": "例假日",
+    "labelWorkDayType": "當日類型",
+    "suffixMultiplier": "倍",
+    "currencySymbol": "$",
+    "suffixHourlyRate": "$/h",
+    "tabOvertimeStats": "加班統計",
+    "tabMonthlySalary": "薪資明細",
+    "labelOvertimeIncome": "加班費收入",
+    "labelOvertimeDays": "加班天數 (天)",
+    "labelOvertimeDuration": "總加班時數 (小時)",
+    "labelOvertimeDurationDist": "加班時數分佈",
+    "labelSummary": "總覽",
+    "labelOvertimeOverview": "加班總覽",
+    "overtimeOverviewByDayType": "按日期類型",
+    "overtimeOverviewByRate": "按倍率",
+    "labelNoOvertimeData": "本週期暫無加班紀錄",
+    "labelOvertimeIncomeAnalysis": "加班費收入分析",
+    "labelNoData": "暫無紀錄",
+    "labelBasicItems": "基本項目",
+    "labelBasicSalary": "基本薪資",
+    "labelOvertimeSalary": "加班費",
+    "labelSubsidyItems": "津貼項目",
+    "btnManageSubsidies": "管理津貼",
+    "labelDeductionItems": "扣款項目",
+    "btnManageDeductions": "管理扣款",
+    "labelNetIncomeMonthly": "本月實收薪資",
+    "labelTotalIncome": "應領總額",
+    "labelTotalDeduction": "各項扣除：",
+    "btnImportLastMonthConfig": "套用上一週期設定",
+    "msgImportLastMonthNoData": "上一週期沒有配置數據",
+    "msgImportLastMonthSuccess": "已匯入 {count} 個項目",
+    "@msgImportLastMonthSuccess": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "msgImportLastMonthPartial": "已匯入 {imported} 個項目，{skipped} 個項目已存在已跳過",
+    "@msgImportLastMonthPartial": {
+        "placeholders": {
+            "imported": {
+                "type": "int"
+            },
+            "skipped": {
+                "type": "int"
+            }
+        }
+    },
+    "msgImportLastMonthAllExists": "所有項目都已存在，無需匯入",
+    "msgImportLastMonthFailed": "匯入失敗：{error}",
+    "@msgImportLastMonthFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelPayableAmount": "應發金額：",
+    "labelHourlyWorkIncome": "工時計薪",
+    "btnDeletePermanent": "永久刪除",
+    "dialogEditTitle": "編輯 - {name}",
+    "@dialogEditTitle": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "labelItemName": "項目名稱",
+    "btnDeleteItem": "刪除項目",
+    "dialogAddTitle": "新增{title}",
+    "@dialogAddTitle": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "btnCustomAdd": "自訂新增{title}",
+    "@btnCustomAdd": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "tooltipBack": "返回",
+    "labelWelcomeBack": "歡迎回來",
+    "labelLoginMethod": "請選擇登入方式",
+    "btnLoginGoogle": "使用 Google 帳號登入",
+    "btnLoginApple": "使用 Apple 帳號登入",
+    "btnLoginEmail": "使用電子郵件登入 / 註冊",
+    "titleCreateAccount": "建立帳號",
+    "titleEmailLogin": "電子郵件登入",
+    "labelEmail": "電子郵件",
+    "hintEmail": "name@example.com",
+    "labelPassword": "密碼",
+    "btnSignUp": "註冊",
+    "btnLoginAction": "登入",
+    "labelHasAccount": "已有帳號？",
+    "labelNoAccount": "還沒有帳號嗎？",
+    "btnGoSignUp": "立即註冊",
+    "msgInputEmailPassword": "請輸入 Email 與密碼",
+    "titleEmailRegistered": "此 Email 已被註冊",
+    "contentEmailRegistered": "此 Email 已被註冊過。\\n\\n如果您先前是透過 Google 或 Apple 帳號登入，請點擊對應的按鈕。\\n\\n若您是使用 Email 註冊，請直接前往登入。",
+    "btnGoEmailLogin": "電子郵件登入",
+    "msgWeakPassword": "密碼強度不足，請設定更強的密碼",
+    "btnForgotPassword": "忘記密碼？",
+    "titleForgotPassword": "忘記密碼",
+    "titleEmailSent": "請查收郵件",
+    "btnResetPassword": "重設密碼",
+    "msgForgotPasswordHint": "輸入您的 Email 地址，我們將寄送密碼重設連結",
+    "msgPasswordResetSent": "密碼重設郵件已寄出，請查收信件",
+    "msgEnterEmailToReset": "請先輸入 Email 地址",
+    "msgInvalidEmail": "Email 格式有誤，請重新檢查",
+    "msgLoginError": "帳號或密碼錯誤。\n提示：若先前曾使用 Google/Apple 登入，請使用對應按鈕。",
+    "msgUserNotFound": "此 Email 尚未註冊，請先建立帳號",
+    "msgWrongPassword": "密碼錯誤，請重新輸入",
+    "msgTooManyRequests": "操作過於頻繁，請稍後再試",
+    "msgUserDisabled": "此帳號已被停用",
+    "msgLoggingInPleaseWait": "登入中，請稍候...",
+    "msgOperationFailed": "發生錯誤: {error}",
+    "@msgOperationFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "labelDurationOvertime": "加班時數",
+    "labelDurationWork": "工作時數",
+    "labelDurationComprehensive": "總工時",
+    "labelHourlyMultiplier": "時薪倍率",
+    "btnConfirmOvertime": "確認加班",
+    "btnConfirmHourly": "確認紀錄",
+    "btnConfirmComprehensive": "確認工時",
+    "titleCustomMultiplier": "自訂{label}",
+    "@titleCustomMultiplier": {
+        "placeholders": {
+            "label": {}
+        }
+    },
+    "hintMultiplier": "如: 1.25, 2.5...",
+    "labelStartTime": "開始時間",
+    "labelEndTime": "結束時間",
+    "labelRemark": "備註",
+    "labelTip": "小費",
+    "dialogSubtitleTip": "控制是否在彈窗中顯示小費輸入",
+    "hintEnterTip": "輸入小費金額",
+    "labelClickToEdit": "按此編輯",
+    "labelHourlySalaryValue": "時薪: {value}",
+    "@labelHourlySalaryValue": {
+        "placeholders": {
+            "value": {}
+        }
+    },
+    "hintRemark": "請輸入備註內容...",
+    "labelDateColon": "日期：",
+    "labelSettlementMultiplierColon": "計算倍率：",
+    "msgConfirmSave": "確定要儲存以上內容嗎？",
+    "titleConfirmModify": "確認修改",
+    "labelOvertimeMultiplierSimple": "加班倍率",
+    "suffixHour": "小時",
+    "suffixMinute": "分鐘",
+    "appBarTitleSwitchWorkSystem": "切換工時模式",
+    "dialogSwitchSystemTitle": "切換工時模式",
+    "msgSwitchSystemConfirm": "確定要切換到「{title}」嗎？切換後計算方式將隨之調整。",
+    "@msgSwitchSystemConfirm": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "msgSwitchSuccess": "已切換至：{title}",
+    "@msgSwitchSuccess": {
+        "placeholders": {
+            "title": {}
+        }
+    },
+    "labelSelected": "選擇",
+    "separatorComma": "、",
+    "shiftMorning": "早班",
+    "shiftMid": "中班",
+    "shiftNight": "晚班",
+    "shiftDay": "白班",
+    "shiftOvernight": "大夜班",
+    "shiftRest": "休班",
+    "sectionLeave": "請假",
+    "dialogTabOvertime": "記加班",
+    "dialogTabWorkHours": "記工時",
+    "leavePaid": "有薪假",
+    "leavePersonal": "事假",
+    "leaveSick": "病假",
+    "leaveOther": "其他假",
+    "leaveSpecial": "特別休假",
+    "leaveCompensatory": "補休",
+    "labelLeaveManagement": "假期管理",
+    "labelCompensatoryLeaveBalance": "可用餘額",
+    "labelCompensatoryLeaveConverted": "已兌換",
+    "labelCompensatoryLeaveUsed": "已使用",
+    "labelCompensatoryLeaveRemainingShort": "剩餘 {hours} 小時",
+    "@labelCompensatoryLeaveRemainingShort": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelCompensatoryLeaveHoursValue": "{hours} 小時",
+    "@labelCompensatoryLeaveHoursValue": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelCompensatoryConvertRecords": "兌換紀錄",
+    "labelCompensatoryUseRecords": "使用紀錄",
+    "emptyCompensatoryConvertRecords": "尚無兌換紀錄",
+    "emptyCompensatoryUseRecords": "尚無使用紀錄",
+    "btnConvertOvertimeToCompensatory": "從加班兌換",
+    "titleConvertOvertimeToCompensatory": "加班兌換補休",
+    "labelCompensatoryConvertMonth": "{year} 年 {month} 月",
+    "@labelCompensatoryConvertMonth": {
+        "placeholders": {
+            "year": {},
+            "month": {}
+        }
+    },
+    "emptyConvertibleOvertime": "本月暫無加班紀錄",
+    "labelConvertibleOvertimeHours": "可兌換 {hours} 小時",
+    "@labelConvertibleOvertimeHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "hintConvertCompensatoryHours": "兌換時數（最小 0.5 小時）",
+    "msgCompensatoryConvertMinHalfHour": "兌換最小單位為 0.5 小時",
+    "msgCompensatoryUseMinOneHour": "補休最小單位為 1 小時",
+    "msgCompensatoryConvertExceed": "超過該筆加班可兌換時數",
+    "msgConfirmDeleteCompensatoryConvert": "確定刪除這筆兌換？刪除後補休餘額會減少。",
+    "msgConfirmDeductOvertimePayAfterConvert": "要重算加班費嗎？按兌換後剩下的時數算，加班時長不變。",
+    "labelCompensatoryConvertFromDate": "來自加班 {date}",
+    "@labelCompensatoryConvertFromDate": {
+        "placeholders": {
+            "date": {}
+        }
+    },
+    "labelSpecialLeaveQuota": "年度額度",
+    "hintSpecialLeaveQuotaDays": "請輸入天數，如 7 或 7.5",
+    "labelSpecialLeaveYear": "{year} 年",
+    "@labelSpecialLeaveYear": {
+        "placeholders": {
+            "year": {}
+        }
+    },
+    "labelSpecialLeaveUsed": "已使用",
+    "labelSpecialLeaveRemaining": "剩餘",
+    "labelSpecialLeaveRemainingShort": "剩餘 {days} 天",
+    "@labelSpecialLeaveRemainingShort": {
+        "placeholders": {
+            "days": {}
+        }
+    },
+    "labelSpecialLeaveDaysValue": "{days} 天",
+    "@labelSpecialLeaveDaysValue": {
+        "placeholders": {
+            "days": {}
+        }
+    },
+    "labelSpecialLeaveRecords": "使用紀錄",
+    "emptySpecialLeaveRecords": "尚無特別休假紀錄",
+    "msgSpecialLeaveMinHalfDay": "特別休假最小單位為 0.5 天（4 小時）",
+    "actionEdit": "編輯",
+    "actionDelete": "刪除",
+    "msgNoDataToday": "今日暫無紀錄。",
+    "symbolColon": "：",
+    "hourlyWorkHoursWage": "工時{hours}小時，薪資：",
+    "@hourlyWorkHoursWage": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "hourlyOvertimeHoursFee": "加班{hours}小時，加班費：",
+    "@hourlyOvertimeHoursFee": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "msgConfirmSaveDeduction": "確定要儲存目前的扣項設定嗎？",
+    "dialogDeleteContentDeductionItem": "確定要刪除扣項「{name}」嗎？刪除後就不會再出現在清單裡。",
+    "@dialogDeleteContentDeductionItem": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "dialogDeleteContentAllowanceItem": "確定要刪除津貼「{name}」嗎？刪除後就不會再出現在清單裡。",
+    "@dialogDeleteContentAllowanceItem": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "msgItemDeleted": "已刪除",
+    "allowanceTierModeTitle": "發放規則",
+    "allowanceTierModeSingle": "單一條件",
+    "allowanceTierModeLadder": "多檔條件，只發最高一檔",
+    "allowanceTierModeHint": "例：滿 2 小時 50、滿 3 小時 100；當天 3 小時只發 100，不加總。",
+    "allowanceTierAdd": "新增一檔",
+    "allowanceTierHoursLabel": "滿",
+    "allowanceTierAmountLabel": "金額",
+    "allowanceMsgInputValidTier": "請把每一檔的時數和金額都填完整",
+    "allowanceMsgDuplicateTierHours": "各檔的時數條件不能重複",
+    "allowanceTierDetailTitle": "{name} 明細",
+    "@allowanceTierDetailTitle": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "allowanceTierDetailEmpty": "這個週期還沒有符合條件的日期",
+    "allowanceTierDetailRow": "實際 {hours} 小時（≥{threshold}）",
+    "@allowanceTierDetailRow": {
+        "placeholders": {
+            "hours": {},
+            "threshold": {}
+        }
+    },
+    "allowanceTierDetailTotal": "合計",
+    "allowanceHourlyDetailSummary": "單價 {rate} × 合計 {hours} 小時",
+    "@allowanceHourlyDetailSummary": {
+        "placeholders": {
+            "rate": {},
+            "hours": {}
+        }
+    },
+    "allowanceHourlyDetailNotMet": "合計 {hours} 小時，未滿 {threshold} 小時",
+    "@allowanceHourlyDetailNotMet": {
+        "placeholders": {
+            "hours": {},
+            "threshold": {}
+        }
+    },
+    "allowanceHourlyDetailDayHours": "{hours} 小時",
+    "@allowanceHourlyDetailDayHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "labelDeductionAmount": "扣款金額",
+    "suffixYuan": "元",
+    "dialogTitleAddCustomItem": "自訂新增項目",
+    "hintEnterItemName": "請輸入項目名稱",
+    "hintEnterAmount": "請輸入金額",
+    "appBarTitleDeductionItems": "扣款項目",
+    "labelAmountMoney": "金額: ${amount}",
+    "@labelAmountMoney": {
+        "placeholders": {
+            "amount": {}
+        }
+    },
+    "btnAddCustomItem": "自訂新增項目",
+    "monthJan": "一月",
+    "monthFeb": "二月",
+    "monthMar": "三月",
+    "monthApr": "四月",
+    "monthMay": "五月",
+    "monthJun": "六月",
+    "monthJul": "七月",
+    "monthAug": "八月",
+    "monthSep": "九月",
+    "monthOct": "十月",
+    "monthNov": "十一月",
+    "monthDec": "十二月",
+    "titleStandardHoursSetting": "標準工時設定",
+    "actionSet": "設定",
+    "shortWeekdaySun": "日",
+    "shortWeekdayMon": "一",
+    "shortWeekdayTue": "二",
+    "shortWeekdayWed": "三",
+    "shortWeekdayThu": "四",
+    "shortWeekdayFri": "五",
+    "shortWeekdaySat": "六",
+    "titleSelectWorkSystem": "薪資與工時模式",
+    "settingsWorkHourMode": "工時模式",
+    "settingsSalaryRelated": "工作與薪資",
+    "labelWage": "薪資",
+    "labelOvertimeWage": "加班費",
+    "labelTotalIncomeSimple": "總收入",
+    "menuLanguage": "語言設定",
+    "menuCountry": "國家/地區",
+    "areaTaiwan": "台灣",
+    "areaJapan": "日本",
+    "areaKorea": "韓國",
+    "areaHongkong": "香港",
+    "languageEn": "English",
+    "languageZh": "簡體中文",
+    "languageZhHant": "繁體中文",
+    "languageJa": "日本語",
+    "languageKo": "한국어",
+    "appBarTitleLanguage": "語言設定",
+    "appBarTitleCountry": "國家/地區",
+    "appBarTitleExport": "匯出資料",
+    "labelExportRange": "匯出範圍",
+    "labelStartDate": "開始日期",
+    "labelEndDate": "結束日期",
+    "viewRangePickerTitle": "選擇查看區間",
+    "viewRangeResetPayPeriod": "恢復結算週期",
+    "viewRangeCustomHint": "臨時查看，不影響發薪週期；補貼與到手工資請切回結算週期查看。",
+    "hintMidCycleMonthlySalary": "本週期自 {date} 起使用新月薪 {salary}",
+    "@hintMidCycleMonthlySalary": {
+        "placeholders": {
+            "date": {},
+            "salary": {}
+        }
+    },
+    "msgExportSuccess": "匯出成功",
+    "msgNoDataToExport": "目前沒有資料可供匯出",
+    "btnSaveToLocal": "儲存至手機",
+    "msgFileSaved": "檔案已儲存至: {path}",
+    "@msgFileSaved": {
+        "placeholders": {
+            "path": {}
+        }
+    },
+    "calendarTotalHours": "總工時",
+    "calendarOvertimeHours": "加班時數",
+    "calendarOvertimeIncome": "加班費",
+    "calendarOvertimeDetail": "加班明細",
+    "calendarMonthHours": "本月總時數",
+    "calendarMonthIncome": "本月薪資",
+    "calendarPeriodHoursWeekly": "本週總時數",
+    "calendarPeriodHoursBiweekly": "雙週總時數",
+    "calendarPeriodHoursSemiMonthly": "半月總時數",
+    "calendarPeriodIncomeWeekly": "本週薪資",
+    "calendarPeriodIncomeBiweekly": "雙週薪資",
+    "calendarPeriodIncomeSemiMonthly": "半月薪資",
+    "labelNetIncomeWeekly": "本週實收薪資",
+    "labelNetIncomeBiweekly": "雙週實收薪資",
+    "labelNetIncomeSemiMonthly": "半月實收薪資",
+    "btnViewDetail": "查看明細",
+    "calendarShortRest": "休",
+    "labelLeaveShort": "假",
+    "labelPartTime": "兼職",
+    "formatHoursMinutes": "{h}小時{m}分鐘",
+    "@formatHoursMinutes": {
+        "placeholders": {
+            "h": {},
+            "m": {}
+        }
+    },
+    "formatHoursOnly": "{h}小時",
+    "@formatHoursOnly": {
+        "placeholders": {
+            "h": {}
+        }
+    },
+    "formatZeroHours": "0小時0分鐘",
+    "btnAddRecordShort": "補登",
+    "dialogSelectShift": "選擇排班",
+    "labelIncome": "薪資",
+    "labelIncomeDetail": "薪資明細",
+    "btnReset": "重設",
+    "hintClickToSelect": "請選擇",
+    "allowanceSaveSuccess": "儲存成功",
+    "allowanceTitleEdit": "{item}編輯",
+    "@allowanceTitleEdit": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowancePayoutTypeAllowance": "發放方式",
+    "allowancePayoutTypeDeduction": "扣除方式",
+    "allowanceMonthly": "按月",
+    "allowanceDaily": "按日",
+    "allowanceHourly": "按小時",
+    "allowancePayoutHintMonthly": "每月發一筆固定金額；可設「出勤滿幾天」才發放。",
+    "allowancePayoutHintDaily": "按天計費；可設某類日出勤且當天時數達標才發。",
+    "allowancePayoutHintHourly": "單價 × 統計時數；可設時數達標後才發放。",
+    "allowancePayoutHintDeductionMonthly": "每月扣除一筆；可按固定金額或比例計算。",
+    "allowancePayoutHintDeductionDaily": "按天扣除；可自動或手動填寫天數。",
+    "allowanceSuffixMonthly": "元/月",
+    "allowanceSuffixDaily": "元/日",
+    "allowanceSuffixHourly": "元/小時",
+    "allowanceHoursSource": "統計時數",
+    "allowanceHoursOvertime": "加班時數",
+    "allowanceHoursLateNight": "夜班時數",
+    "allowanceHoursTotal": "工作時數",
+    "allowanceHoursCustom": "自訂",
+    "allowanceHoursTitle": "時數",
+    "allowanceHintHours": "請輸入時數",
+    "allowanceUnitHour": "小時",
+    "allowanceMsgInputValidHours": "請輸入有效時數",
+    "allowanceConditionTitle": "發放條件",
+    "allowanceConditionNone": "無條件，直接發放",
+    "allowanceConditionEnabled": "滿足條件後發放",
+    "allowanceConditionMonthlyEnabled": "出勤滿一定天數才發放",
+    "allowanceConditionMonthlyLeaveDeduct": "按請假假別從金額中扣除",
+    "allowanceConditionMonthlyLeaveDeductHint": "同一天同一假別只扣一次，扣到 0 為止。某假別金額留空表示不扣。",
+    "allowanceLeaveDeductAmountHint": "扣除金額",
+    "allowanceMsgInputLeaveDeductRule": "請至少設定一種假別的扣除金額",
+    "allowanceConditionDailyEnabled": "當天達標才發放（按天計）",
+    "allowanceConditionHourlyEnabled": "時數達標才發放",
+    "allowanceConditionHoursSource": "統計時數",
+    "allowanceConditionThreshold": "當天至少",
+    "allowanceConditionDailyThreshold": "每天達標",
+    "allowanceConditionMinDays": "出勤滿",
+    "allowanceConditionMinDaysHint": "有上班紀錄算 1 天（不含請假）。未滿則本月不發這筆。",
+    "allowanceConditionDayType": "適用日類型",
+    "allowanceConditionDayTypeHint": "例如只算平日，就選「平日」。",
+    "allowanceConditionDayTypeAll": "全部類型",
+    "allowanceMsgInputValidThreshold": "請輸入有效的達標時數",
+    "allowanceMsgInputValidMinDays": "請輸入有效的天數",
+    "allowanceAutoDays": "自動抓取{item}天數",
+    "@allowanceAutoDays": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowanceHintAmount": "請輸入金額",
+    "allowanceDaysTitle": "{item}天數",
+    "@allowanceDaysTitle": {
+        "placeholders": {
+            "item": {}
+        }
+    },
+    "allowanceHintDays": "請輸入天數",
+    "allowanceUnitDay": "天",
+    "allowanceCalcMode": "計算方式",
+    "allowanceCalcFixed": "固定金額",
+    "allowanceCalcPercent": "按比例",
+    "allowancePercentLabel": "扣款比例",
+    "allowanceHintPercent": "請輸入比例",
+    "allowanceSuffixPercent": "%",
+    "allowancePercentBase": "計算基數",
+    "allowanceBaseBasicSalary": "基本薪資",
+    "allowanceBasePayable": "應發薪資",
+    "allowanceBaseCustom": "自訂",
+    "allowanceMsgInputValidPercent": "請輸入有效比例",
+    "shiftManagementTitle": "班別管理",
+    "shiftAddTitle": "新增班別",
+    "shiftAddHint": "例如：早班A / 中班B",
+    "shiftMaxShifts": "最多只能選擇 6 個班別",
+    "shiftNameEmpty": "班別名稱不能為空",
+    "shiftNameExists": "此班別名稱已重複",
+    "shiftDefaultTimeTitle": "預設上下班時間",
+    "shiftDefaultTimeHint": "選班別時自動帶入並計算工時；可不填",
+    "shiftClearDefaultTime": "清除時間",
+    "shiftSetDefaultTime": "點擊設定上下班時間",
+    "overtimeTypeShort": "加班",
+    "attendanceTitle": "打卡設定",
+    "attendanceAutoCalc": "下班打卡自動計算工時",
+    "attendanceRest4to8": "4～8 小時休息時間",
+    "attendanceRestOver8": "超過 8 小時休息時間",
+    "attendanceRestNoDeduct": "不扣除休息時間",
+    "attendanceRestDeduct30": "扣除 30 分鐘",
+    "attendanceRestDeduct1h": "扣除 1 小時",
+    "breakDeductionTitle": "休息規則",
+    "breakDeductionCustomRules": "自訂休息規則",
+    "breakDeductionWorkFull": "工作滿",
+    "breakDeductionDeduct": "扣除",
+    "breakDeductionAddRule": "新增規則",
+    "breakDeductionHint": "依上下班時間推算總工時時，達到對應「工作滿 X 小時」檔位即扣除相應分鐘（取滿足條件的最高一檔）。可按公司制度自行調整。",
+    "breakDeductionEditRule": "編輯休息規則",
+    "breakDeductionInvalidRule": "請輸入有效的小時數（>0）和分鐘數（≥0）。",
+    "workScheduleTitle": "上下班時間和提醒",
+    "workScheduleFixedTimesSection": "上下班時間",
+    "workScheduleFixedTimesHint": "設定你日常固定的上班、下班時刻，用於打卡提醒和工時計算。",
+    "workScheduleReminderSection": "打卡提醒",
+    "workScheduleReminderHint": "到點提醒你打卡。與「班別打卡提醒」互不干擾，可同時開啟。",
+    "workScheduleNotSet": "未設定",
+    "workScheduleOvertimeSection": "加班計算",
+    "workScheduleSummaryReminderOn": "提醒已開啟",
+    "workScheduleSummaryReminderOff": "提醒未開啟",
+    "workScheduleOvertimeByEndTime": "根據下班時間自動計算加班",
+    "workScheduleOvertimeByEndTimeHint": "開啟後，實際下班晚於上方設定的下班時間，超出部分將自動計為加班。",
+    "attendanceWorkScheduleEntry": "固定上下班時間與提醒",
+    "workScheduleNormalEndTime": "正常下班時間",
+    "workScheduleNormalEndTimeHint": "加班起算點，例如 17:00",
+    "workScheduleClockInOptional": "選填，可用於記工時預填",
+    "workScheduleDailyTimesHint": "每日實際上下班時間請在記工彈窗或打卡中填寫，不在此頁設定。",
+    "workScheduleSummaryOff": "按總工時計算",
+    "workScheduleSummaryOn": "下班後計加班（{time}）",
+    "@workScheduleSummaryOn": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "attendanceClockInReminder": "上班打卡提醒",
+    "attendanceClockOutReminder": "下班打卡提醒",
+    "attendanceFixedReminderSection": "固定上下班打卡提醒",
+    "attendanceFixedReminderHint": "適合每天上下班時間固定的情況。與「班別打卡提醒」相互獨立，可同時開啟。",
+    "attendanceShiftReminderSection": "班別打卡提醒",
+    "attendanceShiftReminderHint": "適合輪班。可為每個班別單獨設定星期與時間。",
+    "attendanceHoursCalcSection": "工時計算",
+    "attendanceShortcutSection": "桌面捷徑打卡",
+    "attendanceShortcutHint": "加入後可從桌面一鍵打卡：未上班時點「上班打卡」，已上班時點「下班打卡」。名稱會隨狀態自動更新。",
+    "attendanceShortcutIosHint": "iPhone 支援兩種方式：長按 App 圖示打卡；或在「捷徑」中找到本 App 的「上下班打卡」，加入主畫面後點擊打卡。",
+    "attendanceShortcutIosSectionHint": "iPhone 提供兩種用法，可任選或同時使用。",
+    "attendanceShortcutIosSectionHintLongPressOnly": "目前系統僅支援長按 App 圖示快捷打卡。",
+    "attendanceShortcutIosLongPressTitle": "長按 App 圖示",
+    "attendanceShortcutIosMethod1Title": "方式一：長按 App 圖示",
+    "attendanceShortcutIosMethod1Body": "啟用後，長按主畫面上的{appName}，點「上班打卡」或「下班打卡」。",
+    "attendanceShortcutIosMethod2Title": "方式二：「捷徑」→ 加入主畫面",
+    "attendanceShortcutIosMethod2Body": "「捷徑」App 中會自動出現{appName}的「上下班打卡」。長按它 →「加入主畫面」，之後點一下上班、再點一下下班。",
+    "attendanceShortcutIosEnableQuickAction": "啟用長按打卡",
+    "attendanceShortcutIosCreateHome": "開啟「捷徑」加入",
+    "attendanceShortcutIosGuideTitle": "加入主畫面（點擊打卡）",
+    "attendanceShortcutIosGuideSteps": "1. 開啟「捷徑」，在本 App 下找到「上下班打卡」（應顯示打卡專用圖示）\n2. 長按 →「加入主畫面」\n3. 確認名稱為「上下班打卡」後加入\n\n若加入主畫面時仍是 App 圖示：點下方儲存打卡圖示到相簿，加入時再點圖示換成剛存的圖。",
+    "attendanceShortcutIosCopyLink": "複製打卡連結",
+    "attendanceShortcutIosOpenShortcuts": "開啟「捷徑」",
+    "attendanceShortcutIosOpenShortcutsFailed": "無法開啟「捷徑」，請手動開啟",
+    "attendanceShortcutIosShareIcon": "儲存打卡圖示",
+    "attendanceShortcutIosIconShared": "請在分享選單中選擇儲存到相簿",
+    "attendanceShortcutIosIconShareFailed": "儲存打卡圖示失敗",
+    "attendanceShortcutIosLinkCopied": "打卡連結已複製",
+    "attendanceShortcutIosQuickActionEnabled": "已啟用長按打卡，請長按主畫面 App 圖示使用",
+    "attendanceShortcutIosQuickActionOn": "長按打卡：已啟用",
+    "attendanceShortcutIosQuickActionOff": "長按打卡：未啟用",
+    "attendanceShortcutCreate": "加入桌面捷徑",
+    "attendanceShortcutUpdateLabel": "重新整理捷徑名稱",
+    "attendanceShortcutPinned": "捷徑已加入",
+    "attendanceShortcutNotPinned": "尚未加入捷徑",
+    "attendanceShortcutNotSupported": "目前裝置不支援",
+    "attendanceShortcutPinRequested": "請在系統彈窗中確認加入",
+    "attendanceShortcutPinFailed": "加入捷徑失敗",
+    "attendanceShortcutCreated": "捷徑已加入",
+    "attendanceShortcutCurrentAction": "目前顯示：{action}",
+    "@attendanceShortcutCurrentAction": {
+        "placeholders": {
+            "action": {
+                "type": "String"
+            }
+        }
+    },
+    "attendanceShortcutLabelUpdated": "捷徑名稱已更新",
+    "shortcutLabelClockToggle": "上下班打卡",
+    "shortcutLabelClockIn": "上班打卡",
+    "shortcutLabelClockOut": "下班打卡",
+    "shortcutLongLabelClockIn": "點一下即可上班打卡",
+    "shortcutLongLabelClockOut": "點一下即可下班打卡",
+    "shortcutLabelDoneToday": "今日已打卡",
+    "shortcutLongLabelDoneToday": "今日上下班已打卡",
+    "msgShortcutAlreadyDoneToday": "今日上下班均已打卡",
+    "shiftReminderSettingsTitle": "班別打卡提醒設定",
+    "shiftReminderSettingsEntry": "按班別設定打卡提醒",
+    "shiftReminderSettingsHint": "與「固定上下班打卡提醒」相互獨立。每個開啟的班別會在所選星期的工作日，單獨安排未來 14 天打卡提醒；同一天多個班別會各自提醒。",
+    "shiftReminderEnabled": "開啟提醒",
+    "shiftReminderWeekdays": "生效星期",
+    "shiftReminderSummaryOff": "未設定",
+    "shiftReminderSummaryNoWeekdays": "請選擇星期",
+    "shiftReminderWeekdaySep": "、",
+    "shiftReminderRestHint": "休息班別無需設定",
+    "attendanceWorkHoursReminder": "工時紀錄提醒",
+    "settingsAttendanceClockReminder": "上下班打卡提醒",
+    "attendanceWorkHoursReminderTime": "提醒時間",
+    "dialogSelectWorkHoursReminderTime": "選擇記工時提醒時間",
+    "settingsCoinSound": "記工音效",
+    "settingsWeekStart": "每週開始於",
+    "settingsWeekStartSunday": "週日",
+    "settingsWeekStartMonday": "週一",
+    "dialogSettingsTitle": "彈出視窗顯示設定",
+    "dialogSettingsHint": "僅控制首頁「新增工時」視窗中各項目的顯示開關（非請假模式），不影響薪資計算邏輯。",
+    "dialogSubtitleWorkDayType": "顯示日期類別選擇「平日/休息日/國定假日/例假日」",
+    "labelStartEndTime": "上下班時間",
+    "dialogSubtitleStartEndTime": "顯示「上班時間」與「下班時間」選擇項",
+    "dialogSubtitleJobName": "顯示「工作名稱」選擇項",
+    "dialogSubtitleShift": "顯示「排班」選擇項（早 / 中 / 晚 / 大夜 / 休 / 日班）",
+    "dialogSubtitleDurationOvertime": "顯示「加班時數」選擇器（必選項目）",
+    "dialogSubtitleDurationWork": "顯示「工作時數」選擇器（必選項目）",
+    "dialogSubtitleOvertimeWage": "顯示「加班費」試算結果",
+    "dialogSubtitleRemark": "顯示「備註」填寫欄位",
+    "dialogSubtitleRequiredHours": "設定基本工時（預設8小時），超出自動算加班",
+    "labelCompanyName": "公司名稱",
+    "hintCompanyName": "請輸入公司名稱",
+    "msgSelectLeaveType": "請選擇假別",
+    "msgInputValidLeaveDuration": "請輸入正確的請假時數",
+    "msgInputValidOvertimeWage": "請輸入正確的加班費金額",
+    "msgInputWorkDuration": "請輸入工作時數",
+    "labelLeaveType": "假別名稱",
+    "labelLeaveDuration": "請假時數",
+    "labelLeaveDeductionAmount": "扣薪金額",
+    "labelCalculationRule": "計算規則",
+    "labelFormula": "計算公式",
+    "labelResult": "計算結果",
+    "labelCustomAmount": "自訂金額",
+    "msgInputValidAmount": "請輸入正確的金額",
+    "labelLeaveDeductionSettings": "請假扣薪設定",
+    "labelLeaveTypeDeductionSettings": "{type}扣薪設定",
+    "@labelLeaveTypeDeductionSettings": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelLeaveTypeDeductionMode": "{type}扣薪模式",
+    "@labelLeaveTypeDeductionMode": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelLeaveTypeDeductionRecords": "{type}扣薪紀錄",
+    "@labelLeaveTypeDeductionRecords": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "labelFormulaColon": "計算公式：",
+    "labelDeductionAmountColon": "扣減金額：",
+    "suffixPerHour": "/小時",
+    "labelLeaveTypeDeductionAmount": "{type} 扣薪金額",
+    "@labelLeaveTypeDeductionAmount": {
+        "placeholders": {
+            "type": {}
+        }
+    },
+    "formulaLeaveDeduction": "{amount}/時 × {hours} 小時 = {total}",
+    "@formulaLeaveDeduction": {
+        "placeholders": {
+            "amount": {},
+            "hours": {},
+            "total": {}
+        }
+    },
+    "formulaLeaveDeductionPercent": "{mult}% × {salary} × {hours} 小時 = {total}",
+    "@formulaLeaveDeductionPercent": {
+        "placeholders": {
+            "mult": {},
+            "salary": {},
+            "hours": {},
+            "total": {}
+        }
+    },
+    "labelWorkDuration": "工作時數",
+    "labelRequiredHours": "應上班時數",
+    "hintRequiredHoursSubtitle": "※ 請輸入扣除休息後的「實際工時」（通常為 8.0）",
+    "labelOvertimeFee": "加班費",
+    "hintInputAmount": "請輸入金額",
+    "msgAutoCalcFailed": "自動計算失敗：{error}",
+    "@msgAutoCalcFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "msgComprehensiveHours": "總計 {hours}",
+    "@msgComprehensiveHours": {
+        "placeholders": {
+            "hours": {}
+        }
+    },
+    "suffixHours": "小時",
+    "formatDateMW": "{month} {weekday}",
+    "@formatDateMW": {
+        "placeholders": {
+            "month": {},
+            "weekday": {}
+        }
+    },
+    "formatDateMDW": "{month}月{day}日 {weekday}",
+    "@formatDateMDW": {
+        "placeholders": {
+            "month": {},
+            "day": {},
+            "weekday": {}
+        }
+    },
+    "workSystemFullTitle0": "快速記加班 ｜ 月薪族首選",
+    "workSystemFullTitle1": "時薪或日薪 ｜ 兼職打工專用",
+    "workSystemFullTitle2": "全記錄模式 ｜ 完整工時對帳",
+    "workSystemDescription0Tw": "平時免紀錄，只記加班時數。自動換算 1.34 / 1.67 倍加班費。",
+    "workSystemDescription1Tw": "支援時薪或日薪，記錄工時後自動計算薪資與加班費。",
+    "workSystemDescription2Tw": "精算工時與薪資。記錄總工時或上下班時間，自動判定國定假日並計算加班。",
+    "workSystemDescription3Tw": "適合每月有固定總工時的制度。月底自動加總，精算超出月度規定時數的加班費。",
+    "workSystemDescription0Jp": "僅直接輸入加班時間。無需每日打卡即可計算加班費。",
+    "workSystemDescription1Jp": "支援時薪或日薪。輸入工作時間，自動計算深夜津貼和加班費。",
+    "workSystemDescription2Jp": "記錄每日工作時間。自動按日彙總超過 8 小時/天或 40 小時/週的加班費。",
+    "workSystemDescription3Jp": "不計算每日加班，僅在月末彙總超過法定月上限（如 171.4 小時）的部分。",
+    "workSystemDescription0Ko": "僅輸入加班時間，自動計算 1.5 倍延長/假日加班費。",
+    "workSystemDescription1Ko": "支援時薪或日薪。輸入工時，自動計算夜間津貼和加班費。",
+    "workSystemDescription2Ko": "記錄每日工時，自動按日彙總超過 8 小時的加班費及夜間加給。",
+    "workSystemDescription3Ko": "不計算每日加班，僅在月末彙總超過月度規定工時的部分。",
+    "workSystemDescription0Th": "只記錄加班時數，按泰國勞動法自動計算倍率。",
+    "workSystemDescription1Th": "支援時薪或日薪，記錄工時後計算薪資與加班費。",
+    "workSystemDescription2Th": "記錄全部工時，按普通工作日/每週休息日/法定假日分別計算加班。",
+    "workSystemDescription0Contract": "{area}記加班：僅輸入加班時間，按合約費率自動計算加班費。",
+    "@workSystemDescription0Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "workSystemDescription1Contract": "{area}時薪或日薪：記錄工時後按合約費率自動計算薪資與加班費。",
+    "@workSystemDescription1Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "workSystemDescription2Contract": "{area}綜合工時：精算工時與薪資，按日類型與合約費率計算加班費。",
+    "@workSystemDescription2Contract": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "contractRateSectionTitle": "加班費率",
+    "contractRateSectionHint": "依合約設定加班費率（倍率），可設為 0。{area}無法定加班公式，請按僱傭合約填寫。",
+    "@contractRateSectionHint": {
+        "placeholders": {
+            "area": {}
+        }
+    },
+    "contractRateMultiplierUnit": "倍",
+    "contractRateInputHint": "例如 1.5",
+    "contractRateWeekday": "平日加班費率",
+    "contractRateRestDay": "休息日加班費率",
+    "contractRateHoliday": "法定假日加班費率",
+    "contractNightPremiumEnable": "深夜加給",
+    "contractRateNight": "深夜加給倍率",
+    "contractNightWindowTitle": "深夜時段",
+    "contractNightWindowHint": "此時段內的工時，會在原有薪資外另計深夜加給。開始時間晚於結束時間表示跨日（例如 22:00–05:00）。",
+    "contractNightStart": "開始時間",
+    "contractNightEnd": "結束時間",
+    "contractLateNightFieldLabel": "深夜工時",
+    "contractDayTypeWeekday": "平日",
+    "contractDayTypeRestDay": "休息日",
+    "contractDayTypeHoliday": "法定假日",
+    "contractOvertimeLabelWeekday": "平日加班",
+    "contractOvertimeLabelRestDay": "休息日加班",
+    "contractOvertimeLabelHoliday": "法定假日加班",
+    "contractOvertimeLabelNight": "深夜加給",
+    "contractHourlyRuleWeekday": "平日：應上班內正常薪資；超出部分 × 時薪 × 平日費率",
+    "contractHourlyRuleRestDay": "休息日：全部工時 × 時薪 × 休息日費率",
+    "contractHourlyRuleHoliday": "法定假日：全部工時 × 時薪 × 法定假日費率",
+    "contractMonthlyRuleWeekday": "平日：應上班內已含月薪；超出部分 × 時薪 × 平日費率",
+    "contractMonthlyRuleRestDay": "休息日：全部工時 × 時薪 × 休息日費率",
+    "contractMonthlyRuleHoliday": "法定假日：全部工時 × 時薪 × 法定假日費率",
+    "contractNightRule": "深夜加給＝深夜時數 × 時薪 × 倍率，只計額外加給。例如倍率 0.5，即每小時多付半倍薪資。",
+    "contractRateNightHint": "例如 0.5（另加半倍）",
+    "contractHourlyAutoCalcHint": "月薪 {monthly} ÷ {divisor} = 時薪 {hourly}",
+    "@contractHourlyAutoCalcHint": {
+        "placeholders": {
+            "monthly": {},
+            "divisor": {},
+            "hourly": {}
+        }
+    },
+    "workSystemFullTitle3": "月度加班計算 ｜ 月結對賬首選",
+    "labelMonthlyStandardHours": "月度規定工時",
+    "hintMonthlyStandardHours": "當月累積工時超過此值後，超出部分按加班計算",
+    "hintMonthlyStandardHoursAuto": "預設：{workDays} 個工作日 × 8 小時（已排除週末與法定假日）",
+    "@hintMonthlyStandardHoursAuto": {
+        "placeholders": {
+            "workDays": {
+                "type": "int"
+            }
+        }
+    },
+    "hintMonthlyStandardHoursGrid": "點擊月份可設定該月總規定工時。未單獨設定的月份將按工作日（排除週末與法定假日）× 8 小時自動計算。",
+    "onboardingSelectTitle": "請選擇您的計薪方式",
+    "onboardingSkipSetup": "稍後再設定",
+    "onboardingOptionTitle0": "月薪制（固定工時）",
+    "onboardingOptionDesc0": "每天固定上班 8 小時，週休二日",
+    "onboardingOptionTitle1": "月薪制（排班 / 變形工時）",
+    "onboardingOptionDesc1": "班表不固定，單日正常工時可能超過 8 小時",
+    "onboardingOptionTitle2": "時薪或日薪",
+    "onboardingOptionDesc2": "按小時或按天計薪，想算薪水總額",
+    "onboardingOptionTitle3": "彈性工時",
+    "onboardingOptionDesc3": "不計算每日加班，以每月總工時計算加班",
+    "onboarding2Title": "您最想記錄什麼？",
+    "onboarding2OptionTitle0": "我只想記「加班時數」",
+    "onboarding2OptionDesc0": "適合不需精確打卡，只想快速算出加班費的您",
+    "onboarding2OptionTitle1": "我想記「上下班時間」",
+    "onboarding2OptionDesc1": "自動計算工時與加班，適合需要與打卡鐘對帳的您",
+    "onboarding2OptionTitle2": "我想記「每日總工時」",
+    "onboarding2OptionDesc2": "直接填寫工時長度，適合排班制或追求效率的您",
+    "labelFormulaShort": "公式：",
+    "labelDescriptionShort": "說明：",
+    "msgSaveSuccessShort": "儲存成功",
+    "labelFixedAmount": "固定金額",
+    "labelPercentOfHourly": "依時薪比例",
+    "labelSelectDeductionMode": "選擇扣薪設定方式",
+    "hintDeductionFormula": "說明：百分比 × 時薪 = 每小時扣款金額",
+    "hintDeductionPerHour": "提示：此處顯示為每小時扣薪額，實際扣薪將依請假時數自動計算。",
+    "labelCustomLeaveTypes": "自建假別",
+    "btnAddCustomLeaveType": "新增假別",
+    "dialogAddCustomLeaveTypeTitle": "新增假別",
+    "labelLeaveTypeName": "假別名稱",
+    "labelCustomLeavePaid": "有薪假（不扣薪）",
+    "labelPaidLeaveShort": "有薪",
+    "labelUnpaidLeaveShort": "無薪",
+    "hintCustomLeaveTypesEmpty": "可新增公司自有假別，例如婚假、喪假、生理假。",
+    "dialogDeleteCustomLeaveType": "確定刪除假別「{name}」？已有請假紀錄會保留，但之後無法再選此假別。",
+    "@dialogDeleteCustomLeaveType": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "msgCustomLeaveTypeAdded": "已新增假別",
+    "msgCustomLeaveTypeDeleted": "已刪除假別",
+    "msgCustomLeaveTypeNameEmpty": "請輸入假別名稱",
+    "msgCustomLeaveTypeDuplicate": "已有相同名稱的假別",
+    "labelDate": "日期",
+    "autoPrefillLastRecordToast": "已自動帶入上一筆工時紀錄，可於設定中關閉",
+    "btnAutofillLastRecord": "複製",
+    "copyLastRecordSuccessToast": "已帶入上一筆工時紀錄",
+    "copyLastRecordNotFoundToast": "尚無可複製的紀錄",
+    "btnClearPrefill": "清空",
+    "dialogAutoPrefillLastRecord": "自動帶入上一筆工時",
+    "dialogSubtitleAutoPrefillLastRecord": "新增工時時，自動帶入最近一筆工時紀錄（限 14 天內）。",
+    "dialogSubtitleOvertimeByEndTime": "下班時間 {time}，超過該時刻的部分計為加班",
+    "@dialogSubtitleOvertimeByEndTime": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "labelExportFields": "匯出欄位",
+    "exportSelectedFieldCount": "已選 {count} 個欄位",
+    "@exportSelectedFieldCount": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "displayMonthlySalary": "月薪：{symbol}{value}",
+    "@displayMonthlySalary": {
+        "placeholders": {
+            "symbol": {},
+            "value": {}
+        }
+    },
+    "hintCustomHours": "自訂時數",
+    "errorRequiredHoursPositive": "請輸入正數",
+    "labelNoWorkRecords": "暫無工作",
+    "displayOvertimeFee": "加班費：{amount}",
+    "@displayOvertimeFee": {
+        "placeholders": {
+            "amount": {}
+        }
+    },
+    "displayHourlySalary": "時薪：{symbol}{value}/h",
+    "@displayHourlySalary": {
+        "placeholders": {
+            "symbol": {},
+            "value": {}
+        }
+    },
+    "labelStandardHours": "規定工時",
+    "labelActualHours": "實際工時",
+    "labelMonthlyQuotaExcess": "超出規定",
+    "hintThresholdQuotaExcess": "實際工時減去月規定工時後的超出部分。",
+    "labelThresholdPremiumBreakdown": "加給明細",
+    "hintThresholdPremiumNote": "假日、深夜等加給與上方「超出規定」分開計算，同一時段不重複計。",
+    "labelNoThresholdPremiumData": "本週期無加給明細",
+    "labelSalaryBreakdownTitle": "月薪構成",
+    "hintSalaryBreakdown": "請按薪資單或勞動契約填寫",
+    "hintHourlySalaryUsage": "用於計算加成工資，可手動修改。",
+    "labelColumnItem": "項目",
+    "labelColumnHours": "時間",
+    "labelColumnAmount": "金額",
+    "dialogRatingTitle": "喜歡 EasySalary 嗎？",
+    "dialogRatingMessage": "您的回饋能幫助我們做得更好。",
+    "btnRatingLater": "稍後再說",
+    "btnRatingRate": "👍 很好用",
+    "btnRatingFeedback": "💬 意見回饋",
+    "weeklyHolidayAllowanceName": "週休津貼",
+    "weeklyHolidayAllowanceDetailTitle": "{name} ({jobName})",
+    "@weeklyHolidayAllowanceDetailTitle": {
+        "placeholders": {
+            "name": {},
+            "jobName": {}
+        }
+    },
+    "labelCalculationMethod": "計算方法",
+    "labelWeeklyBreakdown": "按週明細",
+    "labelWeekPeriod": "週次",
+    "labelAttendanceDays": "出勤天數",
+    "labelEligibleWeekCount": "符合週數",
+    "suffixWeekUnit": "週",
+    "labelTotalAmount": "合計",
+    "weeklyHolidayAllowanceFormulaLine": "{name} = (每週 {hours}小時 ÷ {days}日) × {hourlyWage}\n= {dailyHours}小時 × {hourlyWage} = {weeklyAmount}",
+    "@weeklyHolidayAllowanceFormulaLine": {
+        "placeholders": {
+            "name": {},
+            "hours": {},
+            "days": {},
+            "hourlyWage": {},
+            "dailyHours": {},
+            "weeklyAmount": {}
+        }
+    },
+    "weeklyHolidayAllowanceAttendanceDays": "{actual}/{required}日",
+    "@weeklyHolidayAllowanceAttendanceDays": {
+        "placeholders": {
+            "actual": {},
+            "required": {}
+        }
+    },
+    "weeklyHolidayAllowanceWorkDaysLabel": "週所定工作日",
+    "weeklyHolidayAllowanceHoursLabel": "週所定工時",
+    "suffixWorkDayUnit": "日",
+    "workSystemDescription0Id": "只記錄加班時數，按印尼勞動法（PP 35/2021）階梯倍率計算。",
+    "workSystemDescription1Id": "支援時薪或日薪，記錄工時後按平日 1.5/2.0、休息日/假日 2/3/4 階梯計算。",
+    "workSystemDescription2Id": "記錄全部工時，按普通工作日/每週休息日/法定假日分別用應工時階梯計算加班。",
+    "workSystemDescription0Sg": "只記錄加班時數，按新加坡僱傭法令（MOM）休息日日薪台階與 1.5 倍加班計算。",
+    "workSystemDescription1Sg": "支援時薪或日薪：平日超出應工時 1.5×；休息日按日薪台階；公共假日=工時×時薪+額外 1 日薪+超出加班。",
+    "workSystemDescription2Sg": "記錄全部工時，按工作日/休息日/公共假日與應工時分別計算加班加給。",
+    "workSystemDescription0Us": "只記錄加班時數，按美國聯邦 FLSA 或加州規則計算（非豁免）。",
+    "workSystemDescription1Us": "支援時薪或日薪，按聯邦每週 40 小時或加州每日/第7天/每週規則計算加班。",
+    "workSystemDescription2Us": "記錄全部工時，按所選美國加班規則（聯邦或加州）計算。",
+    "aiAssistantTitle": "AI 助手",
+    "aiAssistantGreetingOt": "你好，我是薪水算算助手。\n試試：「今天加班 2 小時」「這個月加班多久了」「休息日加班怎麼算」",
+    "aiAssistantGreetingFull": "你好，我是薪水算算助手。\n試試：「今天上了 11 小時」「這個月加班多久了」「休息日加班怎麼算」",
+    "aiAssistantGreetingHourly": "你好，我是薪水算算助手。\n試試：「今天做了 6 小時」「這個月總共多少錢」「休息日加班怎麼算」",
+    "aiModeText": "文字",
+    "aiModeVoice": "語音",
+    "aiInputHintOt": "記加班、查本月、問規則…",
+    "aiInputHintFull": "記工時、查加班、問規則…",
+    "aiInputHintHourly": "記工時、查收入、問規則…",
+    "aiVoiceTapToSpeak": "按住說話",
+    "aiVoiceStop": "鬆開送出",
+    "aiVoiceTranscribing": "辨識中…",
+    "aiVoiceSending": "傳送中…",
+    "aiRequestFailed": "請求失敗：{error}",
+    "@aiRequestFailed": {
+        "placeholders": {
+            "error": {}
+        }
+    },
+    "aiEmptyReply": "我沒能生成文字回覆，請換種說法再試一次。",
+    "aiProcessedOk": "已處理完成。",
+    "aiSpeechUnavailable": "需要麥克風權限才能語音輸入。請在系統設定中開啟，或改用文字。",
+    "aiVoiceEmpty": "沒聽清楚，請再說一次，或改用文字。",
+    "aiInputTooLong": "內容過長（最多 {max} 字）。",
+    "@aiInputTooLong": {
+        "placeholders": {
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "aiErrorAppCheck": "App Check 驗證失敗。請確認已在 Firebase Console 登記目前裝置的 debug token。",
+    "aiErrorTimeout": "AI 請求逾時，請檢查網路後重試。",
+    "aiErrorRateLimit": "App Check 請求過於頻繁，請等待 5–10 分鐘後再試。",
+    "aiErrorFirebaseTimeout": "Firebase 初始化逾時，請確認網路與 App Check 設定後重試。",
+    "aiErrorDailyLimit": "今日 AI 次數已用完（{limit} 次）。明天再試，或用手動記工。",
+    "@aiErrorDailyLimit": {
+        "placeholders": {
+            "limit": {
+                "type": "int"
+            }
+        }
+    },
+    "aiChatHistory": "對話紀錄",
+    "aiChatNew": "新對話",
+    "aiChatEmpty": "尚無對話。\n點「新對話」開始。",
+    "aiChatUntitled": "未命名對話",
+    "aiChatDeleteTitle": "刪除對話？",
+    "aiChatDeleteContent": "將從本機刪除該對話。",
+    "aiChatMessageCount": "{count} 則訊息",
+    "schedulePageTitle": "排班",
+    "scheduleManagementTitle": "排班管理",
+    "workPatternFixed": "固定班",
+    "workPatternRoster": "排班",
+    "scheduleShiftTypes": "班別",
+    "scheduleNoRule": "還沒有排班。可以幾天一輪，或按星期排。",
+    "scheduleSetCycle": "幾天一輪",
+    "scheduleSetWeekdays": "按星期排",
+    "scheduleCycleSummary": "做{work}休{rest}",
+    "scheduleWeekdaySummary": "每週固定上班",
+    "schedulePlannedHoursValue": "上班日 {hours} 小時",
+    "scheduleStartDate": "開始日期",
+    "scheduleWorkDays": "上班幾天",
+    "scheduleRestDays": "休息幾天",
+    "schedulePlannedHours": "應上班時數",
+    "scheduleRestMark": "休",
+    "scheduleHolidayMark": "節",
+    "scheduleHolidayNote": "國定假日，班不順延",
+    "scheduleSkipHolidays": "國定假日跳過",
+    "scheduleSkipHolidaysHint": "這天不排班，後面的班順延",
+    "scheduleHolidaySkipNote": "國定假日，這天不排，後面的班順延",
+    "scheduleEditDay": "修改這一天",
+    "scheduleFollowRule": "按排班規則",
+    "scheduleMarkRest": "這天休息",
+    "scheduleClearDay": "取消這天",
+    "scheduleThisDayEmpty": "這天沒有排班",
+    "scheduleThisDayRest": "休息",
+    "scheduleSave": "儲存",
+    "schedulePickWeekday": "請至少選一天",
+    "scheduleCycleDay": "第{day}天",
+    "scheduleEndDate": "結束日期",
+    "scheduleNoEnd": "一直重複",
+    "scheduleThisMonth": "當月",
+    "scheduleThisWeek": "當前週",
+    "scheduleDeleteSegment": "刪除這段排班",
+    "scheduleAddShift": "再加一班",
+    "scheduleRemoveShift": "去掉這一班",
+    "scheduleSecondShift": "第二班",
+    "@aiChatMessageCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
+}

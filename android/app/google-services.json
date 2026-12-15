@@ -1,0 +1,146 @@
+{
+  "project_info": {
+    "project_number": "813325102757",
+    "project_id": "easysalary-2233a",
+    "storage_bucket": "easysalary-2233a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:813325102757:android:3332bfec34083c329de74c",
+        "android_client_info": {
+          "package_name": "com.easysalary.timesheet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "813325102757-di2e6uek9ose439m75jpsldk9t9sl89f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet",
+            "certificate_hash": "62f1cf5cb0d5af03f070a801f88dd130e71fbfb9"
+          }
+        },
+        {
+          "client_id": "813325102757-ps5fbm941rurbihe1ob69stda4bo8g26.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet",
+            "certificate_hash": "570d7c310a4c0719b365abe452eae8b839d031a9"
+          }
+        },
+        {
+          "client_id": "813325102757-q0u4rr0mqp66ukp70v6q64laer9810sl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet",
+            "certificate_hash": "96e73d25313771aa9c58ae23ba153a3679a54013"
+          }
+        },
+        {
+          "client_id": "813325102757-r83r0bd4sg6d8iedminvu8i269arvqah.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet",
+            "certificate_hash": "efe4c4df39923809e60e52bc3c2cdd146ab4bda5"
+          }
+        },
+        {
+          "client_id": "813325102757-71r40kll17441bsmrp2k4tepf3fa8i1h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_1I_wi6YjizK9fUVnIleg7-rBjdjGD2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "813325102757-71r40kll17441bsmrp2k4tepf3fa8i1h.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "813325102757-84o4qv0laf85tu7n4fr97qsfrhkam8bo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.easysalary.timesheet"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:813325102757:android:3332bfec34083c329de74c",
+        "android_client_info": {
+          "package_name": "com.easysalary.timesheet.boss"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "813325102757-di2e6uek9ose439m75jpsldk9t9sl89f.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet.boss",
+            "certificate_hash": "62f1cf5cb0d5af03f070a801f88dd130e71fbfb9"
+          }
+        },
+        {
+          "client_id": "813325102757-ps5fbm941rurbihe1ob69stda4bo8g26.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet.boss",
+            "certificate_hash": "570d7c310a4c0719b365abe452eae8b839d031a9"
+          }
+        },
+        {
+          "client_id": "813325102757-q0u4rr0mqp66ukp70v6q64laer9810sl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet.boss",
+            "certificate_hash": "96e73d25313771aa9c58ae23ba153a3679a54013"
+          }
+        },
+        {
+          "client_id": "813325102757-r83r0bd4sg6d8iedminvu8i269arvqah.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.easysalary.timesheet.boss",
+            "certificate_hash": "efe4c4df39923809e60e52bc3c2cdd146ab4bda5"
+          }
+        },
+        {
+          "client_id": "813325102757-71r40kll17441bsmrp2k4tepf3fa8i1h.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_1I_wi6YjizK9fUVnIleg7-rBjdjGD2I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "813325102757-71r40kll17441bsmrp2k4tepf3fa8i1h.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "813325102757-84o4qv0laf85tu7n4fr97qsfrhkam8bo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.easysalary.timesheet"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

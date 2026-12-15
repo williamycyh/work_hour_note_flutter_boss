@@ -1,0 +1,3 @@
+"Clock with ${applicationName}" = "在${applicationName}進行上下班打卡";
+"Clock in with ${applicationName}" = "用${applicationName}上班打卡";
+"Clock out with ${applicationName}" = "用${applicationName}下班打卡";
