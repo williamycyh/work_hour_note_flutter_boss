@@ -11,7 +11,6 @@ import '../pages/statistics/statistics_page.dart';
 import '../region/region_factory.dart';
 import '../utils/app_colors.dart';
 import '../utils/number_format_helper.dart';
-import '../utils/salary_setup_guard.dart';
 import '../utils/work_system_constants.dart';
 import '../widgets/work_system_page.dart';
 import 'boss_attendance.dart';
@@ -65,27 +64,30 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
 
   /// 进入该员工的数据空间后打开页面，返回后保存快照并回到门店层级。
   Future<void> _openInEmployeeScope(Widget page) async {
-    await _workspace.activate(widget.employeeId);
-    if (!mounted) return;
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-    await _workspace.persistActive();
+    await _workspace.beginHeldScope(widget.employeeId);
+    if (!mounted) {
+      await _workspace.endHeldScope();
+      return;
+    }
+    try {
+      await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    } finally {
+      await _workspace.persistActive();
+      await _workspace.endHeldScope();
+    }
     await _reload();
   }
 
   /// 补登（record == null）或修改一笔纪录：复用现有的全记录模式录入弹窗，
   /// 加班费等仍按原有逻辑计算。
   Future<void> _editRecord({WorkRecord? record, DateTime? date}) async {
-    await _workspace.activate(widget.employeeId);
-    if (!mounted) return;
+    await _workspace.beginHeldScope(widget.employeeId);
+    if (!mounted) {
+      await _workspace.endHeldScope();
+      return;
+    }
     try {
-      if (record == null) {
-        final ok = await SalarySetupGuard.ensureReady(
-          context: context,
-          prefHelper: PrefHelper(),
-          systemType: WorkSystemConstants.fullTimeRecord,
-        );
-        if (!ok || !mounted) return;
-      }
+      // 未設定薪資也可以先記錄工時；加班費在設定薪資後補算。
       final result = await showModalBottomSheet<WorkRecord>(
         context: context,
         isScrollControlled: true,
@@ -102,8 +104,9 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
       }
     } finally {
       await _workspace.persistActive();
-      await _reload();
+      await _workspace.endHeldScope();
     }
+    await _reload();
   }
 
   Future<void> _pickDateAndAdd() async {
@@ -440,6 +443,9 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
     if (isLeave) {
       title = s.leaveHours + ' ' + fmtH((r.leaveDuration ?? 0) / 60.0) + 'h';
       trailing = '-' + fmt2(r.leaveDeductionAmount ?? 0);
+    } else if (BossEmployeeOverview.isOpenPunch(r)) {
+      title = bossTimeText(r.startTime) + ' – ' + s.notClockedOut;
+      trailing = '';
     } else if (incomplete) {
       title = s.issueIncomplete;
       trailing = '';

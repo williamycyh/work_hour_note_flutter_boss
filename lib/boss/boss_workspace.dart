@@ -212,6 +212,27 @@ class BossWorkspace extends ChangeNotifier {
   Future<void> activate(String employeeId) =>
       _synchronized(() => _activateLocked(employeeId));
 
+  /// 正在某个页面 / 弹窗里编辑员工数据的层数。大于 0 时，首页等刷新不会切回门店层级，
+  /// 否则（例如录入弹窗打开时 App 进入后台再回来）保存会写进门店数据库。
+  int _scopeHolds = 0;
+
+  /// 进入某员工的数据空间，并占用它直到 [endHeldScope]。
+  Future<void> beginHeldScope(String employeeId) => _synchronized(() async {
+        _scopeHolds++;
+        await _activateLocked(employeeId);
+      });
+
+  /// 结束一次占用；没有其他占用时回到门店层级。
+  Future<void> endHeldScope() => _synchronized(() async {
+        if (_scopeHolds > 0) _scopeHolds--;
+        if (_scopeHolds == 0) await _deactivateLocked();
+      });
+
+  /// 刷新概览前调用：没有页面占用员工空间时才回到门店层级。
+  Future<void> deactivateIfIdle() => _synchronized(() async {
+        if (_scopeHolds == 0) await _deactivateLocked();
+      });
+
   /// 离开员工空间，回到门店（老板）层级。
   Future<void> deactivate() => _synchronized(_deactivateLocked);
 

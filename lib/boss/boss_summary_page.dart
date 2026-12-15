@@ -45,7 +45,7 @@ class _BossSummaryPageState extends State<BossSummaryPage> {
 
   Future<void> _reload() async {
     await _workspace.ensureLoaded();
-    await _workspace.deactivate();
+    await _workspace.deactivateIfIdle();
     final start = DateTime(_month.year, _month.month, 1);
     final end = DateTime(_month.year, _month.month + 1, 0);
     _stats.clear();

@@ -7,6 +7,8 @@ import '../utils/number_format_helper.dart';
 import 'boss_attendance.dart';
 import 'boss_employee_detail_page.dart';
 import 'boss_employee_edit_sheet.dart';
+import 'boss_kiosk_page.dart';
+import 'boss_record_page.dart';
 import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
@@ -60,6 +62,87 @@ class _BossHomePageState extends State<BossHomePage> {
       MaterialPageRoute(builder: (_) => BossEmployeeDetailPage(employeeId: id)),
     );
     await _reload();
+  }
+
+  Future<void> _openPage(Widget page) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    await _reload();
+  }
+
+  Widget _recordActions(BossStrings s) => Row(
+        children: [
+          Expanded(
+            child: _actionButton(
+              icon: Icons.edit_calendar_outlined,
+              title: s.recordHoursTitle,
+              subtitle: s.recordHoursSubtitle,
+              filled: true,
+              onTap: () => _openPage(const BossRecordPage()),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _actionButton(
+              icon: Icons.touch_app_outlined,
+              title: s.kioskTitle,
+              subtitle: s.kioskSubtitle,
+              filled: false,
+              onTap: () => _openPage(const BossKioskPage()),
+            ),
+          ),
+        ],
+      );
+
+  Widget _actionButton({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool filled,
+    required VoidCallback onTap,
+  }) {
+    final fg = filled ? Colors.white : AppColors.primary;
+    return Material(
+      color: filled ? AppColors.primary : Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: filled ? null : Border.all(color: AppColors.primary),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, color: fg, size: 26),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: fg,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(subtitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: filled ? Colors.white70 : AppColors.textSecondary,
+                            fontSize: 11)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _addEmployee() async {
@@ -207,6 +290,8 @@ class _BossHomePageState extends State<BossHomePage> {
     final fmtA = NumberFormatHelper.formatAmount;
 
     return [
+      _recordActions(s),
+      const SizedBox(height: 12),
       // 今日出勤
       BossCard(
         child: Column(
@@ -379,8 +464,9 @@ class _BossHomePageState extends State<BossHomePage> {
     String detail;
     if (recs.isNotEmpty) {
       detail = recs
-          .map((r) =>
-              bossTimeText(r.startTime) + '–' + bossTimeText(r.endTime))
+          .map((r) => BossEmployeeOverview.isOpenPunch(r)
+              ? bossTimeText(r.startTime) + '–' + s.notClockedOut
+              : bossTimeText(r.startTime) + '–' + bossTimeText(r.endTime))
           .join('  ');
     } else if (o.todayRecords.isNotEmpty) {
       detail = s.statusLeave;

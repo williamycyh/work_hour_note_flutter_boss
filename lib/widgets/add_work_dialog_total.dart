@@ -407,9 +407,10 @@ class _AddWorkDialogTotalState extends State<AddWorkDialogTotal> {
     );
     final bool legacyStart = DialogFieldConfig.getShowStartTime(config);
     final bool legacyEnd = DialogFieldConfig.getShowEndTime(config);
+    // 老板版：預設顯示上班 / 下班時間，方便記錄每天的上下班。
     final bool showStartEnd =
         startEndCombined ??
-        (_isMonthlyThresholdMode ? true : (legacyStart || legacyEnd || false));
+        (_isMonthlyThresholdMode ? true : (legacyStart || legacyEnd || true));
 
     if (!mounted) return;
 
@@ -775,6 +776,22 @@ class _AddWorkDialogTotalState extends State<AddWorkDialogTotal> {
       await _applyShiftDefaultTimes(shiftId);
     }
     if (widget.record == null && mounted) _recalculateOvertimeWage();
+
+    // 老板版：上班打卡后补下班时间时，等薪资与出勤设置加载完再算一次工时与加班费。
+    if (widget.record != null && widget.initialEndTime != null && mounted) {
+      _calculateWorkDurationFromTime();
+    }
+    // 老板版：之前未设定薪资时记录的工时，加班费为空；设定薪资后再次打开并储存即可补算。
+    final existingRecord = widget.record;
+    if (existingRecord != null &&
+        widget.initialEndTime == null &&
+        mounted &&
+        existingRecord.overtimeWage == null &&
+        existingRecord.duration > 0 &&
+        existingRecord.leaveType == null &&
+        (_hourlySalary ?? 0) > 0) {
+      _recalculateOvertimeWage();
+    }
   }
 
   /// 依据当前总工时 [_workDuration] 推算加班时长，并计算加班费与公式（新建/自动带入后调用）。

@@ -115,13 +115,21 @@ class BossEmployeeOverview {
   static bool isLeave(WorkRecord r) =>
       r.leaveType != null && (r.leaveDuration ?? 0) > 0;
 
-  static bool isIncomplete(WorkRecord r) =>
+  static bool _isZero(TimeOfDay t) => t.hour == 0 && t.minute == 0;
+
+  /// 只有上班時間、還沒有下班時間（門店打卡上班後）。
+  static bool isOpenPunch(WorkRecord r) =>
       !isLeave(r) &&
       r.duration == 0 &&
-      r.startTime.hour == 0 &&
-      r.startTime.minute == 0 &&
-      r.endTime.hour == 0 &&
-      r.endTime.minute == 0;
+      !_isZero(r.startTime) &&
+      _isZero(r.endTime);
+
+  static bool isIncomplete(WorkRecord r) =>
+      isOpenPunch(r) ||
+      (!isLeave(r) &&
+          r.duration == 0 &&
+          _isZero(r.startTime) &&
+          _isZero(r.endTime));
 
   static bool sameDay(DateTime a, DateTime b) =>
       a.year == b.year && a.month == b.month && a.day == b.day;
@@ -144,7 +152,7 @@ Future<List<BossEmployeeOverview>> loadBossOverviews({
 }) async {
   final ws = BossWorkspace.instance;
   await ws.ensureLoaded();
-  await ws.deactivate();
+  await ws.deactivateIfIdle();
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final m = month ?? today;

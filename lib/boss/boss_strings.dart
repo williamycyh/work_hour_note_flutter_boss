@@ -174,4 +174,22 @@ class BossStrings {
   String get exportSummary => _t('匯出', '出力', 'Export');
   String get basicInfo => _t('基本資料', '基本情報', 'Basic info');
   String get leaveHours => _t('請假', '休暇', 'Leave');
+  String get editRecord => _t('修改紀錄', '記録を編集', 'Edit record');
+  String get addAnotherRecord => _t('再新增一筆', 'もう1件追加', 'Add another record');
+  String get notClockedOut => _t('未下班', '退勤前', 'Not clocked out');
+  String get recordHoursTitle => _t('記錄工時', '労働時間を記録', 'Record hours');
+  String get recordPickEmployee => _t('點選員工，記錄或修改這天的上下班時間', '従業員を選んで、この日の出退勤を記録・編集', 'Tap an employee to record or edit this day');
+  String get recordSalaryHint => _t('尚未設定薪資也可以先記錄工時。設定薪資後，打開該筆紀錄再儲存一次，就會補算加班費。', '給与未設定でも労働時間を記録できます。給与設定後に記録を開いて保存し直すと残業代が計算されます。', 'Hours can be recorded before salary is set. After setting salary, open the record and save it again to calculate overtime pay.');
+  String get goSetSalary => _t('去設定', '設定する', 'Set up');
+  String get tapToRecord => _t('點擊記錄上下班', 'タップして出退勤を記録', 'Tap to record');
+  String get clockInAt => _t('上班時間', '出勤時刻', 'Clocked in at');
+  String get punchIn => _t('上班', '出勤', 'Clock in');
+  String get punchOut => _t('下班', '退勤', 'Clock out');
+  String get manualRecord => _t('手動輸入時間', '時刻を手入力', 'Enter times manually');
+  String get kioskTitle => _t('門店打卡', '店舗打刻', 'Store clock');
+  String get kioskPickName => _t('請點選自己的名字', '自分の名前をタップ', 'Tap your name');
+  String get workingSince => _t('上班中', '勤務中', 'Working since');
+  String get notClockedIn => _t('未上班', '未出勤', 'Not clocked in');
+  String get recordHoursSubtitle => _t('選員工，填上下班時間', '従業員を選び時刻を入力', 'Pick staff, enter times');
+  String get kioskSubtitle => _t('員工自己打上下班', '従業員が出退勤を打刻', 'Staff clock in/out');
 }
