@@ -1,5 +1,5 @@
-"CFBundleDisplayName" = "EasySalary";
-"CFBundleName" = "EasySalary";
+"CFBundleDisplayName" = "EasySalary Boss";
+"CFBundleName" = "EasySalary Boss";
 "NSLocationWhenInUseUsageDescription" = "Digunakan untuk menyimpan lokasi saat absen masuk atau keluar.";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "Digunakan untuk menyimpan lokasi saat absen masuk atau keluar. Akses lokasi hanya diperlukan saat Anda menggunakan aplikasi.";
 "NSUserNotificationUsageDescription" = "Digunakan untuk pengingat kerja.";

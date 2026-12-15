@@ -1,5 +1,5 @@
-"CFBundleDisplayName" = "EasySalary";
-"CFBundleName" = "EasySalary";
+"CFBundleDisplayName" = "EasySalary 事業主版";
+"CFBundleName" = "EasySalary 事業主版";
 "NSLocationWhenInUseUsageDescription" = "出退勤記録時に位置情報を保存するために使用します。";
 "NSLocationAlwaysAndWhenInUseUsageDescription" = "出退勤記録時に位置情報を保存するために使用します。（アプリ使用中のみ位置情報の許可が必要です。）";
 "NSUserNotificationUsageDescription" = "勤務リマインダーに使用します。";
