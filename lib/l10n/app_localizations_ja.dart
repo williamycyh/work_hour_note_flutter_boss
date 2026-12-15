@@ -12,12 +12,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appTitle => 'EasySalary 事業主版';
 
   @override
-  String get tabHome => 'ホーム';
-
-  @override
-  String get tabClockIn => '打刻';
-
-  @override
   String get tabMine => 'マイページ';
 
   @override
@@ -43,9 +37,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get actionExport => 'データ出力';
-
-  @override
-  String get actionBackup => 'データバックアップ';
 
   @override
   String get actionStatistics => '給与統計';
@@ -78,22 +69,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get btnConfirm => '確定';
 
   @override
-  String get btnStart => 'スタート';
-
-  @override
   String get splashTagline => 'かんたん勤務記録、給与を自動計算';
-
-  @override
-  String get splashAgreeText => '「スタート」をタップすることで、以下に同意したものとみなされます：';
 
   @override
   String get loginAgreePrefix => '登録またはログインすることで、当アプリの';
 
   @override
   String get loginAgreeAnd => 'および';
-
-  @override
-  String get splashPrivacyPolicy => 'プライバシーポリシー';
 
   @override
   String get labelJobFilter => '仕事フィルター：';
@@ -114,9 +96,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get msgBackupStarted => 'バックアップ中...';
 
   @override
-  String get msgBackupCompleted => 'バックアップが完了しました';
-
-  @override
   String msgBackupFailed(Object error) {
     return 'バックアップに失敗しました: $error';
   }
@@ -130,59 +109,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get msgBackupNothingPending => '同期が必要なデータはありません';
 
   @override
-  String get labelLocating => '位置情報を取得中...';
-
-  @override
-  String get labelLocationUnknownPermission => '位置情報の許可が必要です';
-
-  @override
-  String get labelLocationUnknown => '位置情報不明';
-
-  @override
-  String get msgClockInSuccess => '出勤打刻が完了しました';
-
-  @override
-  String get msgClockInBeforeClockOut => '出勤記録がありません。先に出勤打刻をしてください';
-
-  @override
-  String get msgClockOutSuccess => '退勤打刻が完了しました。お疲れ様でした！';
-
-  @override
-  String get msgUpdateClockInFailed => '退勤打刻済みのため、出勤時刻は変更できません';
-
-  @override
-  String get msgUpdateClockInSuccess => '出勤時刻を変更しました';
-
-  @override
-  String get msgUpdateClockOutSuccess => '退勤時刻を変更しました';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return '退勤完了。勤務：$hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return '更新しました。勤務：$hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => '出勤記録がないため、勤務時間を計算できません';
-
-  @override
-  String get msgUndoClockOutNoMatch =>
-      '対応する打刻記録が見つかりません。退勤状態は解除しました。カレンダーで確認・削除してください';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job：勤務時間 $hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => '先に勤務先を追加してください';
-
-  @override
-  String get msgPleaseSetHourlyBase => '先に時給を設定してください';
 
   @override
   String get msgPleaseSetSalary => '先に基本給を設定してください';
@@ -193,88 +120,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get labelPleaseSelectJob => '勤務先を選択してください';
-
-  @override
-  String get labelPleaseSetCompanyName => '先に会社名を入力してください';
-
-  @override
-  String get labelJobDefault => '未設定';
-
-  @override
-  String get btnUpdateClock => '時刻を変更';
-
-  @override
-  String get labelNotClocked => '未打刻';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time 打刻済み';
-  }
-
-  @override
-  String get btnClockIn => '出勤打刻';
-
-  @override
-  String get btnClockOut => '退勤打刻';
-
-  @override
-  String get btnClocked => '打刻済み';
-
-  @override
-  String get incompletePunchBannerTitle => '未完了の打刻';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time 出勤済み、退勤未打刻';
-  }
-
-  @override
-  String get btnMakeUpClockOut => '退勤を記録';
-
-  @override
-  String get btnClockOutNow => '今すぐ退勤';
-
-  @override
-  String get btnDismissIncompletePunch => '破棄';
-
-  @override
-  String get dialogDismissIncompleteTitle => 'この打刻を破棄しますか？';
-
-  @override
-  String get dialogDismissIncompleteContent => 'その日の出勤記録が削除され、工数に含まれません。';
-
-  @override
-  String get notificationIncompletePunchTitle => '未完了の打刻があります';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time 出勤済み — 退勤を記録してください';
-  }
-
-  @override
-  String get labelLoginClick => 'タップしてログイン';
-
-  @override
-  String get labelGuestMode => 'ゲストモード';
-
-  @override
   String get labelClickAvatarLogin => 'ログインするとデータを同期できます';
 
   @override
   String get labelDataEncryptionOn => 'データは暗号化されて保護されています';
 
   @override
-  String get labelUser => '名前';
-
-  @override
   String get labelNotLoggedIn => '未ログイン';
-
-  @override
-  String get labelClockIn => '出勤';
-
-  @override
-  String get labelClockOut => '退勤';
 
   @override
   String get notificationClockInTitle => 'おはようございます！出勤打刻はお済みですか？';
@@ -364,9 +216,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get btnLoginImmediately => '今すぐログイン';
 
   @override
-  String get menuVipStatus => 'プレミアムプラン状態';
-
-  @override
   String get labelActivated => '利用中';
 
   @override
@@ -408,9 +257,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proLinkPrivacy => 'プライバシーポリシー';
-
-  @override
-  String get proFeatureAi => 'AIアシスタントの1日あたり利用回数を拡大';
 
   @override
   String get proFeatureBackup => 'データをクラウドへ自動バックアップ';
@@ -502,9 +348,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exportFormatPdf => 'PDF レポート';
 
   @override
-  String get exportPdfTitle => '勤怠レポート';
-
-  @override
   String get menuAutoBackup => '自動バックアップ';
 
   @override
@@ -552,17 +395,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get msgLoginRequiredBackupNow => 'バックアップを行うにはログインしてください';
-
-  @override
-  String menuInvite(Object count) {
-    return '友達を招待 ($count 名の招待に成功)';
-  }
-
-  @override
-  String get menuInviteSubtitle => '友達が登録すると、双方にVIP期間をプレゼント';
-
-  @override
-  String get menuInputInviteCode => '招待コードを入力';
 
   @override
   String get menuSettings => '設定';
@@ -655,11 +487,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get export_button_share => '共有';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'デバイスID: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '始業 5 分前';
@@ -829,15 +656,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dialogSetAttendanceDayDesc => '給与期間は毎月この日から起算します';
 
   @override
-  String get hintInputAttendanceDay => '日付を入力（1〜28、または末日）';
-
-  @override
-  String get suffixDay => '日';
-
-  @override
-  String get dialogSetWorkDaysTitle => '所定労働日の設定';
-
-  @override
   String get sectionCurrentWorkSystem => '現在の勤怠モード';
 
   @override
@@ -847,18 +665,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingSalarySettings => '基本給・割増率';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return '基本給: $salary円/月';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => '単価/h';
-
-  @override
   String get settingAttendanceCycle => '締め期間';
-
-  @override
-  String get payPeriodSettingsTitle => '締め期間';
 
   @override
   String get payPeriodSettingsPageTitle => '締め期間の設定';
@@ -916,18 +723,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => '残業代の締め期間';
-
-  @override
-  String get overtimePayPeriodSplitDesc => '残業代は給与の締め期間とは別の期間で集計できます';
-
-  @override
   String get overtimePayPeriodStartDesc => '毎月の開始日';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return '残業代期間：$range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -947,22 +743,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overtimePayPeriodModeCustom => 'カスタム（毎月の開始日を指定）';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return '給与期間：$range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return '残業代期間：$range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '毎月 $startDay 日 〜 翌月 $endDay 日';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => '毎月 1 日 〜 月末';
 
   @override
   String get labelAttendanceCyclePickerDefault => '毎月 1 日〜月末';
@@ -971,9 +754,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return '毎月 $startDay 日〜翌月 $endDay 日';
   }
-
-  @override
-  String get settingMonthlyStandardHours => '月間所定労働時間';
 
   @override
   String get settingWorkDays => '勤務日・休日設定';
@@ -1060,91 +840,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelHourlySalary => '基本時給';
 
   @override
-  String get labelDeduction => '控除(差し引き)';
-
-  @override
-  String get sectionOvertimeSettings => '割増賃金（残業代）計算';
-
-  @override
-  String get labelOvertimeMultiplier => '割増倍率：';
-
-  @override
   String get dialogConfirmSaveTitle => '保存の確認';
 
   @override
   String get btnSave => '保存';
 
   @override
-  String get btnSaveChanges => '変更を保存';
-
-  @override
   String get msgSaveSuccess => '保存しました';
-
-  @override
-  String get overtimeNormal => '時間外労働(法定外)';
-
-  @override
-  String get overtimeWeekend => '法定休日労働';
-
-  @override
-  String get overtimeHoliday => '所定休日労働';
-
-  @override
-  String get actionAdd => '追加';
-
-  @override
-  String get titleHourlyWage => '時給単価';
-
-  @override
-  String get hintInputName => '名称を入力してください';
-
-  @override
-  String get hintInputRate => '金額を入力してください';
-
-  @override
-  String get overtimeNight => '深夜労働(22-5時)';
-
-  @override
-  String get overtimeOther => 'その他割増';
-
-  @override
-  String get labelNormal => '平日';
-
-  @override
-  String get labelWeekend => '法定休日';
-
-  @override
-  String get labelHoliday => '所定休日';
 
   @override
   String get labelWeekday => '平日';
 
   @override
-  String get labelRestDay => '所定休日';
-
-  @override
-  String get labelHolidayDay => '法定休日';
-
-  @override
-  String get labelStatutoryHoliday => '法定休日';
-
-  @override
   String get labelWorkDayType => '休日区分';
-
-  @override
-  String get labelNight => '深夜';
-
-  @override
-  String get labelOther => 'その他';
 
   @override
   String get suffixMultiplier => '倍';
 
   @override
   String get currencySymbol => '¥';
-
-  @override
-  String get suffixHourlyRate => '円/時間';
 
   @override
   String get tabOvertimeStats => '残業分析';
@@ -1165,9 +879,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelOvertimeDurationDist => '残業時間のグラフ';
 
   @override
-  String get labelSummary => 'サマリー';
-
-  @override
   String get labelOvertimeOverview => '残業状況一覧';
 
   @override
@@ -1178,9 +889,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get labelNoOvertimeData => '対象期間の残業データはありません';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => '残業代手当の内訳';
 
   @override
   String get labelNoData => 'データなし';
@@ -1246,14 +954,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelHourlyWorkIncome => '時給計算';
 
   @override
-  String get btnDeletePermanent => '完全に削除';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return '編集 - $name';
-  }
-
-  @override
   String get labelItemName => '項目名';
 
   @override
@@ -1262,11 +962,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String dialogAddTitle(Object title) {
     return '$titleの追加';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return '$titleのカスタム追加';
   }
 
   @override
@@ -1388,29 +1083,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelDurationWork => '実働時間';
 
   @override
-  String get labelDurationComprehensive => '総労働時間';
-
-  @override
-  String get labelHourlyMultiplier => '割増倍率';
-
-  @override
-  String get btnConfirmOvertime => '残業を確定';
-
-  @override
-  String get btnConfirmHourly => '勤務を確定';
-
-  @override
-  String get btnConfirmComprehensive => '工時を確定';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return '$labelのカスタム設定';
-  }
-
-  @override
-  String get hintMultiplier => '例: 1.25, 1.35, 1.5...';
-
-  @override
   String get labelStartTime => '開始時刻';
 
   @override
@@ -1432,24 +1104,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelClickToEdit => 'タップして編集';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return '時給単価: $value';
-  }
-
-  @override
   String get hintRemark => 'メモを入力してください';
 
   @override
   String get labelDateColon => '日付：';
-
-  @override
-  String get labelSettlementMultiplierColon => '計算倍率：';
-
-  @override
-  String get msgConfirmSave => '上記の内容で保存してもよろしいですか？';
-
-  @override
-  String get titleConfirmModify => '変更の確認';
 
   @override
   String get labelOvertimeMultiplierSimple => '割増率';
@@ -1459,22 +1117,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get suffixMinute => '分';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => '勤怠モードの切り替え';
-
-  @override
-  String get dialogSwitchSystemTitle => '勤怠モードの切り替え';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return '「$title」モードに切り替えますか？切り替えると残業・給与の計算ロジックが変更されます。';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return 'モードを切り替えました：$title';
-  }
 
   @override
   String get labelSelected => '選択中';
@@ -1663,9 +1305,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get msgConfirmSaveDeduction => '現在の控除設定を保存しますか？';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return '控除項目「$name」を削除しますか？削除すると一覧に表示されなくなります。';
   }
@@ -1737,27 +1376,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get labelDeductionAmount => '控除金額';
-
-  @override
-  String get suffixYuan => '円';
-
-  @override
-  String get dialogTitleAddCustomItem => '項目のカスタム追加';
-
-  @override
-  String get hintEnterItemName => '項目名を入力してください';
-
-  @override
   String get hintEnterAmount => '金額を入力してください';
-
-  @override
-  String get appBarTitleDeductionItems => '控除・差し引き項目';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return '金額: ￥$amount';
-  }
 
   @override
   String get btnAddCustomItem => 'カスタム項目を追加';
@@ -1826,12 +1445,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortWeekdaySat => '土';
 
   @override
-  String get titleSelectWorkSystem => '給与・勤怠モード設定';
-
-  @override
-  String get settingsWorkHourMode => '勤怠モード';
-
-  @override
   String get settingsSalaryRelated => '勤務と給与';
 
   @override
@@ -1848,33 +1461,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get menuCountry => '国・地域';
-
-  @override
-  String get areaTaiwan => '台湾';
-
-  @override
-  String get areaJapan => '日本';
-
-  @override
-  String get areaKorea => '韓国';
-
-  @override
-  String get areaHongkong => '香港';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '简体中文';
-
-  @override
-  String get languageZhHant => '繁體中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => '言語';
@@ -2005,9 +1591,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelIncomeDetail => '給与明細';
 
   @override
-  String get btnReset => 'リセット';
-
-  @override
   String get hintClickToSelect => '選択してください';
 
   @override
@@ -2070,28 +1653,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get allowanceHoursTotal => '労働時間';
 
   @override
-  String get allowanceHoursCustom => 'カスタム';
-
-  @override
-  String get allowanceHoursTitle => '時間数';
-
-  @override
   String get allowanceHintHours => '時間を入力';
 
   @override
   String get allowanceUnitHour => '時間';
 
   @override
-  String get allowanceMsgInputValidHours => '有効な時間を入力してください';
-
-  @override
   String get allowanceConditionTitle => '支給条件';
 
   @override
   String get allowanceConditionNone => '条件なし（常に支給）';
-
-  @override
-  String get allowanceConditionEnabled => '条件を満たしたときのみ支給';
 
   @override
   String get allowanceConditionMonthlyEnabled => '出勤日数が足りるときのみ支給';
@@ -2122,9 +1693,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get allowanceConditionThreshold => '1日あたり少なくとも';
-
-  @override
-  String get allowanceConditionDailyThreshold => '1日あたりの条件';
 
   @override
   String get allowanceConditionMinDays => '出勤';
@@ -2234,25 +1802,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get overtimeTypeShort => '残業';
 
   @override
-  String get attendanceTitle => '打刻・勤怠ルール設定';
-
-  @override
-  String get attendanceAutoCalc => '退勤時の労働時間自動計算';
-
-  @override
-  String get attendanceRest4to8 => '実働4時間〜8時間未満';
-
-  @override
-  String get attendanceRestOver8 => '実働8時間超え';
-
-  @override
   String get attendanceRestNoDeduct => '自動控除なし';
-
-  @override
-  String get attendanceRestDeduct30 => '30分控除';
-
-  @override
-  String get attendanceRestDeduct1h => '1時間控除';
 
   @override
   String get breakDeductionTitle => '休憩ルール';
@@ -2297,16 +1847,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '出退勤の時刻に通知します。「シフト別打刻リマインダー」とは独立し、同時にオンにできます。';
 
   @override
-  String get workScheduleNotSet => '未設定';
-
-  @override
   String get workScheduleOvertimeSection => '残業計算';
-
-  @override
-  String get workScheduleSummaryReminderOn => 'リマインダーON';
-
-  @override
-  String get workScheduleSummaryReminderOff => 'リマインダーOFF';
 
   @override
   String get workScheduleOvertimeByEndTime => '退勤時刻から残業を自動計算';
@@ -2316,189 +1857,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'オンにすると、実際の退勤が上で設定した退勤時刻を超えた分を自動で残業として計算します。';
 
   @override
-  String get attendanceWorkScheduleEntry => '固定の出退勤時刻とリマインダー';
-
-  @override
-  String get workScheduleNormalEndTime => '通常退勤時刻';
-
-  @override
-  String get workScheduleNormalEndTimeHint => '残業の起算点（例：17:00）';
-
-  @override
-  String get workScheduleClockInOptional => '任意。記録の事前入力に使用';
-
-  @override
-  String get workScheduleDailyTimesHint =>
-      '実際の出退勤時刻は記録ダイアログまたは打刻で入力してください。このページでは設定しません。';
-
-  @override
-  String get workScheduleSummaryOff => '総労働時間で計算';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return '$time 以降を残業';
-  }
-
-  @override
   String get attendanceClockInReminder => '出勤打刻リマインダー';
 
   @override
   String get attendanceClockOutReminder => '退勤打刻リマインダー';
-
-  @override
-  String get attendanceFixedReminderSection => '固定出退勤の打刻リマインダー';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      '毎日同じ出退勤時間向け。「シフト別打刻リマインダー」とは独立し、同時にオンにできます。';
-
-  @override
-  String get attendanceShiftReminderSection => 'シフト別打刻リマインダー';
-
-  @override
-  String get attendanceShiftReminderHint => '交代勤務向け。シフトごとに曜日と時刻を個別設定できます。';
-
-  @override
-  String get attendanceHoursCalcSection => '勤務時間の計算';
-
-  @override
-  String get attendanceShortcutSection => 'ホーム画面ショートカット';
-
-  @override
-  String get attendanceShortcutHint =>
-      '追加するとワンタップで出勤・退勤できます。表示名は状態に応じて自動更新されます。';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone では2つの方法があります：アプリアイコンの長押し、または「ショートカット」で本アプリの「出退勤打刻」をホーム画面に追加。';
-
-  @override
-  String get attendanceShortcutIosSectionHint =>
-      'iPhone では2つの方法があります。どちらか一方、または両方を使えます。';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      'この iOS バージョンでは、アプリアイコンの長押し打刻のみ利用できます。';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => 'アプリアイコンを長押し';
-
-  @override
-  String get attendanceShortcutIosMethod1Title => '方法1：アプリアイコンを長押し';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return '有効化後、ホーム画面の $appName を長押しし、「出勤打刻／退勤打刻」をタップします。';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title => '方法2：「ショートカット」→ ホーム画面に追加';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '「ショートカット」アプリに $appName の「出退勤打刻」が自動表示されます。長押し →「ホーム画面に追加」で、タップ出勤／退勤できます。';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction => '長押し打刻を有効にする';
-
-  @override
-  String get attendanceShortcutIosCreateHome => '「ショートカット」を開いて追加';
-
-  @override
-  String get attendanceShortcutIosGuideTitle => 'ホーム画面に追加（タップ打刻）';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1.「ショートカット」で本アプリの「出退勤打刻」を見つける（打刻用アイコンが表示されます）\n2. 長押し →「ホーム画面に追加」\n3. 名前が「出退勤打刻」であることを確認して追加\n\nホーム画面がアプリアイコンのままの場合：下で打刻アイコンを写真に保存し、追加時にアイコンをタップしてその写真を選んでください。';
-
-  @override
-  String get attendanceShortcutIosCopyLink => '打刻リンクをコピー';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => '「ショートカット」を開く';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed =>
-      '「ショートカット」を開けませんでした。手動で開いてください。';
-
-  @override
-  String get attendanceShortcutIosShareIcon => '打刻アイコンを保存';
-
-  @override
-  String get attendanceShortcutIosIconShared => '共有シートから写真に保存してください';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed => '打刻アイコンを保存できませんでした';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => '打刻リンクをコピーしました';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      '長押し打刻を有効にしました。ホーム画面のアプリアイコンを長押しして使ってください。';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => '長押し打刻：オン';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => '長押し打刻：オフ';
-
-  @override
-  String get attendanceShortcutCreate => 'ショートカットを追加';
-
-  @override
-  String get attendanceShortcutUpdateLabel => '表示名を更新';
-
-  @override
-  String get attendanceShortcutPinned => 'ショートカットを追加済み';
-
-  @override
-  String get attendanceShortcutNotPinned => 'まだ追加されていません';
-
-  @override
-  String get attendanceShortcutNotSupported => 'この端末では非対応です';
-
-  @override
-  String get attendanceShortcutPinRequested => 'システムダイアログで追加を確認してください';
-
-  @override
-  String get attendanceShortcutPinFailed => 'ショートカットを追加できませんでした';
-
-  @override
-  String get attendanceShortcutCreated => 'ショートカットを追加しました';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return '表示：$action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => '表示名を更新しました';
-
-  @override
-  String get shortcutLabelClockToggle => '出退勤打刻';
-
-  @override
-  String get shortcutLabelClockIn => '出勤打刻';
-
-  @override
-  String get shortcutLabelClockOut => '退勤打刻';
-
-  @override
-  String get shortcutLongLabelClockIn => 'タップして出勤打刻';
-
-  @override
-  String get shortcutLongLabelClockOut => 'タップして退勤打刻';
-
-  @override
-  String get shortcutLabelDoneToday => '本日完了';
-
-  @override
-  String get shortcutLongLabelDoneToday => '本日の出退勤は完了';
-
-  @override
-  String get msgShortcutAlreadyDoneToday => '本日の出勤・退勤は完了しています';
 
   @override
   String get shiftReminderSettingsTitle => 'シフト別打刻リマインダー設定';
@@ -2530,9 +1892,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get attendanceWorkHoursReminder => '記録リマインダー';
-
-  @override
-  String get settingsAttendanceClockReminder => '出退勤打刻リマインダー';
 
   @override
   String get attendanceWorkHoursReminderTime => 'リマインダー時刻';
@@ -2600,12 +1959,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get msgInputValidLeaveDuration => '正しい休暇時間を入力してください';
-
-  @override
-  String get msgInputValidOvertimeWage => '正確な残業手当の金額を入力してください';
-
-  @override
-  String get msgInputWorkDuration => '就業時間(実働)を入力してください';
 
   @override
   String get labelLeaveType => '休暇・欠勤の種類';
@@ -2692,16 +2045,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hintInputAmount => '金額を入力してください';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return '自動計算に失敗しました ($error)';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return '実働時間 $hours';
-  }
 
   @override
   String get suffixHours => '時間';
@@ -2896,9 +2239,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labelMonthlyStandardHours => '月間所定労働時間';
 
   @override
-  String get hintMonthlyStandardHours => '当月の累計労働時間がこの値を超えた分を残業（時間外労働）として計算';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return 'デフォルト：$workDays 営業日 × 8 時間（土日・祝日を除く）';
   }
@@ -2906,57 +2246,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get hintMonthlyStandardHoursGrid =>
       '月をタップして、その月の所定労働時間を設定できます。未設定の月は営業日（土日・祝日を除く）× 8 時間で自動計算されます。';
-
-  @override
-  String get onboardingSelectTitle => '給与形態を選択してください';
-
-  @override
-  String get onboardingSkipSetup => '後で設定する';
-
-  @override
-  String get onboardingOptionTitle0 => '月給制（固定勤務）';
-
-  @override
-  String get onboardingOptionDesc0 => '土日休みなど、毎日決まった時間で働く方';
-
-  @override
-  String get onboardingOptionTitle1 => '月給制（シフト・変形勤務）';
-
-  @override
-  String get onboardingOptionDesc1 => '日によって勤務時間が変わる方';
-
-  @override
-  String get onboardingOptionTitle2 => '時給・日給';
-
-  @override
-  String get onboardingOptionDesc2 => '時給または日給で働く方。日々の収入を把握したい';
-
-  @override
-  String get onboardingOptionTitle3 => 'フレックスタイム制';
-
-  @override
-  String get onboardingOptionDesc3 => '毎日の残業ではなく、月ごとの総労働時間で管理する方';
-
-  @override
-  String get onboarding2Title => '主にどの項目を記録したいですか？';
-
-  @override
-  String get onboarding2OptionTitle0 => '残業時間だけ記録';
-
-  @override
-  String get onboarding2OptionDesc0 => '打刻不要。残業代を自動計算';
-
-  @override
-  String get onboarding2OptionTitle1 => '出退勤を記録';
-
-  @override
-  String get onboarding2OptionDesc1 => '出退勤を入力。勤務時間と残業を自動計算';
-
-  @override
-  String get onboarding2OptionTitle2 => '勤務時間を記録';
-
-  @override
-  String get onboarding2OptionDesc2 => '時刻入力不要。1日の総時間をシンプルに入力';
 
   @override
   String get labelFormulaShort => 'ロジック：';
@@ -3094,9 +2383,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get labelMonthlyQuotaExcess => '所定超過';
-
-  @override
-  String get hintThresholdQuotaExcess => '実労働時間から所定労働時間を引いた値です。';
 
   @override
   String get labelThresholdPremiumBreakdown => '割増賃金内訳';
@@ -3401,9 +2687,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scheduleHolidaySkipNote => '祝日。この日は休み、以降のシフトは繰り下がる';
 
   @override
-  String get scheduleEditDay => 'この日を変更';
-
-  @override
   String get scheduleFollowRule => 'ルールに戻す';
 
   @override
@@ -3411,12 +2694,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scheduleClearDay => 'この日を解除';
-
-  @override
-  String get scheduleThisDayEmpty => 'シフトなし';
-
-  @override
-  String get scheduleThisDayRest => '休み';
 
   @override
   String get scheduleSave => '保存';

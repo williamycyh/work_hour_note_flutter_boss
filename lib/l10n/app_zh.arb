@@ -3,8 +3,6 @@
     "@appTitle": {
         "description": "The title of the application"
     },
-    "tabHome": "首页",
-    "tabClockIn": "打卡",
     "tabMine": "我的",
     "btnAddOvertime": "加班",
     "btnAddRecord": "记工时",
@@ -14,7 +12,6 @@
     "labelWorkIncome": "预计收入",
     "actionCalendar": "日历",
     "actionExport": "导出",
-    "actionBackup": "备份数据",
     "actionStatistics": "统计",
     "sectionTodayRecords": "今日记录",
     "emptyTodayRecords": "今日暂无记录，点击添加。",
@@ -25,19 +22,15 @@
     "btnCancel": "取消",
     "btnDelete": "删除",
     "btnConfirm": "确认",
-    "btnStart": "开始",
     "splashTagline": "简单记工时，精准算薪水",
-    "splashAgreeText": "点击「开始」即代表您同意",
     "loginAgreePrefix": "注册或登录即表示您同意本程序的",
     "loginAgreeAnd": "与",
-    "splashPrivacyPolicy": "隐私政策",
     "labelJobFilter": "工作筛选：",
     "labelAllJobs": "全部工作",
     "labelSelectColor": "选择颜色",
     "labelRecordColorHint": "选择一个颜色用于标记此记录，会同步体现在日历中。",
     "btnLogin": "去登录",
     "msgBackupStarted": "开始备份...",
-    "msgBackupCompleted": "备份完成",
     "msgBackupFailed": "备份失败: {error}",
     "@msgBackupFailed": {
         "placeholders": {
@@ -51,38 +44,7 @@
         }
     },
     "msgBackupNothingPending": "没有需要备份的",
-    "labelLocating": "定位中...",
-    "labelLocationUnknownPermission": "未知(无权限)",
-    "labelLocationUnknown": "未知",
-    "msgClockInSuccess": "上班打卡成功",
-    "msgClockInBeforeClockOut": "请先完成上班打卡",
-    "msgClockOutSuccess": "下班打卡成功",
-    "msgUpdateClockInFailed": "下班打卡后无法更新上班打卡时间",
-    "msgUpdateClockInSuccess": "上班打卡时间已更新",
-    "msgUpdateClockOutSuccess": "下班打卡时间已更新",
-    "msgClockOutSuccessWithHours": "下班成功，工时：{hours}",
-    "@msgClockOutSuccessWithHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
-    "msgUpdateClockOutSuccessWithHours": "已更新，工时：{hours}",
-    "@msgUpdateClockOutSuccessWithHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
-    "msgPleaseClockInFirst": "请先进行上班打卡",
-    "msgUndoClockOutNoMatch": "未找到对应打卡记录，下班状态已清除，请到日历中核对或删除记录",
-    "msgJobWorkHours": "{job}工作{hours}",
-    "@msgJobWorkHours": {
-        "placeholders": {
-            "job": {},
-            "hours": {}
-        }
-    },
     "msgPleaseAddJobFirst": "请先添加工作项目",
-    "msgPleaseSetHourlyBase": "请先设置时薪基础",
     "msgPleaseSetSalary": "请先设置薪资",
     "msgSaveFailed": "保存失败：{error}",
     "@msgSaveFailed": {
@@ -90,57 +52,9 @@
             "error": {}
         }
     },
-    "labelPleaseSelectJob": "请选择工作",
-    "labelPleaseSetCompanyName": "请先设置公司名称",
-    "labelJobDefault": "工作",
-    "btnUpdateClock": "更新打卡",
-    "labelNotClocked": "未打卡",
-    "msgClockedAt": "{time}已打卡",
-    "@msgClockedAt": {
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "btnClockIn": "上班打卡",
-    "btnClockOut": "下班打卡",
-    "btnClocked": "已打卡",
-    "incompletePunchBannerTitle": "未完成打卡",
-    "incompletePunchBannerMessage": "{date} {time} 已上班，尚未下班",
-    "@incompletePunchBannerMessage": {
-        "placeholders": {
-            "date": {
-                "type": "String"
-            },
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "btnMakeUpClockOut": "补打下班",
-    "btnClockOutNow": "立即下班",
-    "btnDismissIncompletePunch": "放弃",
-    "dialogDismissIncompleteTitle": "放弃此次打卡？",
-    "dialogDismissIncompleteContent": "将清除该日的上班打卡记录，且不会记入工时。",
-    "notificationIncompletePunchTitle": "尚有未完成打卡",
-    "notificationIncompletePunchBody": "{date} {time} 已上班，请补打下班",
-    "@notificationIncompletePunchBody": {
-        "placeholders": {
-            "date": {
-                "type": "String"
-            },
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "labelLoginClick": "点击登录",
-    "labelGuestMode": "游客模式",
     "labelClickAvatarLogin": "登录账户以同步数据",
     "labelDataEncryptionOn": "数据加密保护已开启",
-    "labelUser": "用户",
     "labelNotLoggedIn": "未登录",
-    "labelClockIn": "上班",
-    "labelClockOut": "下班",
     "notificationClockInTitle": "早安！记得打卡上班喔",
     "notificationClockInBody": "开启活力的一天，别忘了打卡纪录出勤！",
     "notificationClockOutTitle": "辛苦了！下班记得打卡",
@@ -191,7 +105,6 @@
     "msgInviteCodeFailed": "兑换失败，请检查邀请码或是否已兑换",
     "btnLogout": "退出登录",
     "btnLoginImmediately": "立即登录",
-    "menuVipStatus": "专业版状态",
     "labelActivated": "已开通",
     "labelNotActivated": "未开通",
     "menuPro": "{appName}专业版",
@@ -232,7 +145,6 @@
     },
     "proLinkTerms": "服务条款",
     "proLinkPrivacy": "隐私政策",
-    "proFeatureAi": "AI 助理每日可用次数更多",
     "proFeatureBackup": "自动备份数据到云端",
     "proFeatureRestore": "从云端恢复数据",
     "proFeatureExport": "导出工时与薪资报表",
@@ -275,7 +187,6 @@
     "proBadgeLabel": "专业版",
     "exportFormatCsv": "CSV",
     "exportFormatPdf": "PDF 报表",
-    "exportPdfTitle": "工时报表",
     "menuAutoBackup": "自动备份",
     "msgLoginRequiredBackup": "请先登录账号",
     "menuBackupNow": "立即备份",
@@ -305,14 +216,6 @@
     },
     "btnSyncNow": "立即同步",
     "msgLoginRequiredBackupNow": "请先登录账号以备份数据",
-    "menuInvite": "邀请好友 (已邀请 {count} 人)",
-    "@menuInvite": {
-        "placeholders": {
-            "count": {}
-        }
-    },
-    "menuInviteSubtitle": "邀请新用户注册，双方均可获得VIP时长",
-    "menuInputInviteCode": "输入邀请码",
     "menuSettings": "设置",
     "menuAbout": "关于应用",
     "menuShareApp": "分享 App",
@@ -352,12 +255,6 @@
     "export_history_next_cycle": "下一周期",
     "export_history_title": "导出历史",
     "export_button_share": "分享",
-    "labelDeviceId": "Device ID: {deviceId}",
-    "@labelDeviceId": {
-        "placeholders": {
-            "deviceId": {}
-        }
-    },
     "reminderBefore5Min": "上班前5分钟",
     "reminderBefore10Min": "上班前10分钟",
     "reminderBefore15Min": "上班前15分钟",
@@ -418,21 +315,10 @@
     "suffixHourlySalary": "元/小时",
     "dialogSetAttendanceDayTitle": "设置计薪起始日",
     "dialogSetAttendanceDayDesc": "薪水周期从每月该日起算",
-    "hintInputAttendanceDay": "请输入日期 (1-31)",
-    "suffixDay": "号",
-    "dialogSetWorkDaysTitle": "设置工作日",
     "sectionCurrentWorkSystem": "当前工时制度",
     "sectionRelatedSettings": "相关设置",
     "settingSalarySettings": "工资设置",
-    "labelBaseSalary": "底薪：{salary}元/月",
-    "@labelBaseSalary": {
-        "placeholders": {
-            "salary": {}
-        }
-    },
-    "labelOvertimeHourlySalary": "加班/小时工资",
     "settingAttendanceCycle": "结算周期",
-    "payPeriodSettingsTitle": "结算周期",
     "payPeriodSettingsPageTitle": "结算周期设置",
     "payPeriodSalaryCycleTitle": "薪水计算周期",
     "payPeriodSalaryCycleDesc": "底薪、津贴、扣款与出勤天数按此周期统计",
@@ -464,15 +350,7 @@
             "range": {}
         }
     },
-    "overtimePayPeriodSplitTitle": "加班费计算周期",
-    "overtimePayPeriodSplitDesc": "加班费按独立周期统计，可与薪水周期不同",
     "overtimePayPeriodStartDesc": "每月几号起算",
-    "overtimePayPeriodPreview": "加班费周期：{range}",
-    "@overtimePayPeriodPreview": {
-        "placeholders": {
-            "range": {}
-        }
-    },
     "overtimePayPeriodStatsHint": "加班费周期：{range}",
     "@overtimePayPeriodStatsHint": {
         "placeholders": {
@@ -483,26 +361,12 @@
     "overtimePayPeriodModePrevious": "前一个周期",
     "overtimePayPeriodModeNext": "后一个周期",
     "overtimePayPeriodModeCustom": "自定义（每月指定日期起）",
-    "overtimePayPeriodPreviewSalary": "薪水周期：{range}",
-    "@overtimePayPeriodPreviewSalary": {
-        "placeholders": {
-            "range": {}
-        }
-    },
     "overtimePayPeriodPreviewOvertime": "加班费周期：{range}",
     "@overtimePayPeriodPreviewOvertime": {
         "placeholders": {
             "range": {}
         }
     },
-    "labelAttendanceCycleCustom": "{startDay}号-下月{endDay}号",
-    "@labelAttendanceCycleCustom": {
-        "placeholders": {
-            "startDay": {},
-            "endDay": {}
-        }
-    },
-    "labelAttendanceCycleDefault": "1号-月末",
     "labelAttendanceCyclePickerDefault": "每月1号～月末",
     "labelAttendanceCyclePickerOption": "每月{startDay}号～下月{endDay}号",
     "@labelAttendanceCyclePickerOption": {
@@ -511,7 +375,6 @@
             "endDay": {}
         }
     },
-    "settingMonthlyStandardHours": "月标准工时",
     "settingWorkDays": "工作日设置",
     "workSystemOvertime": "快速记加班",
     "workSystemHourly": "时薪或日薪",
@@ -539,47 +402,23 @@
     "dialogChangeJobTitle": "换工作",
     "dialogChangeJobContent": "将进入新工作设定页，请重新填写公司与薪资。保存后旧工作的打卡与履历会保留，并作为一份新的工作记入履历。",
     "labelHourlySalary": "每小时工资",
-    "labelDeduction": "Deduction",
-    "sectionOvertimeSettings": "加班工资设置",
-    "labelOvertimeMultiplier": "加班倍数：",
     "dialogConfirmSaveTitle": "确认保存",
     "btnSave": "保存",
-    "btnSaveChanges": "保存修改",
     "msgSaveSuccess": "保存成功",
-    "overtimeNormal": "平时加班",
-    "overtimeWeekend": "周末加班",
-    "overtimeHoliday": "假期加班",
-    "actionAdd": "添加",
-    "titleHourlyWage": "小时工资",
-    "hintInputName": "请输入名称",
-    "hintInputRate": "请输入金额",
-    "overtimeNight": "夜间加班",
-    "overtimeOther": "其他加班",
-    "labelNormal": "平时",
-    "labelWeekend": "周末",
-    "labelHoliday": "假期",
     "labelWeekday": "平日",
-    "labelRestDay": "休息日",
-    "labelHolidayDay": "休假日",
-    "labelStatutoryHoliday": "例假日",
     "labelWorkDayType": "工作日类型",
-    "labelNight": "夜间",
-    "labelOther": "其他",
     "suffixMultiplier": "倍",
     "currencySymbol": "¥",
-    "suffixHourlyRate": "¥/h",
     "tabOvertimeStats": "加班统计",
     "tabMonthlySalary": "薪资明细",
     "labelOvertimeIncome": "加班收入",
     "labelOvertimeDays": "已加班 (天)",
     "labelOvertimeDuration": "已加班 (小时)",
     "labelOvertimeDurationDist": "加班时长分布",
-    "labelSummary": "汇总",
     "labelOvertimeOverview": "加班总览",
     "overtimeOverviewByDayType": "按日期类型",
     "overtimeOverviewByRate": "按倍率",
     "labelNoOvertimeData": "本周期暂无加班数据",
-    "labelOvertimeIncomeAnalysis": "加班收入分析",
     "labelNoData": "暂无数据",
     "labelBasicItems": "基本项目",
     "labelBasicSalary": "基本工资",
@@ -621,23 +460,10 @@
     },
     "labelPayableAmount": "应发金额：",
     "labelHourlyWorkIncome": "工时计薪",
-    "btnDeletePermanent": "彻底删除",
-    "dialogEditTitle": "编辑 - {name}",
-    "@dialogEditTitle": {
-        "placeholders": {
-            "name": {}
-        }
-    },
     "labelItemName": "项目名称",
     "btnDeleteItem": "删除此项目",
     "dialogAddTitle": "添加{title}项",
     "@dialogAddTitle": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "btnCustomAdd": "自定义添加{title}一项",
-    "@btnCustomAdd": {
         "placeholders": {
             "title": {}
         }
@@ -685,18 +511,6 @@
     },
     "labelDurationOvertime": "加班时长",
     "labelDurationWork": "工作时长",
-    "labelDurationComprehensive": "工时时长",
-    "labelHourlyMultiplier": "时薪倍数",
-    "btnConfirmOvertime": "确认加班",
-    "btnConfirmHourly": "确认记工",
-    "btnConfirmComprehensive": "确认工时",
-    "titleCustomMultiplier": "自定义{label}",
-    "@titleCustomMultiplier": {
-        "placeholders": {
-            "label": {}
-        }
-    },
-    "hintMultiplier": "如: 1.25, 2.5...",
     "labelStartTime": "开始时间",
     "labelEndTime": "结束时间",
     "labelRemark": "备注",
@@ -704,34 +518,11 @@
     "dialogSubtitleTip": "控制是否在弹窗中显示小费输入",
     "hintEnterTip": "输入小费金额",
     "labelClickToEdit": "点击编辑",
-    "labelHourlySalaryValue": "时薪: {value}",
-    "@labelHourlySalaryValue": {
-        "placeholders": {
-            "value": {}
-        }
-    },
     "hintRemark": "请输入备注信息...",
     "labelDateColon": "日期：",
-    "labelSettlementMultiplierColon": "结算倍薪：",
-    "msgConfirmSave": "确定要保存以上信息吗？",
-    "titleConfirmModify": "确认修改",
     "labelOvertimeMultiplierSimple": "加班倍数",
     "suffixHour": "小时",
     "suffixMinute": "分钟",
-    "appBarTitleSwitchWorkSystem": "切换工时制度",
-    "dialogSwitchSystemTitle": "切换工时制度",
-    "msgSwitchSystemConfirm": "确定要切换到“{title}”制度吗？切换后部分计算方式将发生改变。",
-    "@msgSwitchSystemConfirm": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "msgSwitchSuccess": "已成功切换为：{title}",
-    "@msgSwitchSuccess": {
-        "placeholders": {
-            "title": {}
-        }
-    },
     "labelSelected": "选择",
     "separatorComma": "、",
     "shiftMorning": "早班",
@@ -838,7 +629,6 @@
             "hours": {}
         }
     },
-    "msgConfirmSaveDeduction": "确定要保存当前的扣款项配置吗？",
     "dialogDeleteContentDeductionItem": "确定要删除扣款项“{name}”吗？删除后不会再出现在列表里。",
     "@dialogDeleteContentDeductionItem": {
         "placeholders": {
@@ -896,18 +686,7 @@
             "hours": {}
         }
     },
-    "labelDeductionAmount": "扣款金额",
-    "suffixYuan": "元",
-    "dialogTitleAddCustomItem": "自定义添加项",
-    "hintEnterItemName": "请输入项目名称",
     "hintEnterAmount": "请输入金额",
-    "appBarTitleDeductionItems": "扣款项",
-    "labelAmountMoney": "金额: ¥{amount}",
-    "@labelAmountMoney": {
-        "placeholders": {
-            "amount": {}
-        }
-    },
     "btnAddCustomItem": "自定义添加一项",
     "monthJan": "一月",
     "monthFeb": "二月",
@@ -930,23 +709,12 @@
     "shortWeekdayThu": "四",
     "shortWeekdayFri": "五",
     "shortWeekdaySat": "六",
-    "titleSelectWorkSystem": "薪资与工时模式",
-    "settingsWorkHourMode": "工时模式",
     "settingsSalaryRelated": "工作与薪资",
     "labelWage": "工资",
     "labelOvertimeWage": "加班费",
     "labelTotalIncomeSimple": "总收入",
     "menuLanguage": "语言设置",
     "menuCountry": "国家/地区",
-    "areaTaiwan": "台湾",
-    "areaJapan": "日本",
-    "areaKorea": "韩国",
-    "areaHongkong": "香港",
-    "languageEn": "English",
-    "languageZh": "简体中文",
-    "languageZhHant": "繁体中文",
-    "languageJa": "日本語",
-    "languageKo": "한국어",
     "appBarTitleLanguage": "语言设置",
     "appBarTitleCountry": "国家/地区",
     "appBarTitleExport": "导出数据",
@@ -1009,7 +777,6 @@
     "dialogSelectShift": "选择排班",
     "labelIncome": "收入",
     "labelIncomeDetail": "收入明细",
-    "btnReset": "重置",
     "hintClickToSelect": "点击选择",
     "allowanceSaveSuccess": "保存成功",
     "allowanceTitleEdit": "{item}编辑",
@@ -1035,14 +802,10 @@
     "allowanceHoursOvertime": "加班时数",
     "allowanceHoursLateNight": "夜班时数",
     "allowanceHoursTotal": "工作时数",
-    "allowanceHoursCustom": "自定义",
-    "allowanceHoursTitle": "时数",
     "allowanceHintHours": "请输入时数",
     "allowanceUnitHour": "小时",
-    "allowanceMsgInputValidHours": "请输入有效时数",
     "allowanceConditionTitle": "发放条件",
     "allowanceConditionNone": "无条件，直接发放",
-    "allowanceConditionEnabled": "满足条件后发放",
     "allowanceConditionMonthlyEnabled": "出勤满一定天数才发放",
     "allowanceConditionMonthlyLeaveDeduct": "按请假假别从金额中扣除",
     "allowanceConditionMonthlyLeaveDeductHint": "同一天同一假别只扣一次，扣到 0 为止。某假别金额留空表示不扣。",
@@ -1052,7 +815,6 @@
     "allowanceConditionHourlyEnabled": "时数达标才发放",
     "allowanceConditionHoursSource": "统计时数",
     "allowanceConditionThreshold": "当天至少",
-    "allowanceConditionDailyThreshold": "每天达标",
     "allowanceConditionMinDays": "出勤满",
     "allowanceConditionMinDaysHint": "有上班记录算 1 天（不含请假）。未满则本月不发这笔。",
     "allowanceConditionDayType": "适用日类型",
@@ -1097,13 +859,7 @@
     "shiftClearDefaultTime": "清除时间",
     "shiftSetDefaultTime": "点击设定上下班时间",
     "overtimeTypeShort": "加班",
-    "attendanceTitle": "打卡设置",
-    "attendanceAutoCalc": "下班打卡自动计算工时",
-    "attendanceRest4to8": "4～8 小时休息时间",
-    "attendanceRestOver8": "超过 8 小时休息时间",
     "attendanceRestNoDeduct": "不扣除休息时间",
-    "attendanceRestDeduct30": "扣除 30 分钟",
-    "attendanceRestDeduct1h": "扣除 1 小时",
     "breakDeductionTitle": "休息规则",
     "breakDeductionCustomRules": "自订休息规则",
     "breakDeductionWorkFull": "工作满",
@@ -1117,98 +873,13 @@
     "workScheduleFixedTimesHint": "设定你日常固定的上班、下班时刻，用于打卡提醒和工时计算。",
     "workScheduleReminderSection": "打卡提醒",
     "workScheduleReminderHint": "到点提醒你打卡。与「班别打卡提醒」互不干扰，可同时开启。",
-    "workScheduleNotSet": "未设定",
     "workScheduleOvertimeSection": "加班计算",
-    "workScheduleSummaryReminderOn": "提醒已开启",
-    "workScheduleSummaryReminderOff": "提醒未开启",
     "workScheduleOvertimeByEndTime": "根据下班时间自动计算加班",
     "workScheduleOvertimeByEndTimeHint": "开启后，实际下班晚于上方设定的下班时间，超出部分将自动计为加班。",
-    "attendanceWorkScheduleEntry": "固定上下班时间与提醒",
-    "workScheduleNormalEndTime": "正常下班时间",
-    "workScheduleNormalEndTimeHint": "加班起算点，例如 17:00",
-    "workScheduleClockInOptional": "选填，可用于记工时预填",
-    "workScheduleDailyTimesHint": "每日实际上下班时间请在记工弹窗或打卡中填写，不在此页设置。",
-    "workScheduleSummaryOff": "按总工时计算",
-    "workScheduleSummaryOn": "下班后计加班（{time}）",
-    "@workScheduleSummaryOn": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
     "attendanceClockInReminder": "上班打卡提醒",
     "attendanceClockOutReminder": "下班打卡提醒",
-    "attendanceFixedReminderSection": "固定上下班打卡提醒",
-    "attendanceFixedReminderHint": "适合每天上下班时间固定的情况。与「班别打卡提醒」相互独立，可同时开启。",
-    "attendanceShiftReminderSection": "班别打卡提醒",
-    "attendanceShiftReminderHint": "适合轮班。可为每个班别单独设定星期与时间。",
-    "attendanceHoursCalcSection": "工时计算",
-    "attendanceShortcutSection": "桌面快捷打卡",
-    "attendanceShortcutHint": "添加后可从桌面一键打卡：未上班时点「上班打卡」，已上班时点「下班打卡」。名称会随状态自动更新。",
-    "attendanceShortcutIosHint": "iPhone 支持两种方式：长按 App 图标打卡；或在「快捷指令」中找到本 App 的「上下班打卡」，添加到主屏幕后点击打卡。",
-    "attendanceShortcutIosSectionHint": "iPhone 提供两种用法，可任选或同时使用。",
-    "attendanceShortcutIosSectionHintLongPressOnly": "当前系统仅支持长按 App 图标快捷打卡。",
-    "attendanceShortcutIosLongPressTitle": "长按 App 图标",
-    "attendanceShortcutIosMethod1Title": "方式一：长按 App 图标",
-    "attendanceShortcutIosMethod1Body": "启用后，长按主屏幕上的{appName}，点「上班打卡」或「下班打卡」。",
-    "@attendanceShortcutIosMethod1Body": {
-        "placeholders": {
-            "appName": {
-                "type": "String"
-            }
-        }
-    },
 
-    "attendanceShortcutIosMethod2Title": "方式二：「快捷指令」→ 添加到主屏幕",
-    "attendanceShortcutIosMethod2Body": "「快捷指令」App 中会自动出现{appName}的「上下班打卡」。长按它 →「添加到主屏幕」，之后点一下上班、再点一下下班。",
-    "@attendanceShortcutIosMethod2Body": {
-        "placeholders": {
-            "appName": {
-                "type": "String"
-            }
-        }
-    },
 
-    "attendanceShortcutIosEnableQuickAction": "启用长按打卡",
-    "attendanceShortcutIosCreateHome": "打开「快捷指令」添加",
-    "attendanceShortcutIosGuideTitle": "添加到主屏幕（点击打卡）",
-    "attendanceShortcutIosGuideSteps": "1. 打开「快捷指令」，在本 App 下找到「上下班打卡」（应显示打卡专用图标）\n2. 长按 →「添加到主屏幕」\n3. 确认名称为「上下班打卡」后添加\n\n若加入主屏幕时仍是 App 图标：点下方保存打卡图标到相册，添加时再点图标换成刚存的图。",
-    "attendanceShortcutIosCopyLink": "复制打卡链接",
-    "attendanceShortcutIosOpenShortcuts": "打开「快捷指令」",
-    "attendanceShortcutIosOpenShortcutsFailed": "无法打开「快捷指令」，请手动打开",
-    "attendanceShortcutIosShareIcon": "保存打卡图标",
-    "attendanceShortcutIosIconShared": "请在分享菜单中选择保存到相册",
-    "attendanceShortcutIosIconShareFailed": "保存打卡图标失败",
-    "attendanceShortcutIosLinkCopied": "打卡链接已复制",
-    "attendanceShortcutIosQuickActionEnabled": "已启用长按打卡，请长按主屏幕 App 图标使用",
-    "attendanceShortcutIosQuickActionOn": "长按打卡：已启用",
-    "attendanceShortcutIosQuickActionOff": "长按打卡：未启用",
-    "attendanceShortcutCreate": "添加快捷方式",
-    "attendanceShortcutUpdateLabel": "刷新快捷方式名称",
-    "attendanceShortcutPinned": "快捷方式已添加",
-    "attendanceShortcutNotPinned": "尚未添加快捷方式",
-    "attendanceShortcutNotSupported": "当前设备不支持",
-    "attendanceShortcutPinRequested": "请在系统弹窗中确认添加",
-    "attendanceShortcutPinFailed": "添加快捷方式失败",
-    "attendanceShortcutCreated": "快捷方式已添加",
-    "attendanceShortcutCurrentAction": "当前显示：{action}",
-    "@attendanceShortcutCurrentAction": {
-        "placeholders": {
-            "action": {
-                "type": "String"
-            }
-        }
-    },
-    "attendanceShortcutLabelUpdated": "快捷方式名称已更新",
-    "shortcutLabelClockToggle": "上下班打卡",
-    "shortcutLabelClockIn": "上班打卡",
-    "shortcutLabelClockOut": "下班打卡",
-    "shortcutLongLabelClockIn": "点击进行上班打卡",
-    "shortcutLongLabelClockOut": "点击进行下班打卡",
-    "shortcutLabelDoneToday": "今日已打卡",
-    "shortcutLongLabelDoneToday": "今日上下班已打卡",
-    "msgShortcutAlreadyDoneToday": "今日上下班均已打卡",
     "shiftReminderSettingsTitle": "班别打卡提醒设置",
     "shiftReminderSettingsEntry": "按班别设置打卡提醒",
     "shiftReminderSettingsHint": "与「固定上下班打卡提醒」相互独立。每个开启的班别会在所选星期的工作日，单独安排未来 14 天打卡提醒；同一天多个班别会各自提醒。",
@@ -1219,7 +890,6 @@
     "shiftReminderWeekdaySep": "、",
     "shiftReminderRestHint": "休息班别无需设置",
     "attendanceWorkHoursReminder": "工时记录提醒",
-    "settingsAttendanceClockReminder": "上下班打卡提醒",
     "attendanceWorkHoursReminderTime": "提醒时间",
     "dialogSelectWorkHoursReminderTime": "选择记工时提醒时间",
     "settingsCoinSound": "记工音效",
@@ -1242,8 +912,6 @@
     "hintCompanyName": "请输入公司名称",
     "msgSelectLeaveType": "请选择请假类型",
     "msgInputValidLeaveDuration": "请输入有效的请假时长",
-    "msgInputValidOvertimeWage": "请输入有效的加班费",
-    "msgInputWorkDuration": "请输入工作时长",
     "labelLeaveType": "请假类型",
     "labelLeaveDuration": "请假时长",
     "labelLeaveDeductionAmount": "扣减金额",
@@ -1302,18 +970,6 @@
     "hintRequiredHoursSubtitle": "※ 请输入扣除休息后的「实际工时」（通常为 8.0）",
     "labelOvertimeFee": "加班费",
     "hintInputAmount": "请输入金额",
-    "msgAutoCalcFailed": "自动计算失败：{error}",
-    "@msgAutoCalcFailed": {
-        "placeholders": {
-            "error": {}
-        }
-    },
-    "msgComprehensiveHours": "全记录{hours}",
-    "@msgComprehensiveHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
     "suffixHours": "小时",
     "formatDateMW": "{month} {weekday}",
     "@formatDateMW": {
@@ -1410,7 +1066,6 @@
     },
     "workSystemFullTitle3": "月度加班计算 ｜ 月结对账首选",
     "labelMonthlyStandardHours": "月度规定工时",
-    "hintMonthlyStandardHours": "当月累积工时超过此值后，超出部分按加班计算",
     "hintMonthlyStandardHoursAuto": "默认：{workDays} 个工作日 × 8 小时（已排除周末与法定假日）",
     "@hintMonthlyStandardHoursAuto": {
         "placeholders": {
@@ -1420,23 +1075,6 @@
         }
     },
     "hintMonthlyStandardHoursGrid": "点击月份可设置该月总规定工时。未单独设置的月份将按工作日（排除周末与法定假日）× 8 小时自动计算。",
-    "onboardingSelectTitle": "请选择您的计薪方式",
-    "onboardingSkipSetup": "稍后再设定",
-    "onboardingOptionTitle0": "月薪制（固定工时）",
-    "onboardingOptionDesc0": "每天固定上班 8 小时，周休二日",
-    "onboardingOptionTitle1": "月薪制（排班 / 变体工时）",
-    "onboardingOptionDesc1": "班表不固定，单日正常工时可能超过 8 小时",
-    "onboardingOptionTitle2": "时薪或日薪",
-    "onboardingOptionDesc2": "按小时或按天计薪，想算收入总额",
-    "onboardingOptionTitle3": "月次精算（弹性工时）",
-    "onboardingOptionDesc3": "不计算每日加班，月末汇总超过法定月上限的部分",
-    "onboarding2Title": "想记录什么？",
-    "onboarding2OptionTitle0": "我只想记录「加班时数」",
-    "onboarding2OptionDesc0": "适合不需打卡，只想快速计算额外加班费的您。",
-    "onboarding2OptionTitle1": "我想要记录「上下班时间」",
-    "onboarding2OptionDesc1": "自动计算总工时与加班。适合需要对账打卡钟的您。",
-    "onboarding2OptionTitle2": "我想要记录「每天总工时」",
-    "onboarding2OptionDesc2": "直接填写今天做了多久。适合排班制或想快速记录的您。",
     "labelFormulaShort": "公式：",
     "labelDescriptionShort": "一句话说明：",
     "msgSaveSuccessShort": "储存成功",
@@ -1514,7 +1152,6 @@
     "labelStandardHours": "规定工时",
     "labelActualHours": "实际工时",
     "labelMonthlyQuotaExcess": "超出规定",
-    "hintThresholdQuotaExcess": "实际工时减去月规定工时后的超出部分。",
     "labelThresholdPremiumBreakdown": "加给明细",
     "hintThresholdPremiumNote": "假日、深夜等加给与上方「超出规定」分开计算，同一时段不重复计。",
     "labelNoThresholdPremiumData": "本周期无加给明细",
@@ -1669,12 +1306,9 @@
     "scheduleSkipHolidays": "法定假日跳过",
     "scheduleSkipHolidaysHint": "这天不排班，后面的班顺延",
     "scheduleHolidaySkipNote": "法定假日，这天不排，后面的班顺延",
-    "scheduleEditDay": "修改这一天",
     "scheduleFollowRule": "按排班规则",
     "scheduleMarkRest": "这天休息",
     "scheduleClearDay": "取消这天",
-    "scheduleThisDayEmpty": "这天没有排班",
-    "scheduleThisDayRest": "休息",
     "scheduleSave": "保存",
     "schedulePickWeekday": "请至少选一天",
     "scheduleCycleDay": "第{day}天",

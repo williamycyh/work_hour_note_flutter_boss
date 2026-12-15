@@ -3,8 +3,6 @@
     "@appTitle": {
         "description": "The title of the application"
     },
-    "tabHome": "Home",
-    "tabClockIn": "Clock In",
     "tabMine": "ME",
     "btnAddOvertime": "Overtime",
     "btnAddRecord": "Quick Log",
@@ -14,7 +12,6 @@
     "labelWorkIncome": "Income",
     "actionCalendar": "Calendar",
     "actionExport": "Export",
-    "actionBackup": "Backup Data",
     "actionStatistics": "Statistics",
     "sectionTodayRecords": "Today's Records",
     "emptyTodayRecords": "No records for today, tap to add.",
@@ -25,19 +22,15 @@
     "btnCancel": "Cancel",
     "btnDelete": "Delete",
     "btnConfirm": "Confirm",
-    "btnStart": "Start",
     "splashTagline": "Track hours, Know your pay",
-    "splashAgreeText": "By tapping \"Start\" you agree to",
     "loginAgreePrefix": "By signing up or logging in, you agree to our",
     "loginAgreeAnd": "and",
-    "splashPrivacyPolicy": "Privacy Policy",
     "labelJobFilter": "Job filter: ",
     "labelAllJobs": "All Jobs",
     "labelSelectColor": "Select Color",
     "labelRecordColorHint": "Select a color to mark this record. It will appear in the calendar and home list.",
     "btnLogin": "Login",
     "msgBackupStarted": "Backup started...",
-    "msgBackupCompleted": "Backup completed",
     "msgBackupFailed": "Backup failed: {error}",
     "@msgBackupFailed": {
         "placeholders": {
@@ -51,38 +44,7 @@
         }
     },
     "msgBackupNothingPending": "Nothing needs backup.",
-    "labelLocating": "Locating...",
-    "labelLocationUnknownPermission": "Unknown (No Permission)",
-    "labelLocationUnknown": "Unknown",
-    "msgClockInSuccess": "Clock in successful",
-    "msgClockInBeforeClockOut": "Please clock in first",
-    "msgClockOutSuccess": "Clock out successful",
-    "msgUpdateClockInFailed": "Cannot update clock in time after clocking out",
-    "msgUpdateClockInSuccess": "Clock in time updated",
-    "msgUpdateClockOutSuccess": "Clock out time updated",
-    "msgClockOutSuccessWithHours": "Clocked out. Hours: {hours}",
-    "@msgClockOutSuccessWithHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
-    "msgUpdateClockOutSuccessWithHours": "Updated. Hours: {hours}",
-    "@msgUpdateClockOutSuccessWithHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
-    "msgPleaseClockInFirst": "Please clock in first",
-    "msgUndoClockOutNoMatch": "No matching clock record found. Clock-out status was cleared—check or delete it in Calendar",
-    "msgJobWorkHours": "{job} worked {hours}",
-    "@msgJobWorkHours": {
-        "placeholders": {
-            "job": {},
-            "hours": {}
-        }
-    },
     "msgPleaseAddJobFirst": "Please add a job first",
-    "msgPleaseSetHourlyBase": "Please set hourly base first",
     "msgPleaseSetSalary": "Please set your salary first",
     "msgSaveFailed": "Save failed: {error}",
     "@msgSaveFailed": {
@@ -90,57 +52,9 @@
             "error": {}
         }
     },
-    "labelPleaseSelectJob": "Please select job",
-    "labelPleaseSetCompanyName": "Please set company name first",
-    "labelJobDefault": "Job",
-    "btnUpdateClock": "Update clock",
-    "labelNotClocked": "Not clocked",
-    "msgClockedAt": "{time} clocked",
-    "@msgClockedAt": {
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "btnClockIn": "Clock In",
-    "btnClockOut": "Clock Out",
-    "btnClocked": "Clocked",
-    "incompletePunchBannerTitle": "Incomplete punch",
-    "incompletePunchBannerMessage": "{date} {time} clocked in, not clocked out",
-    "@incompletePunchBannerMessage": {
-        "placeholders": {
-            "date": {
-                "type": "String"
-            },
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "btnMakeUpClockOut": "Complete clock-out",
-    "btnClockOutNow": "Clock out now",
-    "btnDismissIncompletePunch": "Dismiss",
-    "dialogDismissIncompleteTitle": "Dismiss this punch?",
-    "dialogDismissIncompleteContent": "This will clear the clock-in for that day and won't count toward work hours.",
-    "notificationIncompletePunchTitle": "Incomplete punch",
-    "notificationIncompletePunchBody": "{date} {time} clocked in — please complete clock-out",
-    "@notificationIncompletePunchBody": {
-        "placeholders": {
-            "date": {
-                "type": "String"
-            },
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "labelLoginClick": "Click to Login",
-    "labelGuestMode": "Guest Mode",
     "labelClickAvatarLogin": "Sign in to sync data",
     "labelDataEncryptionOn": "Data encryption protection is on",
-    "labelUser": "User",
     "labelNotLoggedIn": "Not Logged In",
-    "labelClockIn": "Clock In",
-    "labelClockOut": "Clock Out",
     "notificationClockInTitle": "Good morning! Remember to clock in",
     "notificationClockInBody": "Ready for work? Don't forget to log your start time!",
     "notificationClockOutTitle": "Great job! Time to clock out",
@@ -191,7 +105,6 @@
     "msgInviteCodeFailed": "Redemption failed, check code or if already redeemed",
     "btnLogout": "Logout",
     "btnLoginImmediately": "Login Now",
-    "menuVipStatus": "Pro Status",
     "labelActivated": "Active",
     "labelNotActivated": "Inactive",
     "menuPro": "{appName} Pro",
@@ -232,7 +145,6 @@
     },
     "proLinkTerms": "Terms of Use",
     "proLinkPrivacy": "Privacy Policy",
-    "proFeatureAi": "Higher daily AI assistant allowance",
     "proFeatureBackup": "Automatic cloud backup",
     "proFeatureRestore": "Restore data from the cloud",
     "proFeatureExport": "Export work and pay reports",
@@ -275,7 +187,6 @@
     "proBadgeLabel": "PRO",
     "exportFormatCsv": "CSV",
     "exportFormatPdf": "PDF report",
-    "exportPdfTitle": "Work report",
     "menuAutoBackup": "Auto Backup",
     "msgLoginRequiredBackup": "Please login to backup",
     "menuBackupNow": "Backup Now",
@@ -305,14 +216,6 @@
     },
     "btnSyncNow": "Sync Now",
     "msgLoginRequiredBackupNow": "Please login to backup data",
-    "menuInvite": "Invite Friends ({count} invited)",
-    "@menuInvite": {
-        "placeholders": {
-            "count": {}
-        }
-    },
-    "menuInviteSubtitle": "Invite new users, both get VIP time",
-    "menuInputInviteCode": "Enter Invite Code",
     "menuSettings": "Settings",
     "menuAbout": "About App",
     "menuShareApp": "Share App",
@@ -352,12 +255,6 @@
     "export_history_next_cycle": "Next Cycle",
     "export_history_title": "Export History",
     "export_button_share": "Share",
-    "labelDeviceId": "Device ID: {deviceId}",
-    "@labelDeviceId": {
-        "placeholders": {
-            "deviceId": {}
-        }
-    },
     "reminderBefore5Min": "5 min before work",
     "reminderBefore10Min": "10 min before work",
     "reminderBefore15Min": "15 min before work",
@@ -418,21 +315,10 @@
     "suffixHourlySalary": "/hour",
     "dialogSetAttendanceDayTitle": "Pay period start day",
     "dialogSetAttendanceDayDesc": "Salary period starts on this day each month",
-    "hintInputAttendanceDay": "Enter day (1-31)",
-    "suffixDay": "",
-    "dialogSetWorkDaysTitle": "Set Work Days",
     "sectionCurrentWorkSystem": "Current Work System",
     "sectionRelatedSettings": "Related Settings",
     "settingSalarySettings": "Salary Settings",
-    "labelBaseSalary": "Base Salary: {salary}/month",
-    "@labelBaseSalary": {
-        "placeholders": {
-            "salary": {}
-        }
-    },
-    "labelOvertimeHourlySalary": "Overtime/Hourly Salary",
     "settingAttendanceCycle": "Pay periods",
-    "payPeriodSettingsTitle": "Pay periods",
     "payPeriodSettingsPageTitle": "Pay period settings",
     "payPeriodSalaryCycleTitle": "Salary pay period",
     "payPeriodSalaryCycleDesc": "Base salary, allowances, deductions, and attendance are totaled in this period",
@@ -464,15 +350,7 @@
             "range": {}
         }
     },
-    "overtimePayPeriodSplitTitle": "Overtime pay period",
-    "overtimePayPeriodSplitDesc": "Overtime pay can use a separate period from salary",
     "overtimePayPeriodStartDesc": "Start day of month",
-    "overtimePayPeriodPreview": "Overtime period: {range}",
-    "@overtimePayPeriodPreview": {
-        "placeholders": {
-            "range": {}
-        }
-    },
     "overtimePayPeriodStatsHint": "Overtime period: {range}",
     "@overtimePayPeriodStatsHint": {
         "placeholders": {
@@ -483,26 +361,12 @@
     "overtimePayPeriodModePrevious": "Previous period",
     "overtimePayPeriodModeNext": "Next period",
     "overtimePayPeriodModeCustom": "Custom (monthly from a set day)",
-    "overtimePayPeriodPreviewSalary": "Salary period: {range}",
-    "@overtimePayPeriodPreviewSalary": {
-        "placeholders": {
-            "range": {}
-        }
-    },
     "overtimePayPeriodPreviewOvertime": "Overtime period: {range}",
     "@overtimePayPeriodPreviewOvertime": {
         "placeholders": {
             "range": {}
         }
     },
-    "labelAttendanceCycleCustom": "{startDay} to next month {endDay}",
-    "@labelAttendanceCycleCustom": {
-        "placeholders": {
-            "startDay": {},
-            "endDay": {}
-        }
-    },
-    "labelAttendanceCycleDefault": "1st to end of month",
     "labelAttendanceCyclePickerDefault": "Monthly: 1st to end of month",
     "labelAttendanceCyclePickerOption": "Monthly: {startDay} to next month {endDay}",
     "@labelAttendanceCyclePickerOption": {
@@ -511,7 +375,6 @@
             "endDay": {}
         }
     },
-    "settingMonthlyStandardHours": "Monthly Standard Hours",
     "settingWorkDays": "Work Days Setting",
     "workSystemOvertime": "Overtime Only",
     "workSystemHourly": "Hourly or day rate",
@@ -539,47 +402,23 @@
     "dialogChangeJobTitle": "Change Job",
     "dialogChangeJobContent": "You'll open new job settings and enter the company and pay again. Previous clock-ins and history are kept, and the new job is added to salary history.",
     "labelHourlySalary": "Hourly Salary",
-    "labelDeduction": "Deduction",
-    "sectionOvertimeSettings": "Overtime Settings",
-    "labelOvertimeMultiplier": "Overtime Multiplier:",
     "dialogConfirmSaveTitle": "Confirm Save",
     "btnSave": "Save",
-    "btnSaveChanges": "Save Changes",
     "msgSaveSuccess": "Saved successfully",
-    "overtimeNormal": "Normal Overtime",
-    "overtimeWeekend": "Weekend Overtime",
-    "overtimeHoliday": "Holiday Overtime",
-    "actionAdd": "Add",
-    "titleHourlyWage": "Hourly Wage",
-    "hintInputName": "Enter name",
-    "hintInputRate": "Enter rate",
-    "overtimeNight": "Night Overtime",
-    "overtimeOther": "Other Overtime",
-    "labelNormal": "Normal",
-    "labelWeekend": "Weekend",
-    "labelHoliday": "Holiday",
     "labelWeekday": "Weekday",
-    "labelRestDay": "Rest Day",
-    "labelHolidayDay": "Holiday",
-    "labelStatutoryHoliday": "Statutory Holiday",
     "labelWorkDayType": "Work Day Type",
-    "labelNight": "Night",
-    "labelOther": "Other",
     "suffixMultiplier": "x",
     "currencySymbol": "$",
-    "suffixHourlyRate": "$/h",
     "tabOvertimeStats": "Overtime Stats",
     "tabMonthlySalary": "Pay Details",
     "labelOvertimeIncome": "Overtime Income",
     "labelOvertimeDays": "Overtime Days",
     "labelOvertimeDuration": "OT Hours",
     "labelOvertimeDurationDist": "Duration Distribution",
-    "labelSummary": "Summary",
     "labelOvertimeOverview": "Overtime Overview",
     "overtimeOverviewByDayType": "By day type",
     "overtimeOverviewByRate": "By rate",
     "labelNoOvertimeData": "No overtime data for this cycle",
-    "labelOvertimeIncomeAnalysis": "Income Analysis",
     "labelNoData": "No Data",
     "labelBasicItems": "Basic Items",
     "labelBasicSalary": "Basic Salary",
@@ -621,23 +460,10 @@
     },
     "labelPayableAmount": "Payable:",
     "labelHourlyWorkIncome": "Hourly Work Pay",
-    "btnDeletePermanent": "Delete Permanently",
-    "dialogEditTitle": "Edit - {name}",
-    "@dialogEditTitle": {
-        "placeholders": {
-            "name": {}
-        }
-    },
     "labelItemName": "Item Name",
     "btnDeleteItem": "Delete Item",
     "dialogAddTitle": "Add {title}",
     "@dialogAddTitle": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "btnCustomAdd": "Custom Add {title}",
-    "@btnCustomAdd": {
         "placeholders": {
             "title": {}
         }
@@ -685,18 +511,6 @@
     },
     "labelDurationOvertime": "OT Hours",
     "labelDurationWork": "Work Duration",
-    "labelDurationComprehensive": "Hours Duration",
-    "labelHourlyMultiplier": "Hourly Multiplier",
-    "btnConfirmOvertime": "Confirm Overtime",
-    "btnConfirmHourly": "Confirm Hourly",
-    "btnConfirmComprehensive": "Confirm Hours",
-    "titleCustomMultiplier": "Custom {label}",
-    "@titleCustomMultiplier": {
-        "placeholders": {
-            "label": {}
-        }
-    },
-    "hintMultiplier": "e.g. 1.25, 2.5...",
     "labelStartTime": "Start Time",
     "labelEndTime": "End Time",
     "labelRemark": "Remark",
@@ -704,34 +518,11 @@
     "dialogSubtitleTip": "Show tip input",
     "hintEnterTip": "Enter tip amount",
     "labelClickToEdit": "Click to edit",
-    "labelHourlySalaryValue": "Hourly: {value}",
-    "@labelHourlySalaryValue": {
-        "placeholders": {
-            "value": {}
-        }
-    },
     "hintRemark": "Enter remark...",
     "labelDateColon": "Date: ",
-    "labelSettlementMultiplierColon": "Settlement Multiplier: ",
-    "msgConfirmSave": "Save this information?",
-    "titleConfirmModify": "Confirm Modify",
     "labelOvertimeMultiplierSimple": "Overtime Multiplier",
     "suffixHour": " Hours",
     "suffixMinute": " min",
-    "appBarTitleSwitchWorkSystem": "Switch Work System",
-    "dialogSwitchSystemTitle": "Switch Work System",
-    "msgSwitchSystemConfirm": "Switch to \"{title}\"? Calculation methods may change.",
-    "@msgSwitchSystemConfirm": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "msgSwitchSuccess": "Switched to: {title}",
-    "@msgSwitchSuccess": {
-        "placeholders": {
-            "title": {}
-        }
-    },
     "labelSelected": "Selected",
     "separatorComma": ", ",
     "shiftMorning": "Morning",
@@ -838,7 +629,6 @@
             "hours": {}
         }
     },
-    "msgConfirmSaveDeduction": "Save current deduction settings?",
     "dialogDeleteContentDeductionItem": "Delete deduction \"{name}\"? It will no longer appear in the list.",
     "@dialogDeleteContentDeductionItem": {
         "placeholders": {
@@ -896,18 +686,7 @@
             "hours": {}
         }
     },
-    "labelDeductionAmount": "Deduction Amount",
-    "suffixYuan": "",
-    "dialogTitleAddCustomItem": "Add Custom Item",
-    "hintEnterItemName": "Enter Item Name",
     "hintEnterAmount": "Enter Amount",
-    "appBarTitleDeductionItems": "Deduction Items",
-    "labelAmountMoney": "Amount: {amount}",
-    "@labelAmountMoney": {
-        "placeholders": {
-            "amount": {}
-        }
-    },
     "btnAddCustomItem": "Add Custom Item",
     "monthJan": "Jan",
     "monthFeb": "Feb",
@@ -930,23 +709,12 @@
     "shortWeekdayThu": "Thu",
     "shortWeekdayFri": "Fri",
     "shortWeekdaySat": "Sat",
-    "titleSelectWorkSystem": "Salary & Work Mode",
-    "settingsWorkHourMode": "Work mode",
     "settingsSalaryRelated": "Work and pay",
     "labelWage": "Wage",
     "labelOvertimeWage": "Overtime Wage",
     "labelTotalIncomeSimple": "Total",
     "menuLanguage": "Language",
     "menuCountry": "Country/Region",
-    "areaTaiwan": "Taiwan",
-    "areaJapan": "Japan",
-    "areaKorea": "Korea",
-    "areaHongkong": "Hong Kong",
-    "languageEn": "English",
-    "languageZh": "简体中文",
-    "languageZhHant": "繁體中文",
-    "languageJa": "日本語",
-    "languageKo": "한국어",
     "appBarTitleLanguage": "Language Settings",
     "appBarTitleCountry": "Country/Region",
     "appBarTitleExport": "Export Data",
@@ -1009,7 +777,6 @@
     "dialogSelectShift": "Select Shift",
     "labelIncome": "Income",
     "labelIncomeDetail": "Income Detail",
-    "btnReset": "Reset",
     "hintClickToSelect": "Tap to select",
     "allowanceSaveSuccess": "Saved successfully",
     "allowanceTitleEdit": "{item} Settings",
@@ -1035,14 +802,10 @@
     "allowanceHoursOvertime": "Overtime hours",
     "allowanceHoursLateNight": "Night hours",
     "allowanceHoursTotal": "Work hours",
-    "allowanceHoursCustom": "Custom",
-    "allowanceHoursTitle": "Hours",
     "allowanceHintHours": "Enter hours",
     "allowanceUnitHour": "hours",
-    "allowanceMsgInputValidHours": "Enter a valid number of hours",
     "allowanceConditionTitle": "Payout condition",
     "allowanceConditionNone": "No condition — always pay",
-    "allowanceConditionEnabled": "Pay only when met",
     "allowanceConditionMonthlyEnabled": "Pay only after enough attendance days",
     "allowanceConditionMonthlyLeaveDeduct": "Deduct from amount by leave type",
     "allowanceConditionMonthlyLeaveDeductHint": "Same leave type on the same day deducts once; never below 0. Leave an amount blank to skip that type.",
@@ -1052,7 +815,6 @@
     "allowanceConditionHourlyEnabled": "Pay only when hours meet the minimum",
     "allowanceConditionHoursSource": "Hours to count",
     "allowanceConditionThreshold": "At least",
-    "allowanceConditionDailyThreshold": "Daily requirement",
     "allowanceConditionMinDays": "Attendance at least",
     "allowanceConditionMinDaysHint": "Each work-record day counts as 1 (leave excluded). Below the minimum, this month pays 0.",
     "allowanceConditionDayType": "Day type",
@@ -1097,13 +859,7 @@
     "shiftClearDefaultTime": "Clear times",
     "shiftSetDefaultTime": "Tap to set clock-in / clock-out",
     "overtimeTypeShort": "Overtime",
-    "attendanceTitle": "Clock-in Settings",
-    "attendanceAutoCalc": "Auto-calc hours on clock-out",
-    "attendanceRest4to8": "Rest time (4–8h)",
-    "attendanceRestOver8": "Rest time (over 8h)",
     "attendanceRestNoDeduct": "No deduction",
-    "attendanceRestDeduct30": "Deduct 30 min",
-    "attendanceRestDeduct1h": "Deduct 1 hour",
     "breakDeductionTitle": "Rest Break Rules",
     "breakDeductionCustomRules": "Custom rest rules",
     "breakDeductionWorkFull": "After working",
@@ -1117,82 +873,11 @@
     "workScheduleFixedTimesHint": "Your usual start and end times. Used for clock reminders and hour calculation.",
     "workScheduleReminderSection": "Clock reminders",
     "workScheduleReminderHint": "Get notified at clock-in/out time. Independent from shift reminders; both can be on.",
-    "workScheduleNotSet": "Not set",
     "workScheduleOvertimeSection": "Overtime calculation",
-    "workScheduleSummaryReminderOn": "Reminders on",
-    "workScheduleSummaryReminderOff": "Reminders off",
     "workScheduleOvertimeByEndTime": "Auto-calculate overtime from clock-out",
     "workScheduleOvertimeByEndTimeHint": "When on, time after the clock-out time above counts as overtime.",
-    "attendanceWorkScheduleEntry": "Fixed hours & reminders",
-    "workScheduleNormalEndTime": "Normal end time",
-    "workScheduleNormalEndTimeHint": "Overtime starts after this time, e.g. 17:00",
-    "workScheduleClockInOptional": "Optional, used to prefill work records",
-    "workScheduleDailyTimesHint": "Enter actual daily clock times in the work record dialog or when clocking in/out, not on this page.",
-    "workScheduleSummaryOff": "From total hours",
-    "workScheduleSummaryOn": "After {time}",
-    "@workScheduleSummaryOn": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
     "attendanceClockInReminder": "Clock-in Reminder",
     "attendanceClockOutReminder": "Clock-out Reminder",
-    "attendanceFixedReminderSection": "Fixed-hours clock reminders",
-    "attendanceFixedReminderHint": "For a fixed daily schedule. Independent from shift reminders; both can be on.",
-    "attendanceShiftReminderSection": "Shift clock reminders",
-    "attendanceShiftReminderHint": "For rotating shifts. Set weekdays and clock times for each shift.",
-    "attendanceHoursCalcSection": "Hours calculation",
-    "attendanceShortcutSection": "Home screen shortcut",
-    "attendanceShortcutHint": "Add a home screen shortcut to clock in or out with one tap. The label updates automatically with today’s status.",
-    "attendanceShortcutIosHint": "iPhone supports two ways: long-press the app icon; or find “Clock In/Out” for this app in Shortcuts and add it to the Home Screen.",
-    "attendanceShortcutIosSectionHint": "iPhone offers two methods — use either or both.",
-    "attendanceShortcutIosSectionHintLongPressOnly": "This iOS version only supports long-pressing the app icon to clock.",
-    "attendanceShortcutIosLongPressTitle": "Long-press the app icon",
-    "attendanceShortcutIosMethod1Title": "Method 1: Long-press the app icon",
-    "attendanceShortcutIosMethod1Body": "After enabling, long-press {appName} on the Home Screen and tap Clock in or Clock out.",
-    "attendanceShortcutIosMethod2Title": "Method 2: Shortcuts → Add to Home Screen",
-    "attendanceShortcutIosMethod2Body": "{appName} “Clock In/Out” appears automatically in the Shortcuts app. Long-press it → Add to Home Screen, then tap once to clock in and tap again to clock out.",
-    "attendanceShortcutIosEnableQuickAction": "Enable long-press clocking",
-    "attendanceShortcutIosCreateHome": "Open Shortcuts to add",
-    "attendanceShortcutIosGuideTitle": "Add to Home Screen (tap to clock)",
-    "attendanceShortcutIosGuideSteps": "1. Open Shortcuts and find “Clock In/Out” under this app (it should show the clock icon)\n2. Long-press → Add to Home Screen\n3. Confirm the name is “Clock In/Out”, then tap Add\n\nIf Home Screen still shows the app icon: save the clock icon below to Photos, then tap the icon while adding and pick that photo.",
-    "attendanceShortcutIosCopyLink": "Copy clocking link",
-    "attendanceShortcutIosOpenShortcuts": "Open Shortcuts",
-    "attendanceShortcutIosOpenShortcutsFailed": "Could not open Shortcuts. Please open it manually.",
-    "attendanceShortcutIosShareIcon": "Save clock icon",
-    "attendanceShortcutIosIconShared": "Use the share sheet to save it to Photos",
-    "attendanceShortcutIosIconShareFailed": "Could not share the clock icon",
-    "attendanceShortcutIosLinkCopied": "Clocking link copied",
-    "attendanceShortcutIosQuickActionEnabled": "Long-press clocking enabled. Long-press the app icon on the Home Screen to use it.",
-    "attendanceShortcutIosQuickActionOn": "Long-press clocking: On",
-    "attendanceShortcutIosQuickActionOff": "Long-press clocking: Off",
-    "attendanceShortcutCreate": "Add shortcut",
-    "attendanceShortcutUpdateLabel": "Refresh shortcut label",
-    "attendanceShortcutPinned": "Shortcut added",
-    "attendanceShortcutNotPinned": "Shortcut not added yet",
-    "attendanceShortcutNotSupported": "Not supported on this device",
-    "attendanceShortcutPinRequested": "Confirm in the system dialog to add the shortcut",
-    "attendanceShortcutPinFailed": "Could not add shortcut",
-    "attendanceShortcutCreated": "Shortcut added",
-    "attendanceShortcutCurrentAction": "Shows: {action}",
-    "@attendanceShortcutCurrentAction": {
-        "placeholders": {
-            "action": {
-                "type": "String"
-            }
-        }
-    },
-    "attendanceShortcutLabelUpdated": "Shortcut label updated",
-    "shortcutLabelClockToggle": "Clock In/Out",
-    "shortcutLabelClockIn": "Clock in",
-    "shortcutLabelClockOut": "Clock out",
-    "shortcutLongLabelClockIn": "Tap to clock in",
-    "shortcutLongLabelClockOut": "Tap to clock out",
-    "shortcutLabelDoneToday": "Done today",
-    "shortcutLongLabelDoneToday": "Clock-in and clock-out complete",
-    "msgShortcutAlreadyDoneToday": "Today’s clock-in and clock-out are complete",
     "shiftReminderSettingsTitle": "Shift Clock Reminder Settings",
     "shiftReminderSettingsEntry": "Set clock reminders by shift",
     "shiftReminderSettingsHint": "Independent from fixed-hours clock reminders. Each enabled shift schedules 14 days of clock reminders on selected weekdays (workdays only). Multiple shifts on the same day each get their own reminder.",
@@ -1203,7 +888,6 @@
     "shiftReminderWeekdaySep": " ",
     "shiftReminderRestHint": "Rest shift does not need reminders",
     "attendanceWorkHoursReminder": "Work Hours Reminder",
-    "settingsAttendanceClockReminder": "Clock-in/out reminders",
     "attendanceWorkHoursReminderTime": "Reminder Time",
     "dialogSelectWorkHoursReminderTime": "Select Work Hours Reminder Time",
     "settingsCoinSound": "Record sound",
@@ -1226,8 +910,6 @@
     "hintCompanyName": "Enter company name",
     "msgSelectLeaveType": "Please select leave type",
     "msgInputValidLeaveDuration": "Please enter valid leave duration",
-    "msgInputValidOvertimeWage": "Please enter valid overtime wage",
-    "msgInputWorkDuration": "Please enter work duration",
     "labelLeaveType": "Leave Type",
     "labelLeaveDuration": "Leave Duration",
     "labelLeaveDeductionAmount": "Deduction Amount",
@@ -1286,18 +968,6 @@
     "hintRequiredHoursSubtitle": "※ Please enter your net work hours, excluding break times (usually 8.0).",
     "labelOvertimeFee": "Overtime Fee",
     "hintInputAmount": "Enter amount",
-    "msgAutoCalcFailed": "Auto-calc failed: {error}",
-    "@msgAutoCalcFailed": {
-        "placeholders": {
-            "error": {}
-        }
-    },
-    "msgComprehensiveHours": "Full attendance {hours}",
-    "@msgComprehensiveHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
     "suffixHours": "h",
     "formatDateMW": "{month} {weekday}",
     "@formatDateMW": {
@@ -1394,7 +1064,6 @@
     },
     "workSystemFullTitle3": "Monthly Overtime ｜ Monthly Payroll",
     "labelMonthlyStandardHours": "Monthly standard hours",
-    "hintMonthlyStandardHours": "Overtime is calculated on hours exceeding this monthly total",
     "hintMonthlyStandardHoursAuto": "Default: {workDays} work days × 8 hours (weekends and public holidays excluded)",
     "@hintMonthlyStandardHoursAuto": {
         "placeholders": {
@@ -1404,23 +1073,6 @@
         }
     },
     "hintMonthlyStandardHoursGrid": "Tap a month to set its standard hours. Months without a custom value are calculated as work days (excluding weekends and public holidays) × 8 hours.",
-    "onboardingSelectTitle": "Choose Your Pay Type",
-    "onboardingSkipSetup": "Set up later",
-    "onboardingOptionTitle0": "Monthly Salary (Fixed Hours)",
-    "onboardingOptionDesc0": "Fixed 8-hour workdays, weekends off",
-    "onboardingOptionTitle1": "Monthly Salary (Shift / Variable Hours)",
-    "onboardingOptionDesc1": "Flexible schedule; daily hours may exceed 8",
-    "onboardingOptionTitle2": "Hourly or day rate",
-    "onboardingOptionDesc2": "Paid by the hour or by the day; track total earnings",
-    "onboardingOptionTitle3": "Monthly Settlement (Flex Time)",
-    "onboardingOptionDesc3": "Skip daily overtime; totals hours beyond the monthly cap at month-end",
-    "onboarding2Title": "What do you want to record?",
-    "onboarding2OptionTitle0": "Just record \"Overtime Hours\"",
-    "onboarding2OptionDesc0": "Great if you don't clock in/out and just want to calculate overtime pay quickly.",
-    "onboarding2OptionTitle1": "Record \"Clock-in / Clock-out\"",
-    "onboarding2OptionDesc1": "Auto-calculates total hours and overtime. Perfect for matching time-clock records.",
-    "onboarding2OptionTitle2": "Record \"Daily Total Hours\"",
-    "onboarding2OptionDesc2": "Just enter how many hours you worked today. Great for shift workers or quick logging.",
     "labelFormulaShort": "Formula:",
     "labelDescriptionShort": "Summary:",
     "msgSaveSuccessShort": "Saved",
@@ -1498,7 +1150,6 @@
     "labelStandardHours": "Standard Hours",
     "labelActualHours": "Actual Hours",
     "labelMonthlyQuotaExcess": "Over quota",
-    "hintThresholdQuotaExcess": "Actual hours minus the monthly standard hours.",
     "labelThresholdPremiumBreakdown": "Premium breakdown",
     "hintThresholdPremiumNote": "Holiday and night premiums are calculated separately from the excess above; the same hours are not counted twice.",
     "labelNoThresholdPremiumData": "No premium breakdown for this period",
@@ -1629,12 +1280,9 @@
     "scheduleSkipHolidays": "Skip public holidays",
     "scheduleSkipHolidaysHint": "That day is off. Later shifts move forward.",
     "scheduleHolidaySkipNote": "Public holiday. This day is off and later shifts move forward.",
-    "scheduleEditDay": "Edit this day",
     "scheduleFollowRule": "Use the rule",
     "scheduleMarkRest": "Rest this day",
     "scheduleClearDay": "Clear this day",
-    "scheduleThisDayEmpty": "Nothing scheduled",
-    "scheduleThisDayRest": "Rest",
     "scheduleSave": "Save",
     "schedulePickWeekday": "Pick at least one day",
     "scheduleCycleDay": "Day {day}",

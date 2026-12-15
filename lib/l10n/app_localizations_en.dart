@@ -12,12 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'EasySalary Boss';
 
   @override
-  String get tabHome => 'Home';
-
-  @override
-  String get tabClockIn => 'Clock In';
-
-  @override
   String get tabMine => 'ME';
 
   @override
@@ -43,9 +37,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionExport => 'Export';
-
-  @override
-  String get actionBackup => 'Backup Data';
 
   @override
   String get actionStatistics => 'Statistics';
@@ -79,13 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btnConfirm => 'Confirm';
 
   @override
-  String get btnStart => 'Start';
-
-  @override
   String get splashTagline => 'Track hours, Know your pay';
-
-  @override
-  String get splashAgreeText => 'By tapping \"Start\" you agree to';
 
   @override
   String get loginAgreePrefix =>
@@ -93,9 +78,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginAgreeAnd => 'and';
-
-  @override
-  String get splashPrivacyPolicy => 'Privacy Policy';
 
   @override
   String get labelJobFilter => 'Job filter: ';
@@ -117,9 +99,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msgBackupStarted => 'Backup started...';
 
   @override
-  String get msgBackupCompleted => 'Backup completed';
-
-  @override
   String msgBackupFailed(Object error) {
     return 'Backup failed: $error';
   }
@@ -133,60 +112,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get msgBackupNothingPending => 'Nothing needs backup.';
 
   @override
-  String get labelLocating => 'Locating...';
-
-  @override
-  String get labelLocationUnknownPermission => 'Unknown (No Permission)';
-
-  @override
-  String get labelLocationUnknown => 'Unknown';
-
-  @override
-  String get msgClockInSuccess => 'Clock in successful';
-
-  @override
-  String get msgClockInBeforeClockOut => 'Please clock in first';
-
-  @override
-  String get msgClockOutSuccess => 'Clock out successful';
-
-  @override
-  String get msgUpdateClockInFailed =>
-      'Cannot update clock in time after clocking out';
-
-  @override
-  String get msgUpdateClockInSuccess => 'Clock in time updated';
-
-  @override
-  String get msgUpdateClockOutSuccess => 'Clock out time updated';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return 'Clocked out. Hours: $hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return 'Updated. Hours: $hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => 'Please clock in first';
-
-  @override
-  String get msgUndoClockOutNoMatch =>
-      'No matching clock record found. Clock-out status was cleared—check or delete it in Calendar';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job worked $hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => 'Please add a job first';
-
-  @override
-  String get msgPleaseSetHourlyBase => 'Please set hourly base first';
 
   @override
   String get msgPleaseSetSalary => 'Please set your salary first';
@@ -197,89 +123,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get labelPleaseSelectJob => 'Please select job';
-
-  @override
-  String get labelPleaseSetCompanyName => 'Please set company name first';
-
-  @override
-  String get labelJobDefault => 'Job';
-
-  @override
-  String get btnUpdateClock => 'Update clock';
-
-  @override
-  String get labelNotClocked => 'Not clocked';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time clocked';
-  }
-
-  @override
-  String get btnClockIn => 'Clock In';
-
-  @override
-  String get btnClockOut => 'Clock Out';
-
-  @override
-  String get btnClocked => 'Clocked';
-
-  @override
-  String get incompletePunchBannerTitle => 'Incomplete punch';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time clocked in, not clocked out';
-  }
-
-  @override
-  String get btnMakeUpClockOut => 'Complete clock-out';
-
-  @override
-  String get btnClockOutNow => 'Clock out now';
-
-  @override
-  String get btnDismissIncompletePunch => 'Dismiss';
-
-  @override
-  String get dialogDismissIncompleteTitle => 'Dismiss this punch?';
-
-  @override
-  String get dialogDismissIncompleteContent =>
-      'This will clear the clock-in for that day and won\'t count toward work hours.';
-
-  @override
-  String get notificationIncompletePunchTitle => 'Incomplete punch';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time clocked in — please complete clock-out';
-  }
-
-  @override
-  String get labelLoginClick => 'Click to Login';
-
-  @override
-  String get labelGuestMode => 'Guest Mode';
-
-  @override
   String get labelClickAvatarLogin => 'Sign in to sync data';
 
   @override
   String get labelDataEncryptionOn => 'Data encryption protection is on';
 
   @override
-  String get labelUser => 'User';
-
-  @override
   String get labelNotLoggedIn => 'Not Logged In';
-
-  @override
-  String get labelClockIn => 'Clock In';
-
-  @override
-  String get labelClockOut => 'Clock Out';
 
   @override
   String get notificationClockInTitle => 'Good morning! Remember to clock in';
@@ -374,9 +224,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get btnLoginImmediately => 'Login Now';
 
   @override
-  String get menuVipStatus => 'Pro Status';
-
-  @override
   String get labelActivated => 'Active';
 
   @override
@@ -419,9 +266,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proLinkPrivacy => 'Privacy Policy';
-
-  @override
-  String get proFeatureAi => 'Higher daily AI assistant allowance';
 
   @override
   String get proFeatureBackup => 'Automatic cloud backup';
@@ -517,9 +361,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportFormatPdf => 'PDF report';
 
   @override
-  String get exportPdfTitle => 'Work report';
-
-  @override
   String get menuAutoBackup => 'Auto Backup';
 
   @override
@@ -567,17 +408,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msgLoginRequiredBackupNow => 'Please login to backup data';
-
-  @override
-  String menuInvite(Object count) {
-    return 'Invite Friends ($count invited)';
-  }
-
-  @override
-  String get menuInviteSubtitle => 'Invite new users, both get VIP time';
-
-  @override
-  String get menuInputInviteCode => 'Enter Invite Code';
 
   @override
   String get menuSettings => 'Settings';
@@ -671,11 +501,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get export_button_share => 'Share';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'Device ID: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '5 min before work';
@@ -846,15 +671,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Salary period starts on this day each month';
 
   @override
-  String get hintInputAttendanceDay => 'Enter day (1-31)';
-
-  @override
-  String get suffixDay => '';
-
-  @override
-  String get dialogSetWorkDaysTitle => 'Set Work Days';
-
-  @override
   String get sectionCurrentWorkSystem => 'Current Work System';
 
   @override
@@ -864,18 +680,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingSalarySettings => 'Salary Settings';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return 'Base Salary: $salary/month';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => 'Overtime/Hourly Salary';
-
-  @override
   String get settingAttendanceCycle => 'Pay periods';
-
-  @override
-  String get payPeriodSettingsTitle => 'Pay periods';
 
   @override
   String get payPeriodSettingsPageTitle => 'Pay period settings';
@@ -935,19 +740,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => 'Overtime pay period';
-
-  @override
-  String get overtimePayPeriodSplitDesc =>
-      'Overtime pay can use a separate period from salary';
-
-  @override
   String get overtimePayPeriodStartDesc => 'Start day of month';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return 'Overtime period: $range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -967,22 +760,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overtimePayPeriodModeCustom => 'Custom (monthly from a set day)';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return 'Salary period: $range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return 'Overtime period: $range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '$startDay to next month $endDay';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => '1st to end of month';
 
   @override
   String get labelAttendanceCyclePickerDefault =>
@@ -992,9 +772,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return 'Monthly: $startDay to next month $endDay';
   }
-
-  @override
-  String get settingMonthlyStandardHours => 'Monthly Standard Hours';
 
   @override
   String get settingWorkDays => 'Work Days Setting';
@@ -1082,91 +859,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelHourlySalary => 'Hourly Salary';
 
   @override
-  String get labelDeduction => 'Deduction';
-
-  @override
-  String get sectionOvertimeSettings => 'Overtime Settings';
-
-  @override
-  String get labelOvertimeMultiplier => 'Overtime Multiplier:';
-
-  @override
   String get dialogConfirmSaveTitle => 'Confirm Save';
 
   @override
   String get btnSave => 'Save';
 
   @override
-  String get btnSaveChanges => 'Save Changes';
-
-  @override
   String get msgSaveSuccess => 'Saved successfully';
-
-  @override
-  String get overtimeNormal => 'Normal Overtime';
-
-  @override
-  String get overtimeWeekend => 'Weekend Overtime';
-
-  @override
-  String get overtimeHoliday => 'Holiday Overtime';
-
-  @override
-  String get actionAdd => 'Add';
-
-  @override
-  String get titleHourlyWage => 'Hourly Wage';
-
-  @override
-  String get hintInputName => 'Enter name';
-
-  @override
-  String get hintInputRate => 'Enter rate';
-
-  @override
-  String get overtimeNight => 'Night Overtime';
-
-  @override
-  String get overtimeOther => 'Other Overtime';
-
-  @override
-  String get labelNormal => 'Normal';
-
-  @override
-  String get labelWeekend => 'Weekend';
-
-  @override
-  String get labelHoliday => 'Holiday';
 
   @override
   String get labelWeekday => 'Weekday';
 
   @override
-  String get labelRestDay => 'Rest Day';
-
-  @override
-  String get labelHolidayDay => 'Holiday';
-
-  @override
-  String get labelStatutoryHoliday => 'Statutory Holiday';
-
-  @override
   String get labelWorkDayType => 'Work Day Type';
-
-  @override
-  String get labelNight => 'Night';
-
-  @override
-  String get labelOther => 'Other';
 
   @override
   String get suffixMultiplier => 'x';
 
   @override
   String get currencySymbol => '\$';
-
-  @override
-  String get suffixHourlyRate => '\$/h';
 
   @override
   String get tabOvertimeStats => 'Overtime Stats';
@@ -1187,9 +898,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelOvertimeDurationDist => 'Duration Distribution';
 
   @override
-  String get labelSummary => 'Summary';
-
-  @override
   String get labelOvertimeOverview => 'Overtime Overview';
 
   @override
@@ -1200,9 +908,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelNoOvertimeData => 'No overtime data for this cycle';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => 'Income Analysis';
 
   @override
   String get labelNoData => 'No Data';
@@ -1270,14 +975,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelHourlyWorkIncome => 'Hourly Work Pay';
 
   @override
-  String get btnDeletePermanent => 'Delete Permanently';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return 'Edit - $name';
-  }
-
-  @override
   String get labelItemName => 'Item Name';
 
   @override
@@ -1286,11 +983,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dialogAddTitle(Object title) {
     return 'Add $title';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return 'Custom Add $title';
   }
 
   @override
@@ -1416,29 +1108,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelDurationWork => 'Work Duration';
 
   @override
-  String get labelDurationComprehensive => 'Hours Duration';
-
-  @override
-  String get labelHourlyMultiplier => 'Hourly Multiplier';
-
-  @override
-  String get btnConfirmOvertime => 'Confirm Overtime';
-
-  @override
-  String get btnConfirmHourly => 'Confirm Hourly';
-
-  @override
-  String get btnConfirmComprehensive => 'Confirm Hours';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return 'Custom $label';
-  }
-
-  @override
-  String get hintMultiplier => 'e.g. 1.25, 2.5...';
-
-  @override
   String get labelStartTime => 'Start Time';
 
   @override
@@ -1460,24 +1129,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelClickToEdit => 'Click to edit';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return 'Hourly: $value';
-  }
-
-  @override
   String get hintRemark => 'Enter remark...';
 
   @override
   String get labelDateColon => 'Date: ';
-
-  @override
-  String get labelSettlementMultiplierColon => 'Settlement Multiplier: ';
-
-  @override
-  String get msgConfirmSave => 'Save this information?';
-
-  @override
-  String get titleConfirmModify => 'Confirm Modify';
 
   @override
   String get labelOvertimeMultiplierSimple => 'Overtime Multiplier';
@@ -1487,22 +1142,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get suffixMinute => ' min';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => 'Switch Work System';
-
-  @override
-  String get dialogSwitchSystemTitle => 'Switch Work System';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return 'Switch to \"$title\"? Calculation methods may change.';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return 'Switched to: $title';
-  }
 
   @override
   String get labelSelected => 'Selected';
@@ -1694,9 +1333,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get msgConfirmSaveDeduction => 'Save current deduction settings?';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return 'Delete deduction \"$name\"? It will no longer appear in the list.';
   }
@@ -1771,27 +1407,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get labelDeductionAmount => 'Deduction Amount';
-
-  @override
-  String get suffixYuan => '';
-
-  @override
-  String get dialogTitleAddCustomItem => 'Add Custom Item';
-
-  @override
-  String get hintEnterItemName => 'Enter Item Name';
-
-  @override
   String get hintEnterAmount => 'Enter Amount';
-
-  @override
-  String get appBarTitleDeductionItems => 'Deduction Items';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return 'Amount: $amount';
-  }
 
   @override
   String get btnAddCustomItem => 'Add Custom Item';
@@ -1860,12 +1476,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortWeekdaySat => 'Sat';
 
   @override
-  String get titleSelectWorkSystem => 'Salary & Work Mode';
-
-  @override
-  String get settingsWorkHourMode => 'Work mode';
-
-  @override
   String get settingsSalaryRelated => 'Work and pay';
 
   @override
@@ -1882,33 +1492,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuCountry => 'Country/Region';
-
-  @override
-  String get areaTaiwan => 'Taiwan';
-
-  @override
-  String get areaJapan => 'Japan';
-
-  @override
-  String get areaKorea => 'Korea';
-
-  @override
-  String get areaHongkong => 'Hong Kong';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '简体中文';
-
-  @override
-  String get languageZhHant => '繁體中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => 'Language Settings';
@@ -2040,9 +1623,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelIncomeDetail => 'Income Detail';
 
   @override
-  String get btnReset => 'Reset';
-
-  @override
   String get hintClickToSelect => 'Tap to select';
 
   @override
@@ -2110,28 +1690,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allowanceHoursTotal => 'Work hours';
 
   @override
-  String get allowanceHoursCustom => 'Custom';
-
-  @override
-  String get allowanceHoursTitle => 'Hours';
-
-  @override
   String get allowanceHintHours => 'Enter hours';
 
   @override
   String get allowanceUnitHour => 'hours';
 
   @override
-  String get allowanceMsgInputValidHours => 'Enter a valid number of hours';
-
-  @override
   String get allowanceConditionTitle => 'Payout condition';
 
   @override
   String get allowanceConditionNone => 'No condition — always pay';
-
-  @override
-  String get allowanceConditionEnabled => 'Pay only when met';
 
   @override
   String get allowanceConditionMonthlyEnabled =>
@@ -2165,9 +1733,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get allowanceConditionThreshold => 'At least';
-
-  @override
-  String get allowanceConditionDailyThreshold => 'Daily requirement';
 
   @override
   String get allowanceConditionMinDays => 'Attendance at least';
@@ -2279,25 +1844,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get overtimeTypeShort => 'Overtime';
 
   @override
-  String get attendanceTitle => 'Clock-in Settings';
-
-  @override
-  String get attendanceAutoCalc => 'Auto-calc hours on clock-out';
-
-  @override
-  String get attendanceRest4to8 => 'Rest time (4–8h)';
-
-  @override
-  String get attendanceRestOver8 => 'Rest time (over 8h)';
-
-  @override
   String get attendanceRestNoDeduct => 'No deduction';
-
-  @override
-  String get attendanceRestDeduct30 => 'Deduct 30 min';
-
-  @override
-  String get attendanceRestDeduct1h => 'Deduct 1 hour';
 
   @override
   String get breakDeductionTitle => 'Rest Break Rules';
@@ -2343,16 +1890,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Get notified at clock-in/out time. Independent from shift reminders; both can be on.';
 
   @override
-  String get workScheduleNotSet => 'Not set';
-
-  @override
   String get workScheduleOvertimeSection => 'Overtime calculation';
-
-  @override
-  String get workScheduleSummaryReminderOn => 'Reminders on';
-
-  @override
-  String get workScheduleSummaryReminderOff => 'Reminders off';
 
   @override
   String get workScheduleOvertimeByEndTime =>
@@ -2363,200 +1901,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'When on, time after the clock-out time above counts as overtime.';
 
   @override
-  String get attendanceWorkScheduleEntry => 'Fixed hours & reminders';
-
-  @override
-  String get workScheduleNormalEndTime => 'Normal end time';
-
-  @override
-  String get workScheduleNormalEndTimeHint =>
-      'Overtime starts after this time, e.g. 17:00';
-
-  @override
-  String get workScheduleClockInOptional =>
-      'Optional, used to prefill work records';
-
-  @override
-  String get workScheduleDailyTimesHint =>
-      'Enter actual daily clock times in the work record dialog or when clocking in/out, not on this page.';
-
-  @override
-  String get workScheduleSummaryOff => 'From total hours';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return 'After $time';
-  }
-
-  @override
   String get attendanceClockInReminder => 'Clock-in Reminder';
 
   @override
   String get attendanceClockOutReminder => 'Clock-out Reminder';
-
-  @override
-  String get attendanceFixedReminderSection => 'Fixed-hours clock reminders';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      'For a fixed daily schedule. Independent from shift reminders; both can be on.';
-
-  @override
-  String get attendanceShiftReminderSection => 'Shift clock reminders';
-
-  @override
-  String get attendanceShiftReminderHint =>
-      'For rotating shifts. Set weekdays and clock times for each shift.';
-
-  @override
-  String get attendanceHoursCalcSection => 'Hours calculation';
-
-  @override
-  String get attendanceShortcutSection => 'Home screen shortcut';
-
-  @override
-  String get attendanceShortcutHint =>
-      'Add a home screen shortcut to clock in or out with one tap. The label updates automatically with today’s status.';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone supports two ways: long-press the app icon; or find “Clock In/Out” for this app in Shortcuts and add it to the Home Screen.';
-
-  @override
-  String get attendanceShortcutIosSectionHint =>
-      'iPhone offers two methods — use either or both.';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      'This iOS version only supports long-pressing the app icon to clock.';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => 'Long-press the app icon';
-
-  @override
-  String get attendanceShortcutIosMethod1Title =>
-      'Method 1: Long-press the app icon';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return 'After enabling, long-press $appName on the Home Screen and tap Clock in or Clock out.';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title =>
-      'Method 2: Shortcuts → Add to Home Screen';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '$appName “Clock In/Out” appears automatically in the Shortcuts app. Long-press it → Add to Home Screen, then tap once to clock in and tap again to clock out.';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction =>
-      'Enable long-press clocking';
-
-  @override
-  String get attendanceShortcutIosCreateHome => 'Open Shortcuts to add';
-
-  @override
-  String get attendanceShortcutIosGuideTitle =>
-      'Add to Home Screen (tap to clock)';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. Open Shortcuts and find “Clock In/Out” under this app (it should show the clock icon)\n2. Long-press → Add to Home Screen\n3. Confirm the name is “Clock In/Out”, then tap Add\n\nIf Home Screen still shows the app icon: save the clock icon below to Photos, then tap the icon while adding and pick that photo.';
-
-  @override
-  String get attendanceShortcutIosCopyLink => 'Copy clocking link';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => 'Open Shortcuts';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed =>
-      'Could not open Shortcuts. Please open it manually.';
-
-  @override
-  String get attendanceShortcutIosShareIcon => 'Save clock icon';
-
-  @override
-  String get attendanceShortcutIosIconShared =>
-      'Use the share sheet to save it to Photos';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed =>
-      'Could not share the clock icon';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => 'Clocking link copied';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      'Long-press clocking enabled. Long-press the app icon on the Home Screen to use it.';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => 'Long-press clocking: On';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => 'Long-press clocking: Off';
-
-  @override
-  String get attendanceShortcutCreate => 'Add shortcut';
-
-  @override
-  String get attendanceShortcutUpdateLabel => 'Refresh shortcut label';
-
-  @override
-  String get attendanceShortcutPinned => 'Shortcut added';
-
-  @override
-  String get attendanceShortcutNotPinned => 'Shortcut not added yet';
-
-  @override
-  String get attendanceShortcutNotSupported => 'Not supported on this device';
-
-  @override
-  String get attendanceShortcutPinRequested =>
-      'Confirm in the system dialog to add the shortcut';
-
-  @override
-  String get attendanceShortcutPinFailed => 'Could not add shortcut';
-
-  @override
-  String get attendanceShortcutCreated => 'Shortcut added';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return 'Shows: $action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => 'Shortcut label updated';
-
-  @override
-  String get shortcutLabelClockToggle => 'Clock In/Out';
-
-  @override
-  String get shortcutLabelClockIn => 'Clock in';
-
-  @override
-  String get shortcutLabelClockOut => 'Clock out';
-
-  @override
-  String get shortcutLongLabelClockIn => 'Tap to clock in';
-
-  @override
-  String get shortcutLongLabelClockOut => 'Tap to clock out';
-
-  @override
-  String get shortcutLabelDoneToday => 'Done today';
-
-  @override
-  String get shortcutLongLabelDoneToday => 'Clock-in and clock-out complete';
-
-  @override
-  String get msgShortcutAlreadyDoneToday =>
-      'Today’s clock-in and clock-out are complete';
 
   @override
   String get shiftReminderSettingsTitle => 'Shift Clock Reminder Settings';
@@ -2588,9 +1936,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get attendanceWorkHoursReminder => 'Work Hours Reminder';
-
-  @override
-  String get settingsAttendanceClockReminder => 'Clock-in/out reminders';
 
   @override
   String get attendanceWorkHoursReminderTime => 'Reminder Time';
@@ -2665,12 +2010,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msgInputValidLeaveDuration => 'Please enter valid leave duration';
-
-  @override
-  String get msgInputValidOvertimeWage => 'Please enter valid overtime wage';
-
-  @override
-  String get msgInputWorkDuration => 'Please enter work duration';
 
   @override
   String get labelLeaveType => 'Leave Type';
@@ -2758,16 +2097,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hintInputAmount => 'Enter amount';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return 'Auto-calc failed: $error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return 'Full attendance $hours';
-  }
 
   @override
   String get suffixHours => 'h';
@@ -2980,10 +2309,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelMonthlyStandardHours => 'Monthly standard hours';
 
   @override
-  String get hintMonthlyStandardHours =>
-      'Overtime is calculated on hours exceeding this monthly total';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return 'Default: $workDays work days × 8 hours (weekends and public holidays excluded)';
   }
@@ -2991,64 +2316,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hintMonthlyStandardHoursGrid =>
       'Tap a month to set its standard hours. Months without a custom value are calculated as work days (excluding weekends and public holidays) × 8 hours.';
-
-  @override
-  String get onboardingSelectTitle => 'Choose Your Pay Type';
-
-  @override
-  String get onboardingSkipSetup => 'Set up later';
-
-  @override
-  String get onboardingOptionTitle0 => 'Monthly Salary (Fixed Hours)';
-
-  @override
-  String get onboardingOptionDesc0 => 'Fixed 8-hour workdays, weekends off';
-
-  @override
-  String get onboardingOptionTitle1 =>
-      'Monthly Salary (Shift / Variable Hours)';
-
-  @override
-  String get onboardingOptionDesc1 =>
-      'Flexible schedule; daily hours may exceed 8';
-
-  @override
-  String get onboardingOptionTitle2 => 'Hourly or day rate';
-
-  @override
-  String get onboardingOptionDesc2 =>
-      'Paid by the hour or by the day; track total earnings';
-
-  @override
-  String get onboardingOptionTitle3 => 'Monthly Settlement (Flex Time)';
-
-  @override
-  String get onboardingOptionDesc3 =>
-      'Skip daily overtime; totals hours beyond the monthly cap at month-end';
-
-  @override
-  String get onboarding2Title => 'What do you want to record?';
-
-  @override
-  String get onboarding2OptionTitle0 => 'Just record \"Overtime Hours\"';
-
-  @override
-  String get onboarding2OptionDesc0 =>
-      'Great if you don\'t clock in/out and just want to calculate overtime pay quickly.';
-
-  @override
-  String get onboarding2OptionTitle1 => 'Record \"Clock-in / Clock-out\"';
-
-  @override
-  String get onboarding2OptionDesc1 =>
-      'Auto-calculates total hours and overtime. Perfect for matching time-clock records.';
-
-  @override
-  String get onboarding2OptionTitle2 => 'Record \"Daily Total Hours\"';
-
-  @override
-  String get onboarding2OptionDesc2 =>
-      'Just enter how many hours you worked today. Great for shift workers or quick logging.';
 
   @override
   String get labelFormulaShort => 'Formula:';
@@ -3189,10 +2456,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelMonthlyQuotaExcess => 'Over quota';
-
-  @override
-  String get hintThresholdQuotaExcess =>
-      'Actual hours minus the monthly standard hours.';
 
   @override
   String get labelThresholdPremiumBreakdown => 'Premium breakdown';
@@ -3515,9 +2778,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Public holiday. This day is off and later shifts move forward.';
 
   @override
-  String get scheduleEditDay => 'Edit this day';
-
-  @override
   String get scheduleFollowRule => 'Use the rule';
 
   @override
@@ -3525,12 +2785,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleClearDay => 'Clear this day';
-
-  @override
-  String get scheduleThisDayEmpty => 'Nothing scheduled';
-
-  @override
-  String get scheduleThisDayRest => 'Rest';
 
   @override
   String get scheduleSave => 'Save';

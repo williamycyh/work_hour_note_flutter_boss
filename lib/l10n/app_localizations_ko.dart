@@ -12,12 +12,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTitle => 'EasySalary Boss';
 
   @override
-  String get tabHome => '홈';
-
-  @override
-  String get tabClockIn => '출퇴근';
-
-  @override
   String get tabMine => '마이';
 
   @override
@@ -43,9 +37,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get actionExport => '내보내기';
-
-  @override
-  String get actionBackup => '데이터 백업';
 
   @override
   String get actionStatistics => '통계';
@@ -78,22 +69,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get btnConfirm => '확인';
 
   @override
-  String get btnStart => '시작';
-
-  @override
   String get splashTagline => '간편한 근무 기록, 정확한 급여 계산';
-
-  @override
-  String get splashAgreeText => '「시작」을 탭하면 다음에 동의한 것으로 간주됩니다：';
 
   @override
   String get loginAgreePrefix => '회원가입 또는 로그인하면 본 앱의';
 
   @override
   String get loginAgreeAnd => '및';
-
-  @override
-  String get splashPrivacyPolicy => '개인정보처리방침';
 
   @override
   String get labelJobFilter => '근무지 필터：';
@@ -114,9 +96,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get msgBackupStarted => '백업 중...';
 
   @override
-  String get msgBackupCompleted => '백업이 완료되었습니다';
-
-  @override
   String msgBackupFailed(Object error) {
     return '백업 실패: $error';
   }
@@ -130,59 +109,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get msgBackupNothingPending => '백업할 항목이 없습니다';
 
   @override
-  String get labelLocating => '위치 확인 중...';
-
-  @override
-  String get labelLocationUnknownPermission => '알 수 없음(권한 없음)';
-
-  @override
-  String get labelLocationUnknown => '알 수 없음';
-
-  @override
-  String get msgClockInSuccess => '출근 기록 완료';
-
-  @override
-  String get msgClockInBeforeClockOut => '먼저 출근 기록을 해주세요';
-
-  @override
-  String get msgClockOutSuccess => '퇴근 기록 완료';
-
-  @override
-  String get msgUpdateClockInFailed => '퇴근 기록 후에는 출근 시간을 수정할 수 없습니다';
-
-  @override
-  String get msgUpdateClockInSuccess => '출근 시간이 수정되었습니다';
-
-  @override
-  String get msgUpdateClockOutSuccess => '퇴근 시간이 수정되었습니다';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return '퇴근 완료. 근무: $hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return '업데이트. 근무: $hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => '먼저 출근 기록을 해주세요';
-
-  @override
-  String get msgUndoClockOutNoMatch =>
-      '해당하는 출퇴근 기록을 찾지 못했습니다. 퇴근 상태는 해제되었습니다. 캘린더에서 확인하거나 삭제해 주세요';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job 근무 $hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => '먼저 근무를 추가해주세요';
-
-  @override
-  String get msgPleaseSetHourlyBase => '먼저 시급 기준을 설정해주세요';
 
   @override
   String get msgPleaseSetSalary => '먼저 급여를 설정해주세요';
@@ -193,89 +120,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labelPleaseSelectJob => '근무지를 선택해주세요';
-
-  @override
-  String get labelPleaseSetCompanyName => '먼저 회사명을 설정해주세요';
-
-  @override
-  String get labelJobDefault => '근무';
-
-  @override
-  String get btnUpdateClock => '출퇴근 수정';
-
-  @override
-  String get labelNotClocked => '미기록';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time 기록 완료';
-  }
-
-  @override
-  String get btnClockIn => '출근 기록';
-
-  @override
-  String get btnClockOut => '퇴근 기록';
-
-  @override
-  String get btnClocked => '기록 완료';
-
-  @override
-  String get incompletePunchBannerTitle => '미완료 출퇴근';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time 출근함, 퇴근 미기록';
-  }
-
-  @override
-  String get btnMakeUpClockOut => '퇴근 기록하기';
-
-  @override
-  String get btnClockOutNow => '지금 퇴근';
-
-  @override
-  String get btnDismissIncompletePunch => '포기';
-
-  @override
-  String get dialogDismissIncompleteTitle => '이 출근 기록을 포기할까요?';
-
-  @override
-  String get dialogDismissIncompleteContent =>
-      '해당 날짜의 출근 기록이 삭제되며 근무 시간에 포함되지 않습니다.';
-
-  @override
-  String get notificationIncompletePunchTitle => '미완료 출퇴근';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time 출근함 — 퇴근을 기록해 주세요';
-  }
-
-  @override
-  String get labelLoginClick => '탭하여 로그인';
-
-  @override
-  String get labelGuestMode => '게스트 모드';
-
-  @override
   String get labelClickAvatarLogin => '로그인하여 데이터 동기화';
 
   @override
   String get labelDataEncryptionOn => '데이터 암호화 보호 활성화';
 
   @override
-  String get labelUser => '사용자';
-
-  @override
   String get labelNotLoggedIn => '미로그인';
-
-  @override
-  String get labelClockIn => '출근';
-
-  @override
-  String get labelClockOut => '퇴근';
 
   @override
   String get notificationClockInTitle => '좋은 아침! 출근 기록을 잊지 마세요';
@@ -366,9 +217,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get btnLoginImmediately => '지금 로그인';
 
   @override
-  String get menuVipStatus => '프리미엄 상태';
-
-  @override
   String get labelActivated => '이용 중';
 
   @override
@@ -410,9 +258,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get proLinkPrivacy => '개인정보 처리방침';
-
-  @override
-  String get proFeatureAi => 'AI 어시스턴트 일일 이용 한도 상향';
 
   @override
   String get proFeatureBackup => '데이터를 클라우드에 자동 백업';
@@ -505,9 +350,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get exportFormatPdf => 'PDF 보고서';
 
   @override
-  String get exportPdfTitle => '근무 보고서';
-
-  @override
   String get menuAutoBackup => '자동 백업';
 
   @override
@@ -555,17 +397,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get msgLoginRequiredBackupNow => '데이터 백업을 위해 먼저 로그인해주세요';
-
-  @override
-  String menuInvite(Object count) {
-    return '친구 초대 ($count명 초대됨)';
-  }
-
-  @override
-  String get menuInviteSubtitle => '신규 사용자 초대 시 양쪽 모두 VIP 기간 획득';
-
-  @override
-  String get menuInputInviteCode => '초대 코드 입력';
 
   @override
   String get menuSettings => '설정';
@@ -658,11 +489,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get export_button_share => '공유';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'Device ID: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '출근 5분 전';
@@ -832,15 +658,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dialogSetAttendanceDayDesc => '급여 주기는 매월 해당 날짜부터 계산됩니다';
 
   @override
-  String get hintInputAttendanceDay => '날짜 입력 (1-31)';
-
-  @override
-  String get suffixDay => '일';
-
-  @override
-  String get dialogSetWorkDaysTitle => '근무일 설정';
-
-  @override
   String get sectionCurrentWorkSystem => '현재 근무 제도';
 
   @override
@@ -850,18 +667,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingSalarySettings => '급여 설정';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return '기본급：$salary원/월';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => '초과근무/시급';
-
-  @override
   String get settingAttendanceCycle => '정산 주기';
-
-  @override
-  String get payPeriodSettingsTitle => '정산 주기';
 
   @override
   String get payPeriodSettingsPageTitle => '정산 주기 설정';
@@ -919,18 +725,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => '초과근무 수당 정산 주기';
-
-  @override
-  String get overtimePayPeriodSplitDesc => '초과근무 수당은 급여 주기와 별도로 설정할 수 있습니다';
-
-  @override
   String get overtimePayPeriodStartDesc => '매월 시작일';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return '초과근무 수당 주기: $range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -950,22 +745,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overtimePayPeriodModeCustom => '사용자 지정(매월 특정일부터)';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return '급여 주기: $range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return '초과근무 수당 주기: $range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '$startDay일~다음달 $endDay일';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => '1일~말일';
 
   @override
   String get labelAttendanceCyclePickerDefault => '매월 1일~말일';
@@ -974,9 +756,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return '매월 $startDay일~다음달 $endDay일';
   }
-
-  @override
-  String get settingMonthlyStandardHours => '월 소정근로시간';
 
   @override
   String get settingWorkDays => '근무일 설정';
@@ -1063,91 +842,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelHourlySalary => '시급';
 
   @override
-  String get labelDeduction => '공제';
-
-  @override
-  String get sectionOvertimeSettings => '초과근무 급여 설정';
-
-  @override
-  String get labelOvertimeMultiplier => '초과근무 배율：';
-
-  @override
   String get dialogConfirmSaveTitle => '저장 확인';
 
   @override
   String get btnSave => '저장';
 
   @override
-  String get btnSaveChanges => '수정 저장';
-
-  @override
   String get msgSaveSuccess => '저장 완료';
-
-  @override
-  String get overtimeNormal => '평일 초과근무';
-
-  @override
-  String get overtimeWeekend => '주말 초과근무';
-
-  @override
-  String get overtimeHoliday => '공휴일 초과근무';
-
-  @override
-  String get actionAdd => '추가';
-
-  @override
-  String get titleHourlyWage => '시급';
-
-  @override
-  String get hintInputName => '이름을 입력해주세요';
-
-  @override
-  String get hintInputRate => '금액을 입력해주세요';
-
-  @override
-  String get overtimeNight => '야간 근무';
-
-  @override
-  String get overtimeOther => '기타 초과근무';
-
-  @override
-  String get labelNormal => '평일';
-
-  @override
-  String get labelWeekend => '주말';
-
-  @override
-  String get labelHoliday => '공휴일';
 
   @override
   String get labelWeekday => '평일';
 
   @override
-  String get labelRestDay => '휴무일';
-
-  @override
-  String get labelHolidayDay => '공휴일';
-
-  @override
-  String get labelStatutoryHoliday => '주휴일';
-
-  @override
   String get labelWorkDayType => '근무일 종류';
-
-  @override
-  String get labelNight => '야간';
-
-  @override
-  String get labelOther => '기타';
 
   @override
   String get suffixMultiplier => '배';
 
   @override
   String get currencySymbol => '₩';
-
-  @override
-  String get suffixHourlyRate => '₩/h';
 
   @override
   String get tabOvertimeStats => '초과근무 통계';
@@ -1168,9 +881,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelOvertimeDurationDist => '초과근무 시간 분포';
 
   @override
-  String get labelSummary => '요약';
-
-  @override
   String get labelOvertimeOverview => '초과근무 개요';
 
   @override
@@ -1181,9 +891,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get labelNoOvertimeData => '이번 주기에 초과근무 데이터가 없습니다';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => '초과근무 수당 분석';
 
   @override
   String get labelNoData => '데이터 없음';
@@ -1249,14 +956,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelHourlyWorkIncome => '시급 급여';
 
   @override
-  String get btnDeletePermanent => '완전 삭제';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return '편집 - $name';
-  }
-
-  @override
   String get labelItemName => '항목명';
 
   @override
@@ -1265,11 +964,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String dialogAddTitle(Object title) {
     return '$title 항목 추가';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return '$title 항목 직접 추가';
   }
 
   @override
@@ -1391,29 +1085,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelDurationWork => '근무 시간';
 
   @override
-  String get labelDurationComprehensive => '총 근무 시간';
-
-  @override
-  String get labelHourlyMultiplier => '시급 배율';
-
-  @override
-  String get btnConfirmOvertime => '초과근무 확인';
-
-  @override
-  String get btnConfirmHourly => '근무 확인';
-
-  @override
-  String get btnConfirmComprehensive => '근무 시간 확인';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return '$label 직접 입력';
-  }
-
-  @override
-  String get hintMultiplier => '예: 1.25, 2.5...';
-
-  @override
   String get labelStartTime => '시작 시간';
 
   @override
@@ -1435,24 +1106,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelClickToEdit => '탭하여 수정';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return '시급: $value';
-  }
-
-  @override
   String get hintRemark => '메모를 입력해주세요...';
 
   @override
   String get labelDateColon => '날짜：';
-
-  @override
-  String get labelSettlementMultiplierColon => '정산 배율：';
-
-  @override
-  String get msgConfirmSave => '위 정보를 저장하시겠습니까？';
-
-  @override
-  String get titleConfirmModify => '수정 확인';
 
   @override
   String get labelOvertimeMultiplierSimple => '초과근무 배율';
@@ -1462,22 +1119,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get suffixMinute => '분';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => '근무 제도 변경';
-
-  @override
-  String get dialogSwitchSystemTitle => '근무 제도 변경';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return '\"$title\" 제도로 변경하시겠습니까? 변경 후 일부 계산 방식이 달라질 수 있습니다.';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return '\"$title\" 제도로 변경되었습니다';
-  }
 
   @override
   String get labelSelected => '선택됨';
@@ -1666,9 +1307,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get msgConfirmSaveDeduction => '현재 공제 설정을 저장하시겠습니까？';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return '공제 항목 \"$name\"을 삭제할까요? 삭제하면 목록에서 사라집니다.';
   }
@@ -1741,27 +1379,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labelDeductionAmount => '공제 금액';
-
-  @override
-  String get suffixYuan => '원';
-
-  @override
-  String get dialogTitleAddCustomItem => '직접 추가';
-
-  @override
-  String get hintEnterItemName => '항목명을 입력해주세요';
-
-  @override
   String get hintEnterAmount => '금액을 입력해주세요';
-
-  @override
-  String get appBarTitleDeductionItems => '공제 항목';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return '금액: ₩$amount';
-  }
 
   @override
   String get btnAddCustomItem => '항목 직접 추가';
@@ -1830,12 +1448,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortWeekdaySat => '토';
 
   @override
-  String get titleSelectWorkSystem => '급여 및 근무 제도 설정';
-
-  @override
-  String get settingsWorkHourMode => '근무 제도';
-
-  @override
   String get settingsSalaryRelated => '근무와 급여';
 
   @override
@@ -1852,33 +1464,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get menuCountry => '국가/지역';
-
-  @override
-  String get areaTaiwan => '대만';
-
-  @override
-  String get areaJapan => '일본';
-
-  @override
-  String get areaKorea => '한국';
-
-  @override
-  String get areaHongkong => '홍콩';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '중국어(간체)';
-
-  @override
-  String get languageZhHant => '중국어(번체)';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => '언어 설정';
@@ -2009,9 +1594,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelIncomeDetail => '수입 상세';
 
   @override
-  String get btnReset => '초기화';
-
-  @override
   String get hintClickToSelect => '탭하여 선택';
 
   @override
@@ -2075,28 +1657,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get allowanceHoursTotal => '근무 시간';
 
   @override
-  String get allowanceHoursCustom => '사용자 지정';
-
-  @override
-  String get allowanceHoursTitle => '시간 수';
-
-  @override
   String get allowanceHintHours => '시간 입력';
 
   @override
   String get allowanceUnitHour => '시간';
 
   @override
-  String get allowanceMsgInputValidHours => '유효한 시간을 입력하세요';
-
-  @override
   String get allowanceConditionTitle => '지급 조건';
 
   @override
   String get allowanceConditionNone => '조건 없음 — 항상 지급';
-
-  @override
-  String get allowanceConditionEnabled => '조건 충족 시 지급';
 
   @override
   String get allowanceConditionMonthlyEnabled => '출근 일수가 충분할 때만 지급';
@@ -2127,9 +1697,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get allowanceConditionThreshold => '하루 최소';
-
-  @override
-  String get allowanceConditionDailyThreshold => '일일 달성';
 
   @override
   String get allowanceConditionMinDays => '출근';
@@ -2239,25 +1806,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get overtimeTypeShort => '초과근무';
 
   @override
-  String get attendanceTitle => '출퇴근 기록 설정';
-
-  @override
-  String get attendanceAutoCalc => '퇴근 기록 시 근무 시간 자동 계산';
-
-  @override
-  String get attendanceRest4to8 => '4~8시간 휴식 시간';
-
-  @override
-  String get attendanceRestOver8 => '8시간 초과 휴식 시간';
-
-  @override
   String get attendanceRestNoDeduct => '휴식 시간 공제 없음';
-
-  @override
-  String get attendanceRestDeduct30 => '30분 공제';
-
-  @override
-  String get attendanceRestDeduct1h => '1시간 공제';
 
   @override
   String get breakDeductionTitle => '휴식 규칙';
@@ -2302,16 +1851,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '출퇴근 시각에 알림을 받습니다. 「근무조별 출퇴근 알림」과 독립적으로 함께 켤 수 있습니다.';
 
   @override
-  String get workScheduleNotSet => '미설정';
-
-  @override
   String get workScheduleOvertimeSection => '초과근무 계산';
-
-  @override
-  String get workScheduleSummaryReminderOn => '알림 켜짐';
-
-  @override
-  String get workScheduleSummaryReminderOff => '알림 꺼짐';
 
   @override
   String get workScheduleOvertimeByEndTime => '퇴근 시간으로 초과근무 자동 계산';
@@ -2321,190 +1861,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '켜면 실제 퇴근이 위에서 설정한 퇴근 시간을 넘는 부분이 자동으로 초과근무로 계산됩니다.';
 
   @override
-  String get attendanceWorkScheduleEntry => '고정 출퇴근 시간 및 알림';
-
-  @override
-  String get workScheduleNormalEndTime => '정상 퇴근 시간';
-
-  @override
-  String get workScheduleNormalEndTimeHint => '초과근무 시작 시점, 예: 17:00';
-
-  @override
-  String get workScheduleClockInOptional => '선택, 기록 사전 입력용';
-
-  @override
-  String get workScheduleDailyTimesHint =>
-      '실제 출퇴근 시간은 기록 창 또는 출퇴근 기록에서 입력하세요. 이 페이지에서는 설정하지 않습니다.';
-
-  @override
-  String get workScheduleSummaryOff => '총 근무시간으로 계산';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return '$time 이후 초과근무';
-  }
-
-  @override
   String get attendanceClockInReminder => '출근 기록 알림';
 
   @override
   String get attendanceClockOutReminder => '퇴근 기록 알림';
-
-  @override
-  String get attendanceFixedReminderSection => '고정 출퇴근 알림';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      '매일 같은 출퇴근 시간에 적합합니다. 「근무조별 출퇴근 알림」과 독립이며 함께 켤 수 있습니다.';
-
-  @override
-  String get attendanceShiftReminderSection => '근무조별 출퇴근 알림';
-
-  @override
-  String get attendanceShiftReminderHint =>
-      '교대 근무에 적합합니다. 근무조마다 요일과 시간을 따로 설정할 수 있습니다.';
-
-  @override
-  String get attendanceHoursCalcSection => '근무시간 계산';
-
-  @override
-  String get attendanceShortcutSection => '홈 화면 바로가기';
-
-  @override
-  String get attendanceShortcutHint =>
-      '바로가기를 추가하면 한 번 탭으로 출퇴근할 수 있습니다. 표시 이름은 상태에 따라 자동으로 바뀝니다.';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone에서는 두 가지 방법이 있습니다. 앱 아이콘을 길게 누르거나, 「단축어」에서 이 앱의 「출퇴근 기록」을 찾아 홈 화면에 추가하세요.';
-
-  @override
-  String get attendanceShortcutIosSectionHint =>
-      'iPhone에서는 두 가지 방법을 제공합니다. 하나만 쓰거나 둘 다 써도 됩니다.';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      '이 iOS 버전에서는 앱 아이콘을 길게 눌러 출퇴근하는 방식만 사용할 수 있습니다.';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => '앱 아이콘 길게 누르기';
-
-  @override
-  String get attendanceShortcutIosMethod1Title => '방법 1: 앱 아이콘 길게 누르기';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return '사용 설정 후 홈 화면의 $appName를 길게 누르고 「출근 기록」또는 「퇴근 기록」을 탭하세요.';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title => '방법 2: 「단축어」→ 홈 화면에 추가';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '「단축어」앱에 $appName의 「출퇴근 기록」이 자동으로 나타납니다. 길게 누르기 →「홈 화면에 추가」한 뒤, 탭 한 번으로 출근·다시 탭하면 퇴근합니다.';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction => '길게 누르기 출퇴근 사용';
-
-  @override
-  String get attendanceShortcutIosCreateHome => '「단축어」열어서 추가';
-
-  @override
-  String get attendanceShortcutIosGuideTitle => '홈 화면에 추가 (탭으로 출퇴근)';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. 「단축어」에서 이 앱의 「출퇴근 기록」을 찾으세요(출퇴근 전용 아이콘이 표시됩니다)\n2. 길게 누르기 →「홈 화면에 추가」\n3. 이름이 「출퇴근 기록」인지 확인한 뒤 추가하세요\n\n홈 화면이 앱 아이콘인 경우: 아래에서 출퇴근 아이콘을 사진에 저장한 뒤, 추가할 때 아이콘을 탭해 그 사진을 선택하세요.';
-
-  @override
-  String get attendanceShortcutIosCopyLink => '출퇴근 링크 복사';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => '「단축어」열기';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed =>
-      '「단축어」를 열 수 없습니다. 직접 열어 주세요.';
-
-  @override
-  String get attendanceShortcutIosShareIcon => '출퇴근 아이콘 저장';
-
-  @override
-  String get attendanceShortcutIosIconShared => '공유 메뉴에서 사진에 저장하세요';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed => '출퇴근 아이콘을 저장하지 못했습니다';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => '출퇴근 링크가 복사되었습니다';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      '길게 누르기 출퇴근이 켜졌습니다. 홈 화면 앱 아이콘을 길게 눌러 사용하세요.';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => '길게 누르기 출퇴근: 켜짐';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => '길게 누르기 출퇴근: 꺼짐';
-
-  @override
-  String get attendanceShortcutCreate => '바로가기 추가';
-
-  @override
-  String get attendanceShortcutUpdateLabel => '표시 이름 새로고침';
-
-  @override
-  String get attendanceShortcutPinned => '바로가기 추가됨';
-
-  @override
-  String get attendanceShortcutNotPinned => '아직 추가되지 않음';
-
-  @override
-  String get attendanceShortcutNotSupported => '이 기기에서는 지원되지 않습니다';
-
-  @override
-  String get attendanceShortcutPinRequested => '시스템 대화상자에서 추가를 확인하세요';
-
-  @override
-  String get attendanceShortcutPinFailed => '바로가기 추가 실패';
-
-  @override
-  String get attendanceShortcutCreated => '바로가기가 추가되었습니다';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return '현재 표시: $action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => '표시 이름이 업데이트되었습니다';
-
-  @override
-  String get shortcutLabelClockToggle => '출퇴근 기록';
-
-  @override
-  String get shortcutLabelClockIn => '출근 기록';
-
-  @override
-  String get shortcutLabelClockOut => '퇴근 기록';
-
-  @override
-  String get shortcutLongLabelClockIn => '탭하여 출근 기록';
-
-  @override
-  String get shortcutLongLabelClockOut => '탭하여 퇴근 기록';
-
-  @override
-  String get shortcutLabelDoneToday => '오늘 완료';
-
-  @override
-  String get shortcutLongLabelDoneToday => '오늘 출퇴근 완료';
-
-  @override
-  String get msgShortcutAlreadyDoneToday => '오늘 출퇴근이 모두 완료되었습니다';
 
   @override
   String get shiftReminderSettingsTitle => '근무조별 출퇴근 알림 설정';
@@ -2536,9 +1896,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get attendanceWorkHoursReminder => '근무 시간 기록 알림';
-
-  @override
-  String get settingsAttendanceClockReminder => '출퇴근 기록 알림';
 
   @override
   String get attendanceWorkHoursReminderTime => '알림 시간';
@@ -2611,12 +1968,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get msgInputValidLeaveDuration => '올바른 휴가 시간을 입력해주세요';
-
-  @override
-  String get msgInputValidOvertimeWage => '유효한 초과근무 수당을 입력해주세요';
-
-  @override
-  String get msgInputWorkDuration => '근무 시간을 입력해주세요';
 
   @override
   String get labelLeaveType => '휴가 종류';
@@ -2704,16 +2055,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hintInputAmount => '금액을 입력해주세요';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return '자동 계산 실패：$error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return '전체 기록 $hours';
-  }
 
   @override
   String get suffixHours => '시간';
@@ -2920,10 +2261,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labelMonthlyStandardHours => '월 소정근로시간';
 
   @override
-  String get hintMonthlyStandardHours =>
-      '월말 누적 근무시간이 이 값을 초과하면 초과분을 연장근로로 계산합니다.';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return '기본값：$workDays개 근무일 × 8시간 (주말 및 공휴일 제외)';
   }
@@ -2931,62 +2268,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get hintMonthlyStandardHoursGrid =>
       '월을 선택하여 해당 월의 소정근로시간을 설정할 수 있습니다. 설정하지 않은 달은 근무일(주말 및 공휴일 제외) × 8시간으로 자동 계산됩니다.';
-
-  @override
-  String get onboardingSelectTitle => '급여 계산 방식을 선택해 주세요';
-
-  @override
-  String get onboardingSkipSetup => '나중에 설정하기';
-
-  @override
-  String get onboardingOptionTitle0 => '월급제 (고정 근무시간)';
-
-  @override
-  String get onboardingOptionDesc0 => '매일 8시간 근무, 주 5일(주말 휴무) 근무';
-
-  @override
-  String get onboardingOptionTitle1 => '월급제 (교대 / 변형 근무시간)';
-
-  @override
-  String get onboardingOptionDesc1 =>
-      '근무표가 고정되지 않으며, 하루 소정 근무시간이 8시간을 넘을 수 있습니다';
-
-  @override
-  String get onboardingOptionTitle2 => '시급 또는 일급';
-
-  @override
-  String get onboardingOptionDesc2 => '시급 또는 일급으로 일하며, 총 급여를 계산하고 싶은 분';
-
-  @override
-  String get onboardingOptionTitle3 => '선택적 근로시간제';
-
-  @override
-  String get onboardingOptionDesc3 =>
-      '매일 연장근로를 따로 계산하지 않고, 월말에 월 소정근로시간 초과분을 합산합니다';
-
-  @override
-  String get onboarding2Title => '무엇을 기록하시겠습니까?';
-
-  @override
-  String get onboarding2OptionTitle0 => '「초과근무 시간」만 기록하고 싶습니다';
-
-  @override
-  String get onboarding2OptionDesc0 =>
-      '매일 출퇴근 기록이 필요 없고, 추가 수당만 빠르게 계산하려는 분에게 적합합니다.';
-
-  @override
-  String get onboarding2OptionTitle1 => '「출퇴근 시간」을 기록하고 싶습니다';
-
-  @override
-  String get onboarding2OptionDesc1 =>
-      '총 근무시간과 초과근무를 자동 계산합니다. 출퇴근 기록 대조가 필요한 분에게 적합합니다.';
-
-  @override
-  String get onboarding2OptionTitle2 => '「매일 총 근무시간」을 기록하고 싶습니다';
-
-  @override
-  String get onboarding2OptionDesc2 =>
-      '오늘 근무한 시간을 직접 입력합니다. 교대 근무제나 빠르게 기록하려는 분에게 적합합니다.';
 
   @override
   String get labelFormulaShort => '공식：';
@@ -3126,9 +2407,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get labelMonthlyQuotaExcess => '월 소정 초과';
-
-  @override
-  String get hintThresholdQuotaExcess => '실제 근무 시간에서 월 소정 근로시간을 뺀 값입니다.';
 
   @override
   String get labelThresholdPremiumBreakdown => '할증임금 내역';
@@ -3437,9 +2715,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scheduleHolidaySkipNote => '공휴일. 이 날은 쉬고, 이후 근무는 뒤로 밀림';
 
   @override
-  String get scheduleEditDay => '이 날 수정';
-
-  @override
   String get scheduleFollowRule => '규칙대로';
 
   @override
@@ -3447,12 +2722,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scheduleClearDay => '이 날 해제';
-
-  @override
-  String get scheduleThisDayEmpty => '근무 없음';
-
-  @override
-  String get scheduleThisDayRest => '휴무';
 
   @override
   String get scheduleSave => '저장';

@@ -1,5 +1,3 @@
 "CFBundleDisplayName" = "薪水算算老闆版";
 "CFBundleName" = "薪水算算老闆版";
-"NSLocationWhenInUseUsageDescription" = "用于打卡时记录您的位置。";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "用于打卡时记录您的位置（仅在使用 App 时需要定位权限）。";
 "NSUserNotificationUsageDescription" = "用于工作提醒。";

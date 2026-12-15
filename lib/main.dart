@@ -11,7 +11,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_note_app/l10n/app_localizations.dart';
 import 'splash_page.dart';
 import 'utils/notification_helper.dart';
-import 'utils/clock_shortcut_helper.dart';
 import 'utils/language_provider.dart';
 import 'utils/country_provider.dart';
 import 'utils/break_deduction_config.dart';
@@ -42,8 +41,6 @@ void main() async {
       statusBarBrightness: Brightness.light,
     ),
   );
-
-  await ClockShortcutHelper.initialize();
 
   // 自建假别进内存后再开 UI，避免 isPaidLeaveType 读到空缓存
   await LeaveTypeCatalog.ensureLoaded();

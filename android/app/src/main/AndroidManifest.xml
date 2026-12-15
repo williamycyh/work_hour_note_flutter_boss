@@ -61,9 +61,6 @@
 
     <!-- AI voice input -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Clock-in location -->
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Attendance / work-hour reminders (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Reschedule reminders after device reboot -->

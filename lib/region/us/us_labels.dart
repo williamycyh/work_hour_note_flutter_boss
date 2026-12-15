@@ -32,27 +32,6 @@ class UsLabels {
   static const leaveSick = 'Sick Leave';
   static const leaveOther = 'Other Leave';
 
-  // —— 首次引导（美国固定英文，不跟 App 语言翻译）——
-  static const onboardingTitle0 = 'Salary (OT only)';
-  static const onboardingDesc0 =
-      'Salaried nonexempt: track overtime pay under FLSA or California rules';
-  static const onboardingTitle1 = 'Salary (full time record)';
-  static const onboardingDesc1 =
-      'Log full workdays; overtime follows Federal or California rules';
-  static const onboardingTitle2 = 'Hourly or day rate';
-  static const onboardingDesc2 =
-      'Paid by the hour or by the day — track hours, overtime, tips, and total pay';
-
-  static const onboarding2Title0 = 'Just record overtime';
-  static const onboarding2Desc0 =
-      'Skip clock-in/out. Enter overtime hours and get OT pay quickly.';
-  static const onboarding2Title1 = 'Record clock-in / clock-out';
-  static const onboarding2Desc1 =
-      'Auto-calculates hours and overtime. Good for matching a time clock.';
-  static const onboarding2Title2 = 'Record daily total hours';
-  static const onboarding2Desc2 =
-      'Enter how many hours you worked today. Good for shifts or quick logging.';
-
   static const rateSectionTitle = 'Overtime rules';
   static const rateSectionHint =
       'Defaults follow FLSA (Federal) or California Labor Code §510. '

@@ -3,8 +3,6 @@
     "@appTitle": {
         "description": "The title of the application"
     },
-    "tabHome": "หน้าแรก",
-    "tabClockIn": "ลงเวลา",
     "tabMine": "โปรไฟล์",
     "btnAddOvertime": "ล่วงเวลา",
     "btnAddRecord": "บันทึกชั่วโมง",
@@ -14,7 +12,6 @@
     "labelWorkIncome": "รายได้โดยประมาณ",
     "actionCalendar": "ปฏิทิน",
     "actionExport": "ส่งออก",
-    "actionBackup": "สำรองข้อมูล",
     "actionStatistics": "สถิติ",
     "sectionTodayRecords": "บันทึกวันนี้",
     "emptyTodayRecords": "ไม่มีบันทึกวันนี้ แตะเพื่อเพิ่ม",
@@ -25,19 +22,15 @@
     "btnCancel": "ยกเลิก",
     "btnDelete": "ลบ",
     "btnConfirm": "ยืนยัน",
-    "btnStart": "เริ่มต้น",
     "splashTagline": "บันทึกชั่วโมง คำนวณเงินเดือนง่ายขึ้น",
-    "splashAgreeText": "เมื่อแตะ \"เริ่มต้น\" ถือว่าคุณยอมรับ",
     "loginAgreePrefix": "เมื่อสมัครหรือเข้าสู่ระบบ ถือว่าคุณยอมรับ",
     "loginAgreeAnd": "และ",
-    "splashPrivacyPolicy": "นโยบายความเป็นส่วนตัว",
     "labelJobFilter": "กรองงาน: ",
     "labelAllJobs": "งานทั้งหมด",
     "labelSelectColor": "เลือกสี",
     "labelRecordColorHint": "เลือกสีเพื่อทำเครื่องหมายบันทึกนี้ จะแสดงในปฏิทินและรายการหน้าแรก",
     "btnLogin": "เข้าสู่ระบบ",
     "msgBackupStarted": "กำลังสำรองข้อมูล...",
-    "msgBackupCompleted": "สำรองข้อมูลเสร็จสิ้น",
     "msgBackupFailed": "สำรองข้อมูลล้มเหลว: {error}",
     "@msgBackupFailed": {
         "placeholders": {
@@ -51,38 +44,7 @@
         }
     },
     "msgBackupNothingPending": "ไม่มีข้อมูลที่ต้องสำรอง",
-    "labelLocating": "กำลังระบุตำแหน่ง...",
-    "labelLocationUnknownPermission": "ไม่ทราบ (ไม่มีสิทธิ์)",
-    "labelLocationUnknown": "ไม่ทราบ",
-    "msgClockInSuccess": "ลงเวลาเข้างานสำเร็จ",
-    "msgClockInBeforeClockOut": "กรุณาลงเวลาเข้างานก่อน",
-    "msgClockOutSuccess": "ลงเวลาออกงานสำเร็จ",
-    "msgUpdateClockInFailed": "ไม่สามารถแก้ไขเวลาเข้างานหลังลงเวลาออกงานแล้ว",
-    "msgUpdateClockInSuccess": "อัปเดตเวลาเข้างานแล้ว",
-    "msgUpdateClockOutSuccess": "อัปเดตเวลาออกงานแล้ว",
-    "msgClockOutSuccessWithHours": "ออกงานแล้ว ชั่วโมง: {hours}",
-    "@msgClockOutSuccessWithHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
-    "msgUpdateClockOutSuccessWithHours": "อัปเดตแล้ว ชั่วโมง: {hours}",
-    "@msgUpdateClockOutSuccessWithHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
-    "msgPleaseClockInFirst": "กรุณาลงเวลาเข้างานก่อน",
-    "msgUndoClockOutNoMatch": "ไม่พบบันทึกการลงเวลาที่ตรงกัน สถานะออกงานถูกยกเลิกแล้ว กรุณาตรวจสอบหรือลบในปฏิทิน",
-    "msgJobWorkHours": "{job} ทำงาน {hours}",
-    "@msgJobWorkHours": {
-        "placeholders": {
-            "job": {},
-            "hours": {}
-        }
-    },
     "msgPleaseAddJobFirst": "กรุณาเพิ่มงานก่อน",
-    "msgPleaseSetHourlyBase": "กรุณาตั้งค่าค่าแรงรายชั่วโมงก่อน",
     "msgPleaseSetSalary": "กรุณาตั้งค่าเงินเดือนก่อน",
     "msgSaveFailed": "บันทึกล้มเหลว: {error}",
     "@msgSaveFailed": {
@@ -90,57 +52,9 @@
             "error": {}
         }
     },
-    "labelPleaseSelectJob": "กรุณาเลือกงาน",
-    "labelPleaseSetCompanyName": "กรุณาตั้งชื่อบริษัทก่อน",
-    "labelJobDefault": "งาน",
-    "btnUpdateClock": "อัปเดตเวลา",
-    "labelNotClocked": "ยังไม่ได้ลงเวลา",
-    "msgClockedAt": "ลงเวลาแล้ว {time}",
-    "@msgClockedAt": {
-        "placeholders": {
-            "time": {}
-        }
-    },
-    "btnClockIn": "ลงเวลาเข้างาน",
-    "btnClockOut": "ลงเวลาออกงาน",
-    "btnClocked": "ลงเวลาแล้ว",
-    "incompletePunchBannerTitle": "การลงเวลายังไม่ครบ",
-    "incompletePunchBannerMessage": "{date} {time} เข้างานแล้ว ยังไม่ออกงาน",
-    "@incompletePunchBannerMessage": {
-        "placeholders": {
-            "date": {
-                "type": "String"
-            },
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "btnMakeUpClockOut": "ลงเวลาออกงาน",
-    "btnClockOutNow": "ออกงานทันที",
-    "btnDismissIncompletePunch": "ยกเลิก",
-    "dialogDismissIncompleteTitle": "ยกเลิกการลงเวลานี้?",
-    "dialogDismissIncompleteContent": "จะลบการลงเวลาเข้างานของวันนั้น และจะไม่นับเป็นชั่วโมงทำงาน",
-    "notificationIncompletePunchTitle": "มีการลงเวลาที่ยังไม่ครบ",
-    "notificationIncompletePunchBody": "{date} {time} เข้างานแล้ว — กรุณาลงเวลาออกงาน",
-    "@notificationIncompletePunchBody": {
-        "placeholders": {
-            "date": {
-                "type": "String"
-            },
-            "time": {
-                "type": "String"
-            }
-        }
-    },
-    "labelLoginClick": "แตะเพื่อเข้าสู่ระบบ",
-    "labelGuestMode": "โหมดแขก",
     "labelClickAvatarLogin": "เข้าสู่ระบบเพื่อซิงค์ข้อมูล",
     "labelDataEncryptionOn": "เปิดใช้การเข้ารหัสข้อมูลแล้ว",
-    "labelUser": "ผู้ใช้",
     "labelNotLoggedIn": "ยังไม่เข้าสู่ระบบ",
-    "labelClockIn": "ลงเวลาเข้างาน",
-    "labelClockOut": "ลงเวลาออกงาน",
     "notificationClockInTitle": "สวัสดีตอนเช้า! อย่าลืมลงเวลาเข้างาน",
     "notificationClockInBody": "พร้อมทำงานแล้วหรือยัง? อย่าลืมลงเวลาเริ่มงาน!",
     "notificationClockOutTitle": "เยี่ยมมาก! ถึงเวลาลงเวลาออกงาน",
@@ -191,7 +105,6 @@
     "msgInviteCodeFailed": "แลกรหัสล้มเหลว ตรวจสอบรหัสหรือว่าแลกไปแล้ว",
     "btnLogout": "ออกจากระบบ",
     "btnLoginImmediately": "เข้าสู่ระบบเลย",
-    "menuVipStatus": "สถานะ Pro",
     "labelActivated": "เปิดใช้งานแล้ว",
     "labelNotActivated": "ยังไม่เปิดใช้งาน",
     "menuPro": "{appName} พรีเมียม",
@@ -206,7 +119,6 @@
     "proLinkTerms": "เงื่อนไขการใช้บริการ",
     "proLinkPrivacy": "นโยบายความเป็นส่วนตัว",
     "proPaywallSubtitle": "สำรองอัตโนมัติ กู้คืนจากคลาวด์ และส่งออกรายงาน",
-    "proFeatureAi": "ใช้ผู้ช่วย AI ได้มากขึ้นต่อวัน",
     "proFeatureBackup": "สำรองข้อมูลขึ้นคลาวด์อัตโนมัติ",
     "proFeatureRestore": "กู้คืนข้อมูลจากคลาวด์",
     "proFeatureExport": "ส่งออกรายงานเวลาทำงานและเงินเดือน",
@@ -235,7 +147,6 @@
     "proBadgeLabel": "พรีเมียม",
     "exportFormatCsv": "CSV",
     "exportFormatPdf": "รายงาน PDF",
-    "exportPdfTitle": "รายงานเวลาทำงาน",
     "menuAutoBackup": "สำรองอัตโนมัติ",
     "msgLoginRequiredBackup": "กรุณาเข้าสู่ระบบเพื่อสำรองข้อมูล",
     "menuBackupNow": "สำรองตอนนี้",
@@ -265,14 +176,6 @@
     },
     "btnSyncNow": "ซิงค์เลย",
     "msgLoginRequiredBackupNow": "กรุณาเข้าสู่ระบบเพื่อสำรองข้อมูล",
-    "menuInvite": "เชิญเพื่อน ({count} คน)",
-    "@menuInvite": {
-        "placeholders": {
-            "count": {}
-        }
-    },
-    "menuInviteSubtitle": "เชิญผู้ใช้ใหม่ ทั้งคู่ได้รับ Pro",
-    "menuInputInviteCode": "ใส่รหัสเชิญ",
     "menuSettings": "การตั้งค่า",
     "menuAbout": "เกี่ยวกับแอป",
     "menuShareApp": "แชร์แอป",
@@ -312,12 +215,6 @@
     "export_history_next_cycle": "รอบถัดไป",
     "export_history_title": "ประวัติการส่งออก",
     "export_button_share": "แชร์",
-    "labelDeviceId": "รหัสอุปกรณ์: {deviceId}",
-    "@labelDeviceId": {
-        "placeholders": {
-            "deviceId": {}
-        }
-    },
     "reminderBefore5Min": "5 นาทีก่อนเริ่มงาน",
     "reminderBefore10Min": "10 นาทีก่อนเริ่มงาน",
     "reminderBefore15Min": "15 นาทีก่อนเริ่มงาน",
@@ -378,21 +275,10 @@
     "suffixHourlySalary": "/ชั่วโมง",
     "dialogSetAttendanceDayTitle": "ตั้งวันเริ่มรอบคำนวณเงินเดือน",
     "dialogSetAttendanceDayDesc": "รอบคำนวณเงินเดือนเริ่มในวันนี้ของทุกเดือน",
-    "hintInputAttendanceDay": "ใส่วันที่ (1-31)",
-    "suffixDay": "",
-    "dialogSetWorkDaysTitle": "ตั้งวันทำงาน",
     "sectionCurrentWorkSystem": "ระบบการทำงานปัจจุบัน",
     "sectionRelatedSettings": "การตั้งค่าที่เกี่ยวข้อง",
     "settingSalarySettings": "ตั้งค่าเงินเดือน",
-    "labelBaseSalary": "เงินเดือนฐาน: ฿{salary}/เดือน",
-    "@labelBaseSalary": {
-        "placeholders": {
-            "salary": {}
-        }
-    },
-    "labelOvertimeHourlySalary": "ค่าล่วงเวลา / ค่าจ้างรายชั่วโมง",
     "settingAttendanceCycle": "รอบคำนวณ",
-    "payPeriodSettingsTitle": "รอบคำนวณ",
     "payPeriodSettingsPageTitle": "ตั้งค่ารอบคำนวณ",
     "payPeriodSalaryCycleTitle": "รอบคำนวณเงินเดือน",
     "payPeriodSalaryCycleDesc": "ฐานเงินเดือน ค่าเบี้ยเลี้ยง หักเงิน และวันทำงานคำนวณตามรอบนี้",
@@ -412,29 +298,15 @@
     "@payPeriodSummaryWeekly": {"placeholders": {"weekday": {}}},
     "payPeriodSummaryBiweekly": "ทุก 2 สัปดาห์ {range}",
     "@payPeriodSummaryBiweekly": {"placeholders": {"range": {}}},
-    "overtimePayPeriodSplitTitle": "รอบคำนวณค่าล่วงเวลา",
-    "overtimePayPeriodSplitDesc": "ค่าล่วงเวลาคำนวณแยกจากรอบเงินเดือนได้",
     "overtimePayPeriodStartDesc": "วันเริ่มต้นของเดือน",
-    "overtimePayPeriodPreview": "รอบค่าล่วงเวลา: {range}",
-    "@overtimePayPeriodPreview": {"placeholders": {"range": {}}},
     "overtimePayPeriodStatsHint": "รอบค่าล่วงเวลา: {range}",
     "@overtimePayPeriodStatsHint": {"placeholders": {"range": {}}},
     "overtimePayPeriodModeSame": "เหมือนรอบเงินเดือน",
     "overtimePayPeriodModePrevious": "รอบก่อนหน้า",
     "overtimePayPeriodModeNext": "รอบถัดไป",
     "overtimePayPeriodModeCustom": "กำหนดเอง (เริ่มวันที่ของแต่ละเดือน)",
-    "overtimePayPeriodPreviewSalary": "รอบเงินเดือน: {range}",
-    "@overtimePayPeriodPreviewSalary": {"placeholders": {"range": {}}},
     "overtimePayPeriodPreviewOvertime": "รอบค่าล่วงเวลา: {range}",
     "@overtimePayPeriodPreviewOvertime": {"placeholders": {"range": {}}},
-    "labelAttendanceCycleCustom": "{startDay} ถึง {endDay} เดือนถัดไป",
-    "@labelAttendanceCycleCustom": {
-        "placeholders": {
-            "startDay": {},
-            "endDay": {}
-        }
-    },
-    "labelAttendanceCycleDefault": "วันที่ 1 ถึงสิ้นเดือน",
     "labelAttendanceCyclePickerDefault": "รายเดือน: วันที่ 1 ถึงสิ้นเดือน",
     "labelAttendanceCyclePickerOption": "รายเดือน: {startDay} ถึง {endDay} เดือนถัดไป",
     "@labelAttendanceCyclePickerOption": {
@@ -443,7 +315,6 @@
             "endDay": {}
         }
     },
-    "settingMonthlyStandardHours": "ชั่วโมงมาตรฐานรายเดือน",
     "settingWorkDays": "ตั้งค่าวันทำงาน",
     "workSystemOvertime": "ล่วงเวลาอย่างเดียว",
     "workSystemHourly": "รายชั่วโมงหรือรายวัน",
@@ -471,47 +342,23 @@
     "dialogChangeJobTitle": "เปลี่ยนงาน",
     "dialogChangeJobContent": "จะไปหน้าตั้งค่างานใหม่ ให้กรอกบริษัทและเงินเดือนใหม่ บันทึกเวลาและประวัติงานเดิมยังอยู่ และจะบันทึกเป็นงานใหม่ในประวัติเงินเดือน",
     "labelHourlySalary": "ค่าจ้างรายชั่วโมง",
-    "labelDeduction": "หัก",
-    "sectionOvertimeSettings": "ตั้งค่าล่วงเวลา",
-    "labelOvertimeMultiplier": "ตัวคูณล่วงเวลา:",
     "dialogConfirmSaveTitle": "ยืนยันการบันทึก",
     "btnSave": "บันทึก",
-    "btnSaveChanges": "บันทึกการเปลี่ยนแปลง",
     "msgSaveSuccess": "บันทึกสำเร็จ",
-    "overtimeNormal": "ค่าล่วงเวลาวันทำงานปกติ",
-    "overtimeWeekend": "ค่าทำงาน/ล่วงเวลาวันหยุดประจำสัปดาห์",
-    "overtimeHoliday": "ค่าทำงาน/ล่วงเวลาวันหยุดนักขัตฤกษ์",
-    "actionAdd": "เพิ่ม",
-    "titleHourlyWage": "ค่าแรงรายชั่วโมง",
-    "hintInputName": "ใส่ชื่อ",
-    "hintInputRate": "ใส่อัตรา",
-    "overtimeNight": "ล่วงเวลากลางคืน",
-    "overtimeOther": "ล่วงเวลาอื่นๆ",
-    "labelNormal": "ปกติ",
-    "labelWeekend": "วันหยุดประจำสัปดาห์",
-    "labelHoliday": "วันหยุดนักขัตฤกษ์",
     "labelWeekday": "วันทำงานปกติ",
-    "labelRestDay": "วันหยุดประจำสัปดาห์",
-    "labelHolidayDay": "วันหยุดนักขัตฤกษ์",
-    "labelStatutoryHoliday": "วันหยุดนักขัตฤกษ์",
     "labelWorkDayType": "ประเภทวันทำงาน",
-    "labelNight": "กลางคืน",
-    "labelOther": "อื่นๆ",
     "suffixMultiplier": "x",
     "currencySymbol": "฿",
-    "suffixHourlyRate": "฿/ชม.",
     "tabOvertimeStats": "สถิติล่วงเวลา",
     "tabMonthlySalary": "รายละเอียดเงินเดือน",
     "labelOvertimeIncome": "รายได้ล่วงเวลา",
     "labelOvertimeDays": "วันล่วงเวลา",
     "labelOvertimeDuration": "ชั่วโมงล่วงเวลา",
     "labelOvertimeDurationDist": "สัดส่วนชั่วโมงล่วงเวลา",
-    "labelSummary": "สรุป",
     "labelOvertimeOverview": "ภาพรวมล่วงเวลา",
     "overtimeOverviewByDayType": "ตามประเภทวัน",
     "overtimeOverviewByRate": "ตามอัตรา",
     "labelNoOvertimeData": "ไม่มีข้อมูลล่วงเวลาในรอบนี้",
-    "labelOvertimeIncomeAnalysis": "วิเคราะห์รายได้",
     "labelNoData": "ไม่มีข้อมูล",
     "labelBasicItems": "รายการพื้นฐาน",
     "labelBasicSalary": "เงินเดือนฐาน",
@@ -553,23 +400,10 @@
     },
     "labelPayableAmount": "ยอดจ่าย:",
     "labelHourlyWorkIncome": "ค่าจ้างรายชั่วโมง",
-    "btnDeletePermanent": "ลบถาวร",
-    "dialogEditTitle": "แก้ไข - {name}",
-    "@dialogEditTitle": {
-        "placeholders": {
-            "name": {}
-        }
-    },
     "labelItemName": "ชื่อรายการ",
     "btnDeleteItem": "ลบรายการ",
     "dialogAddTitle": "เพิ่ม {title}",
     "@dialogAddTitle": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "btnCustomAdd": "เพิ่ม {title} กำหนดเอง",
-    "@btnCustomAdd": {
         "placeholders": {
             "title": {}
         }
@@ -617,18 +451,6 @@
     },
     "labelDurationOvertime": "ระยะเวลาล่วงเวลา",
     "labelDurationWork": "ระยะเวลาทำงาน",
-    "labelDurationComprehensive": "ชั่วโมงทำงาน",
-    "labelHourlyMultiplier": "ตัวคูณรายชั่วโมง",
-    "btnConfirmOvertime": "ยืนยันล่วงเวลา",
-    "btnConfirmHourly": "ยืนยันรายชั่วโมง",
-    "btnConfirmComprehensive": "ยืนยันชั่วโมง",
-    "titleCustomMultiplier": "กำหนด {label} เอง",
-    "@titleCustomMultiplier": {
-        "placeholders": {
-            "label": {}
-        }
-    },
-    "hintMultiplier": "เช่น 1.25, 2.5...",
     "labelStartTime": "เวลาเริ่ม",
     "labelEndTime": "เวลาสิ้นสุด",
     "labelRemark": "หมายเหตุ",
@@ -636,34 +458,11 @@
     "dialogSubtitleTip": "แสดงช่องกรอกทิป",
     "hintEnterTip": "ใส่จำนวนทิป",
     "labelClickToEdit": "แตะเพื่อแก้ไข",
-    "labelHourlySalaryValue": "รายชั่วโมง: {value}",
-    "@labelHourlySalaryValue": {
-        "placeholders": {
-            "value": {}
-        }
-    },
     "hintRemark": "ใส่หมายเหตุ...",
     "labelDateColon": "วันที่: ",
-    "labelSettlementMultiplierColon": "ตัวคูณคำนวณ: ",
-    "msgConfirmSave": "บันทึกข้อมูลนี้?",
-    "titleConfirmModify": "ยืนยันการแก้ไข",
     "labelOvertimeMultiplierSimple": "ตัวคูณล่วงเวลา",
     "suffixHour": " ชั่วโมง",
     "suffixMinute": " นาที",
-    "appBarTitleSwitchWorkSystem": "สลับระบบการทำงาน",
-    "dialogSwitchSystemTitle": "สลับระบบการทำงาน",
-    "msgSwitchSystemConfirm": "สลับไป \"{title}\"? วิธีคำนวณอาจเปลี่ยนแปลง",
-    "@msgSwitchSystemConfirm": {
-        "placeholders": {
-            "title": {}
-        }
-    },
-    "msgSwitchSuccess": "สลับเป็น: {title}",
-    "@msgSwitchSuccess": {
-        "placeholders": {
-            "title": {}
-        }
-    },
     "labelSelected": "เลือกแล้ว",
     "separatorComma": ", ",
     "shiftMorning": "เช้า",
@@ -770,7 +569,6 @@
             "hours": {}
         }
     },
-    "msgConfirmSaveDeduction": "บันทึกการตั้งค่าการหักปัจจุบัน?",
     "dialogDeleteContentDeductionItem": "ลบรายการหัก \"{name}\"? หลังลบจะไม่แสดงในรายการอีก",
     "@dialogDeleteContentDeductionItem": {
         "placeholders": {
@@ -828,18 +626,7 @@
             "hours": {}
         }
     },
-    "labelDeductionAmount": "ยอดหัก",
-    "suffixYuan": "บาท",
-    "dialogTitleAddCustomItem": "เพิ่มรายการกำหนดเอง",
-    "hintEnterItemName": "ใส่ชื่อรายการ",
     "hintEnterAmount": "ใส่จำนวนเงิน",
-    "appBarTitleDeductionItems": "รายการหัก",
-    "labelAmountMoney": "จำนวน: {amount}",
-    "@labelAmountMoney": {
-        "placeholders": {
-            "amount": {}
-        }
-    },
     "btnAddCustomItem": "เพิ่มรายการกำหนดเอง",
     "monthJan": "ม.ค.",
     "monthFeb": "ก.พ.",
@@ -862,23 +649,12 @@
     "shortWeekdayThu": "พฤ.",
     "shortWeekdayFri": "ศ.",
     "shortWeekdaySat": "ส.",
-    "titleSelectWorkSystem": "ตั้งค่างานและเงินเดือน",
-    "settingsWorkHourMode": "ระบบการทำงาน",
     "settingsSalaryRelated": "งานและเงินเดือน",
     "labelWage": "ค่าจ้าง",
     "labelOvertimeWage": "ค่าจ้างล่วงเวลา",
     "labelTotalIncomeSimple": "รวม",
     "menuLanguage": "ภาษา",
     "menuCountry": "ประเทศ/ภูมิภาค",
-    "areaTaiwan": "ไต้หวัน",
-    "areaJapan": "ญี่ปุ่น",
-    "areaKorea": "เกาหลีใต้",
-    "areaHongkong": "ฮ่องกง",
-    "languageEn": "English",
-    "languageZh": "简体中文",
-    "languageZhHant": "繁體中文",
-    "languageJa": "日本語",
-    "languageKo": "한국어",
     "appBarTitleLanguage": "ตั้งค่าภาษา",
     "appBarTitleCountry": "ประเทศ/ภูมิภาค",
     "appBarTitleExport": "ส่งออกข้อมูล",
@@ -941,7 +717,6 @@
     "dialogSelectShift": "เลือกกะ",
     "labelIncome": "รายได้",
     "labelIncomeDetail": "รายละเอียดรายได้",
-    "btnReset": "รีเซ็ต",
     "hintClickToSelect": "แตะเพื่อเลือก",
     "allowanceSaveSuccess": "บันทึกสำเร็จ",
     "allowanceTitleEdit": "ตั้งค่า {item}",
@@ -967,14 +742,10 @@
     "allowanceHoursOvertime": "ชั่วโมงล่วงเวลา",
     "allowanceHoursLateNight": "ชั่วโมงกะดึก",
     "allowanceHoursTotal": "ชั่วโมงทำงาน",
-    "allowanceHoursCustom": "กำหนดเอง",
-    "allowanceHoursTitle": "จำนวนชั่วโมง",
     "allowanceHintHours": "กรอกชั่วโมง",
     "allowanceUnitHour": "ชั่วโมง",
-    "allowanceMsgInputValidHours": "กรอกจำนวนชั่วโมงที่ถูกต้อง",
     "allowanceConditionTitle": "เงื่อนไขการจ่าย",
     "allowanceConditionNone": "ไม่มีเงื่อนไข — จ่ายเสมอ",
-    "allowanceConditionEnabled": "จ่ายเมื่อเงื่อนไขครบ",
     "allowanceConditionMonthlyEnabled": "จ่ายเมื่อวันเข้างานครบ",
     "allowanceConditionMonthlyLeaveDeduct": "Deduct from amount by leave type",
     "allowanceConditionMonthlyLeaveDeductHint": "Same leave type on the same day deducts once; never below 0. Leave blank to skip that type.",
@@ -984,7 +755,6 @@
     "allowanceConditionHourlyEnabled": "จ่ายเมื่อชั่วโมงถึงเกณฑ์",
     "allowanceConditionHoursSource": "ชั่วโมงที่ใช้คำนวณ",
     "allowanceConditionThreshold": "อย่างน้อยต่อวัน",
-    "allowanceConditionDailyThreshold": "เงื่อนไขรายวัน",
     "allowanceConditionMinDays": "เข้างานอย่างน้อย",
     "allowanceConditionMinDaysHint": "วันที่มีบันทึกทำงานนับ 1 วัน (ไม่นับลา) ไม่ครบเดือนนี้จ่าย 0",
     "allowanceConditionDayType": "ประเภทวันที่ใช้",
@@ -1029,13 +799,7 @@
     "shiftClearDefaultTime": "ล้างเวลา",
     "shiftSetDefaultTime": "แตะเพื่อตั้งเวลาเข้า-ออกงาน",
     "overtimeTypeShort": "ล่วงเวลา",
-    "attendanceTitle": "ตั้งค่าลงเวลา",
-    "attendanceAutoCalc": "คำนวณชั่วโมงอัตโนมัติเมื่อลงเวลาออกงาน",
-    "attendanceRest4to8": "เวลาพัก (4–8 ชม.)",
-    "attendanceRestOver8": "เวลาพัก (เกิน 8 ชม.)",
     "attendanceRestNoDeduct": "ไม่หัก",
-    "attendanceRestDeduct30": "หัก 30 นาที",
-    "attendanceRestDeduct1h": "หัก 1 ชั่วโมง",
     "breakDeductionTitle": "กฎการหักเวลาพัก",
     "breakDeductionCustomRules": "กฎพักกำหนดเอง",
     "breakDeductionWorkFull": "หลังทำงาน",
@@ -1049,82 +813,11 @@
     "workScheduleFixedTimesHint": "ตั้งเวลาเข้า-ออกงานประจำของคุณ ใช้เตือนลงเวลาและคำนวณชั่วโมงทำงาน",
     "workScheduleReminderSection": "การเตือนลงเวลา",
     "workScheduleReminderHint": "แจ้งเตือนเมื่อถึงเวลาลงเวลา ไม่ชนกับ「แจ้งเตือนตามกะ」 และเปิดพร้อมกันได้",
-    "workScheduleNotSet": "ยังไม่ได้ตั้ง",
     "workScheduleOvertimeSection": "คำนวณล่วงเวลา",
-    "workScheduleSummaryReminderOn": "เปิดการเตือน",
-    "workScheduleSummaryReminderOff": "ปิดการเตือน",
     "workScheduleOvertimeByEndTime": "คำนวณล่วงเวลาจากเวลาออกงาน",
     "workScheduleOvertimeByEndTimeHint": "เมื่อเปิด เวลาออกงานจริงที่เกินเวลาเลิกงานด้านบนจะนับเป็นล่วงเวลาอัตโนมัติ",
-    "attendanceWorkScheduleEntry": "เวลาเข้า-ออกงานคงที่และการเตือน",
-    "workScheduleNormalEndTime": "เวลาเลิกงานปกติ",
-    "workScheduleNormalEndTimeHint": "จุดเริ่มล่วงเวลา เช่น 17:00",
-    "workScheduleClockInOptional": "ไม่บังคับ ใช้เติมล่วงหน้าในการบันทึก",
-    "workScheduleDailyTimesHint": "กรอกเวลาเข้า-ออกจริงในการบันทึกหรือการลงเวลา ไม่ตั้งในหน้านี้",
-    "workScheduleSummaryOff": "คำนวณจากชั่วโมงรวม",
-    "workScheduleSummaryOn": "ล่วงเวลาหลัง {time}",
-    "@workScheduleSummaryOn": {
-        "placeholders": {
-            "time": {
-                "type": "String"
-            }
-        }
-    },
     "attendanceClockInReminder": "แจ้งเตือนลงเวลาเข้างาน",
     "attendanceClockOutReminder": "แจ้งเตือนลงเวลาออกงาน",
-    "attendanceFixedReminderSection": "แจ้งเตือนเข้า-ออกงานคงที่",
-    "attendanceFixedReminderHint": "เหมาะกับเวลาเข้า-ออกงานคงที่ทุกวัน ไม่ชนกับ「แจ้งเตือนตามกะ」 และเปิดพร้อมกันได้",
-    "attendanceShiftReminderSection": "แจ้งเตือนลงเวลาตามกะ",
-    "attendanceShiftReminderHint": "เหมาะกับผลัดกะ แต่ละกะตั้งวันและเวลาลงเวลาเองได้",
-    "attendanceHoursCalcSection": "คำนวณชั่วโมงทำงาน",
-    "attendanceShortcutSection": "ทางลัดหน้าจอหลัก",
-    "attendanceShortcutHint": "เพิ่มทางลัดหน้าจอหลักเพื่อลงเวลาเข้า/ออกงานด้วยการแตะครั้งเดียว ชื่อจะอัปเดตตามสถานะอัตโนมัติ",
-    "attendanceShortcutIosHint": "iPhone รองรับ 2 วิธี: กดค้างไอคอนแอป หรือหา 「ลงเวลาเข้า-ออกงาน」ของแอปนี้ใน「คำสั่งลัด」แล้วเพิ่มไปยังหน้าจอหลัก",
-    "attendanceShortcutIosSectionHint": "iPhone มี 2 วิธี เลือกอย่างใดอย่างหนึ่งหรือใช้ทั้งสองก็ได้",
-    "attendanceShortcutIosSectionHintLongPressOnly": "iOS เวอร์ชันนี้รองรับเฉพาะการกดค้างไอคอนแอปเพื่อลงเวลา",
-    "attendanceShortcutIosLongPressTitle": "กดค้างไอคอนแอป",
-    "attendanceShortcutIosMethod1Title": "วิธีที่ 1: กดค้างไอคอนแอป",
-    "attendanceShortcutIosMethod1Body": "เมื่อเปิดใช้แล้ว กดค้าง {appName} บนหน้าจอหลัก แล้วแตะ「ลงเวลาเข้างาน」หรือ「ลงเวลาออกงาน」",
-    "attendanceShortcutIosMethod2Title": "วิธีที่ 2: 「คำสั่งลัด」→ เพิ่มไปยังหน้าจอหลัก",
-    "attendanceShortcutIosMethod2Body": "ในแอป「คำสั่งลัด」จะมี {appName}「ลงเวลาเข้า-ออกงาน」ปรากฏโดยอัตโนมัติ กดค้าง →「เพิ่มไปยังหน้าจอหลัก」จากนั้นแตะครั้งเดียวเพื่อเข้างาน และแตะอีกครั้งเพื่อออกงาน",
-    "attendanceShortcutIosEnableQuickAction": "เปิดใช้การกดค้างลงเวลา",
-    "attendanceShortcutIosCreateHome": "เปิด「คำสั่งลัด」เพื่อเพิ่ม",
-    "attendanceShortcutIosGuideTitle": "เพิ่มไปยังหน้าจอหลัก (แตะเพื่อลงเวลา)",
-    "attendanceShortcutIosGuideSteps": "1. เปิด「คำสั่งลัด」แล้วหา「ลงเวลาเข้า-ออกงาน」ของแอปนี้ (ควรเห็นไอคอนลงเวลา)\n2. กดค้าง →「เพิ่มไปยังหน้าจอหลัก」\n3. ตรวจชื่อเป็น「ลงเวลาเข้า-ออกงาน」แล้วแตะเพิ่ม\n\nถ้าหน้าจอหลักยังเป็นไอคอนแอป: บันทึกไอคอนด้านล่างลงรูปภาพ แล้วตอนเพิ่มให้แตะไอคอนเลือกภาพนั้น",
-    "attendanceShortcutIosCopyLink": "คัดลอกลิงก์ลงเวลา",
-    "attendanceShortcutIosOpenShortcuts": "เปิด「คำสั่งลัด」",
-    "attendanceShortcutIosOpenShortcutsFailed": "เปิด「คำสั่งลัด」ไม่สำเร็จ กรุณาเปิดเอง",
-    "attendanceShortcutIosShareIcon": "บันทึกไอคอนลงเวลา",
-    "attendanceShortcutIosIconShared": "ใช้เมนูแชร์เพื่อบันทึกลงรูปภาพ",
-    "attendanceShortcutIosIconShareFailed": "บันทึกไอคอนลงเวลาไม่สำเร็จ",
-    "attendanceShortcutIosLinkCopied": "คัดลอกลิงก์ลงเวลาแล้ว",
-    "attendanceShortcutIosQuickActionEnabled": "เปิดใช้การกดค้างลงเวลาแล้ว กดค้างไอคอนแอปบนหน้าจอหลักเพื่อใช้งาน",
-    "attendanceShortcutIosQuickActionOn": "กดค้างลงเวลา: เปิด",
-    "attendanceShortcutIosQuickActionOff": "กดค้างลงเวลา: ปิด",
-    "attendanceShortcutCreate": "เพิ่มทางลัด",
-    "attendanceShortcutUpdateLabel": "อัปเดตชื่อทางลัด",
-    "attendanceShortcutPinned": "เพิ่มทางลัดแล้ว",
-    "attendanceShortcutNotPinned": "ยังไม่ได้เพิ่มทางลัด",
-    "attendanceShortcutNotSupported": "อุปกรณ์นี้ไม่รองรับ",
-    "attendanceShortcutPinRequested": "โปรดยืนยันในกล่องโต้ตอบของระบบ",
-    "attendanceShortcutPinFailed": "เพิ่มทางลัดไม่สำเร็จ",
-    "attendanceShortcutCreated": "เพิ่มทางลัดแล้ว",
-    "attendanceShortcutCurrentAction": "แสดง: {action}",
-    "@attendanceShortcutCurrentAction": {
-        "placeholders": {
-            "action": {
-                "type": "String"
-            }
-        }
-    },
-    "attendanceShortcutLabelUpdated": "อัปเดตชื่อทางลัดแล้ว",
-    "shortcutLabelClockToggle": "ลงเวลาเข้า-ออกงาน",
-    "shortcutLabelClockIn": "ลงเวลาเข้างาน",
-    "shortcutLabelClockOut": "ลงเวลาออกงาน",
-    "shortcutLongLabelClockIn": "แตะเพื่อลงเวลาเข้างาน",
-    "shortcutLongLabelClockOut": "แตะเพื่อลงเวลาออกงาน",
-    "shortcutLabelDoneToday": "ครบแล้ววันนี้",
-    "shortcutLongLabelDoneToday": "ลงเวลาวันนี้ครบแล้ว",
-    "msgShortcutAlreadyDoneToday": "ลงเวลาเข้า-ออกงานวันนี้ครบแล้ว",
     "shiftReminderSettingsTitle": "ตั้งค่าแจ้งเตือนลงเวลาตามกะ",
     "shiftReminderSettingsEntry": "ตั้งแจ้งเตือนลงเวลาตามกะ",
     "shiftReminderSettingsHint": "ไม่ชนกับ「แจ้งเตือนเข้า-ออกงานคงที่」 แต่ละกะที่เปิดจะจองแจ้งเตือนลงเวลา 14 วันตามวันที่เลือก (วันทำงานเท่านั้น) วันเดียวกันหลายกะจะเตือนแยกกัน",
@@ -1135,7 +828,6 @@
     "shiftReminderWeekdaySep": " ",
     "shiftReminderRestHint": "กะพักไม่ต้องตั้งค่า",
     "attendanceWorkHoursReminder": "แจ้งเตือนชั่วโมงทำงาน",
-    "settingsAttendanceClockReminder": "แจ้งเตือนลงเวลาเข้า-ออกงาน",
     "attendanceWorkHoursReminderTime": "เวลาแจ้งเตือน",
     "dialogSelectWorkHoursReminderTime": "เลือกเวลาแจ้งเตือนชั่วโมงทำงาน",
     "settingsCoinSound": "เสียงบันทึกงาน",
@@ -1158,8 +850,6 @@
     "hintCompanyName": "ใส่ชื่อบริษัท",
     "msgSelectLeaveType": "กรุณาเลือกประเภทการลา",
     "msgInputValidLeaveDuration": "กรุณาใส่ระยะเวลาลาที่ถูกต้อง",
-    "msgInputValidOvertimeWage": "กรุณาใส่ค่าจ้างล่วงเวลาที่ถูกต้อง",
-    "msgInputWorkDuration": "กรุณาใส่ระยะเวลาทำงาน",
     "labelLeaveType": "ประเภทการลา",
     "labelLeaveDuration": "ระยะเวลาลา",
     "labelLeaveDeductionAmount": "ยอดหัก",
@@ -1218,18 +908,6 @@
     "hintRequiredHoursSubtitle": "※ กรุณาใส่ชั่วโมงทำงานสุทธิ ไม่รวมเวลาพัก (โดยทั่วไป 8.0)",
     "labelOvertimeFee": "ค่าล่วงเวลา",
     "hintInputAmount": "ใส่จำนวนเงิน",
-    "msgAutoCalcFailed": "คำนวณอัตโนมัติล้มเหลว: {error}",
-    "@msgAutoCalcFailed": {
-        "placeholders": {
-            "error": {}
-        }
-    },
-    "msgComprehensiveHours": "เข้างานครบ {hours}",
-    "@msgComprehensiveHours": {
-        "placeholders": {
-            "hours": {}
-        }
-    },
     "suffixHours": "ชม.",
     "formatDateMW": "{month} {weekday}",
     "@formatDateMW": {
@@ -1326,7 +1004,6 @@
     },
     "workSystemFullTitle3": "ล่วงเวลารายเดือน ｜ เงินเดือนรายเดือน",
     "labelMonthlyStandardHours": "ชั่วโมงมาตรฐานรายเดือน",
-    "hintMonthlyStandardHours": "คำนวณล่วงเวลาจากชั่วโมงที่เกินยอดรวมรายเดือนนี้",
     "hintMonthlyStandardHoursAuto": "ค่าเริ่มต้น: {workDays} วันทำงาน × 8 ชั่วโมง (ไม่รวมวันหยุดประจำสัปดาห์และวันหยุดนักขัตฤกษ์)",
     "@hintMonthlyStandardHoursAuto": {
         "placeholders": {
@@ -1336,23 +1013,6 @@
         }
     },
     "hintMonthlyStandardHoursGrid": "แตะเดือนเพื่อตั้งชั่วโมงมาตรฐาน เดือนที่ไม่ได้กำหนดเองจะคำนวณเป็นวันทำงาน (ไม่รวมวันหยุดประจำสัปดาห์และวันหยุดนักขัตฤกษ์) × 8 ชั่วโมง",
-    "onboardingSelectTitle": "เลือกประเภทการจ่ายเงิน",
-    "onboardingSkipSetup": "ตั้งค่าภายหลัง",
-    "onboardingOptionTitle0": "เงินเดือนรายเดือน (ชั่วโมงคงที่)",
-    "onboardingOptionDesc0": "ทำงาน 8 ชม./วันคงที่ หยุดวันหยุดประจำสัปดาห์",
-    "onboardingOptionTitle1": "เงินเดือนประจำ (จัดกะ/เวลาไม่แน่นอน)",
-    "onboardingOptionDesc1": "ตารางยืดหยุ่น ชั่วโมงรายวันอาจเกิน 8",
-    "onboardingOptionTitle2": "รายชั่วโมงหรือรายวัน",
-    "onboardingOptionDesc2": "ได้ค่าจ้างรายชั่วโมงหรือรายวัน ต้องการติดตามรายได้รวม",
-    "onboardingOptionTitle3": "สรุปรายเดือน (ชั่วโมงยืดหยุ่น)",
-    "onboardingOptionDesc3": "ข้ามล่วงเวลารายวัน รวมชั่วโมงเกินเพดานรายเดือนสิ้นเดือน",
-    "onboarding2Title": "คุณต้องการบันทึกอะไร?",
-    "onboarding2OptionTitle0": "บันทึกเฉพาะ \"ชั่วโมงล่วงเวลา\"",
-    "onboarding2OptionDesc0": "เหมาะหากไม่ลงเวลาเข้า-ออก และต้องการคำนวณค่าล่วงเวลาอย่างรวดเร็ว",
-    "onboarding2OptionTitle1": "บันทึก \"ลงเวลาเข้า/ออกงาน\"",
-    "onboarding2OptionDesc1": "คำนวณชั่วโมงรวมและล่วงเวลาอัตโนมัติ เหมาะกับการจับคู่บันทึกลงเวลา",
-    "onboarding2OptionTitle2": "บันทึก \"ชั่วโมงรวมรายวัน\"",
-    "onboarding2OptionDesc2": "ใส่จำนวนชั่วโมงที่ทำงานวันนี้ เหมาะกับคนทำกะหรือบันทึกด่วน",
     "labelFormulaShort": "สูตร:",
     "labelDescriptionShort": "สรุป:",
     "msgSaveSuccessShort": "บันทึกแล้ว",
@@ -1430,7 +1090,6 @@
     "labelStandardHours": "ชั่วโมงมาตรฐาน",
     "labelActualHours": "ชั่วโมงจริง",
     "labelMonthlyQuotaExcess": "เกินโควตา",
-    "hintThresholdQuotaExcess": "ชั่วโมงจริงลบชั่วโมงมาตรฐานรายเดือน",
     "labelThresholdPremiumBreakdown": "รายละเอียดค่าเพิ่ม",
     "hintThresholdPremiumNote": "ค่าเพิ่มวันหยุดและกลางคืนคำนวณแยกจากส่วนเกิน ไม่นับชั่วโมงซ้ำ",
     "labelNoThresholdPremiumData": "ไม่มีรายละเอียดค่าเพิ่มในรอบนี้",
@@ -1561,12 +1220,9 @@
     "scheduleSkipHolidays": "ไม่นับวันหยุดนักขัตฤกษ์",
     "scheduleSkipHolidaysHint": "วันนี้ไม่เข้ากะ กะถัดไปเลื่อนไป",
     "scheduleHolidaySkipNote": "วันหยุดนักขัตฤกษ์ วันนี้ไม่เข้ากะ กะถัดไปเลื่อนไป",
-    "scheduleEditDay": "แก้วันนี้",
     "scheduleFollowRule": "ตามกฎ",
     "scheduleMarkRest": "วันนี้หยุด",
     "scheduleClearDay": "ลบวันนี้",
-    "scheduleThisDayEmpty": "ไม่มีเวร",
-    "scheduleThisDayRest": "หยุด",
     "scheduleSave": "บันทึก",
     "schedulePickWeekday": "เลือกอย่างน้อย 1 วัน",
     "scheduleCycleDay": "วันที่ {day}",

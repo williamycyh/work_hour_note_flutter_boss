@@ -54,10 +54,6 @@
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used to save your location when clocking in or out.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Used to save your location when clocking in or out. Location access is only needed while you are using the app.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Used for AI voice input to log work hours.</string>
 	<key>NSUserNotificationUsageDescription</key>
@@ -80,21 +76,5 @@
 	</array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
-	<key>CFBundleIcons</key>
-	<dict>
-		<key>CFBundleAlternateIcons</key>
-		<dict>
-			<key>AppIconAlt</key>
-			<dict>
-				<key>CFBundleIconName</key>
-				<string>AppIconAlt</string>
-			</dict>
-			<key>AppIconAltJp</key>
-			<dict>
-				<key>CFBundleIconName</key>
-				<string>AppIconAltJp</string>
-			</dict>
-		</dict>
-	</dict>
 </dict>
 </plist>

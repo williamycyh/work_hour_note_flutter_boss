@@ -114,18 +114,6 @@ abstract class AppLocalizations {
   /// **'薪水算算老闆版'**
   String get appTitle;
 
-  /// No description provided for @tabHome.
-  ///
-  /// In zh, this message translates to:
-  /// **'首页'**
-  String get tabHome;
-
-  /// No description provided for @tabClockIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'打卡'**
-  String get tabClockIn;
-
   /// No description provided for @tabMine.
   ///
   /// In zh, this message translates to:
@@ -179,12 +167,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'导出'**
   String get actionExport;
-
-  /// No description provided for @actionBackup.
-  ///
-  /// In zh, this message translates to:
-  /// **'备份数据'**
-  String get actionBackup;
 
   /// No description provided for @actionStatistics.
   ///
@@ -246,23 +228,11 @@ abstract class AppLocalizations {
   /// **'确认'**
   String get btnConfirm;
 
-  /// No description provided for @btnStart.
-  ///
-  /// In zh, this message translates to:
-  /// **'开始'**
-  String get btnStart;
-
   /// No description provided for @splashTagline.
   ///
   /// In zh, this message translates to:
   /// **'简单记工时，精准算薪水'**
   String get splashTagline;
-
-  /// No description provided for @splashAgreeText.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击「开始」即代表您同意'**
-  String get splashAgreeText;
 
   /// No description provided for @loginAgreePrefix.
   ///
@@ -275,12 +245,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'与'**
   String get loginAgreeAnd;
-
-  /// No description provided for @splashPrivacyPolicy.
-  ///
-  /// In zh, this message translates to:
-  /// **'隐私政策'**
-  String get splashPrivacyPolicy;
 
   /// No description provided for @labelJobFilter.
   ///
@@ -318,12 +282,6 @@ abstract class AppLocalizations {
   /// **'开始备份...'**
   String get msgBackupStarted;
 
-  /// No description provided for @msgBackupCompleted.
-  ///
-  /// In zh, this message translates to:
-  /// **'备份完成'**
-  String get msgBackupCompleted;
-
   /// No description provided for @msgBackupFailed.
   ///
   /// In zh, this message translates to:
@@ -342,101 +300,11 @@ abstract class AppLocalizations {
   /// **'没有需要备份的'**
   String get msgBackupNothingPending;
 
-  /// No description provided for @labelLocating.
-  ///
-  /// In zh, this message translates to:
-  /// **'定位中...'**
-  String get labelLocating;
-
-  /// No description provided for @labelLocationUnknownPermission.
-  ///
-  /// In zh, this message translates to:
-  /// **'未知(无权限)'**
-  String get labelLocationUnknownPermission;
-
-  /// No description provided for @labelLocationUnknown.
-  ///
-  /// In zh, this message translates to:
-  /// **'未知'**
-  String get labelLocationUnknown;
-
-  /// No description provided for @msgClockInSuccess.
-  ///
-  /// In zh, this message translates to:
-  /// **'上班打卡成功'**
-  String get msgClockInSuccess;
-
-  /// No description provided for @msgClockInBeforeClockOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先完成上班打卡'**
-  String get msgClockInBeforeClockOut;
-
-  /// No description provided for @msgClockOutSuccess.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班打卡成功'**
-  String get msgClockOutSuccess;
-
-  /// No description provided for @msgUpdateClockInFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班打卡后无法更新上班打卡时间'**
-  String get msgUpdateClockInFailed;
-
-  /// No description provided for @msgUpdateClockInSuccess.
-  ///
-  /// In zh, this message translates to:
-  /// **'上班打卡时间已更新'**
-  String get msgUpdateClockInSuccess;
-
-  /// No description provided for @msgUpdateClockOutSuccess.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班打卡时间已更新'**
-  String get msgUpdateClockOutSuccess;
-
-  /// No description provided for @msgClockOutSuccessWithHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班成功，工时：{hours}'**
-  String msgClockOutSuccessWithHours(Object hours);
-
-  /// No description provided for @msgUpdateClockOutSuccessWithHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'已更新，工时：{hours}'**
-  String msgUpdateClockOutSuccessWithHours(Object hours);
-
-  /// No description provided for @msgPleaseClockInFirst.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先进行上班打卡'**
-  String get msgPleaseClockInFirst;
-
-  /// No description provided for @msgUndoClockOutNoMatch.
-  ///
-  /// In zh, this message translates to:
-  /// **'未找到对应打卡记录，下班状态已清除，请到日历中核对或删除记录'**
-  String get msgUndoClockOutNoMatch;
-
-  /// No description provided for @msgJobWorkHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'{job}工作{hours}'**
-  String msgJobWorkHours(Object job, Object hours);
-
   /// No description provided for @msgPleaseAddJobFirst.
   ///
   /// In zh, this message translates to:
   /// **'请先添加工作项目'**
   String get msgPleaseAddJobFirst;
-
-  /// No description provided for @msgPleaseSetHourlyBase.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先设置时薪基础'**
-  String get msgPleaseSetHourlyBase;
 
   /// No description provided for @msgPleaseSetSalary.
   ///
@@ -450,126 +318,6 @@ abstract class AppLocalizations {
   /// **'保存失败：{error}'**
   String msgSaveFailed(Object error);
 
-  /// No description provided for @labelPleaseSelectJob.
-  ///
-  /// In zh, this message translates to:
-  /// **'请选择工作'**
-  String get labelPleaseSelectJob;
-
-  /// No description provided for @labelPleaseSetCompanyName.
-  ///
-  /// In zh, this message translates to:
-  /// **'请先设置公司名称'**
-  String get labelPleaseSetCompanyName;
-
-  /// No description provided for @labelJobDefault.
-  ///
-  /// In zh, this message translates to:
-  /// **'工作'**
-  String get labelJobDefault;
-
-  /// No description provided for @btnUpdateClock.
-  ///
-  /// In zh, this message translates to:
-  /// **'更新打卡'**
-  String get btnUpdateClock;
-
-  /// No description provided for @labelNotClocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'未打卡'**
-  String get labelNotClocked;
-
-  /// No description provided for @msgClockedAt.
-  ///
-  /// In zh, this message translates to:
-  /// **'{time}已打卡'**
-  String msgClockedAt(Object time);
-
-  /// No description provided for @btnClockIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'上班打卡'**
-  String get btnClockIn;
-
-  /// No description provided for @btnClockOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班打卡'**
-  String get btnClockOut;
-
-  /// No description provided for @btnClocked.
-  ///
-  /// In zh, this message translates to:
-  /// **'已打卡'**
-  String get btnClocked;
-
-  /// No description provided for @incompletePunchBannerTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'未完成打卡'**
-  String get incompletePunchBannerTitle;
-
-  /// No description provided for @incompletePunchBannerMessage.
-  ///
-  /// In zh, this message translates to:
-  /// **'{date} {time} 已上班，尚未下班'**
-  String incompletePunchBannerMessage(String date, String time);
-
-  /// No description provided for @btnMakeUpClockOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'补打下班'**
-  String get btnMakeUpClockOut;
-
-  /// No description provided for @btnClockOutNow.
-  ///
-  /// In zh, this message translates to:
-  /// **'立即下班'**
-  String get btnClockOutNow;
-
-  /// No description provided for @btnDismissIncompletePunch.
-  ///
-  /// In zh, this message translates to:
-  /// **'放弃'**
-  String get btnDismissIncompletePunch;
-
-  /// No description provided for @dialogDismissIncompleteTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'放弃此次打卡？'**
-  String get dialogDismissIncompleteTitle;
-
-  /// No description provided for @dialogDismissIncompleteContent.
-  ///
-  /// In zh, this message translates to:
-  /// **'将清除该日的上班打卡记录，且不会记入工时。'**
-  String get dialogDismissIncompleteContent;
-
-  /// No description provided for @notificationIncompletePunchTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'尚有未完成打卡'**
-  String get notificationIncompletePunchTitle;
-
-  /// No description provided for @notificationIncompletePunchBody.
-  ///
-  /// In zh, this message translates to:
-  /// **'{date} {time} 已上班，请补打下班'**
-  String notificationIncompletePunchBody(String date, String time);
-
-  /// No description provided for @labelLoginClick.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击登录'**
-  String get labelLoginClick;
-
-  /// No description provided for @labelGuestMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'游客模式'**
-  String get labelGuestMode;
-
   /// No description provided for @labelClickAvatarLogin.
   ///
   /// In zh, this message translates to:
@@ -582,29 +330,11 @@ abstract class AppLocalizations {
   /// **'数据加密保护已开启'**
   String get labelDataEncryptionOn;
 
-  /// No description provided for @labelUser.
-  ///
-  /// In zh, this message translates to:
-  /// **'用户'**
-  String get labelUser;
-
   /// No description provided for @labelNotLoggedIn.
   ///
   /// In zh, this message translates to:
   /// **'未登录'**
   String get labelNotLoggedIn;
-
-  /// No description provided for @labelClockIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'上班'**
-  String get labelClockIn;
-
-  /// No description provided for @labelClockOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班'**
-  String get labelClockOut;
 
   /// No description provided for @notificationClockInTitle.
   ///
@@ -762,12 +492,6 @@ abstract class AppLocalizations {
   /// **'立即登录'**
   String get btnLoginImmediately;
 
-  /// No description provided for @menuVipStatus.
-  ///
-  /// In zh, this message translates to:
-  /// **'专业版状态'**
-  String get menuVipStatus;
-
   /// No description provided for @labelActivated.
   ///
   /// In zh, this message translates to:
@@ -833,12 +557,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'隐私政策'**
   String get proLinkPrivacy;
-
-  /// No description provided for @proFeatureAi.
-  ///
-  /// In zh, this message translates to:
-  /// **'AI 助理每日可用次数更多'**
-  String get proFeatureAi;
 
   /// No description provided for @proFeatureBackup.
   ///
@@ -1008,12 +726,6 @@ abstract class AppLocalizations {
   /// **'PDF 报表'**
   String get exportFormatPdf;
 
-  /// No description provided for @exportPdfTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'工时报表'**
-  String get exportPdfTitle;
-
   /// No description provided for @menuAutoBackup.
   ///
   /// In zh, this message translates to:
@@ -1097,24 +809,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'请先登录账号以备份数据'**
   String get msgLoginRequiredBackupNow;
-
-  /// No description provided for @menuInvite.
-  ///
-  /// In zh, this message translates to:
-  /// **'邀请好友 (已邀请 {count} 人)'**
-  String menuInvite(Object count);
-
-  /// No description provided for @menuInviteSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'邀请新用户注册，双方均可获得VIP时长'**
-  String get menuInviteSubtitle;
-
-  /// No description provided for @menuInputInviteCode.
-  ///
-  /// In zh, this message translates to:
-  /// **'输入邀请码'**
-  String get menuInputInviteCode;
 
   /// No description provided for @menuSettings.
   ///
@@ -1289,12 +983,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'分享'**
   String get export_button_share;
-
-  /// No description provided for @labelDeviceId.
-  ///
-  /// In zh, this message translates to:
-  /// **'Device ID: {deviceId}'**
-  String labelDeviceId(Object deviceId);
 
   /// No description provided for @reminderBefore5Min.
   ///
@@ -1626,24 +1314,6 @@ abstract class AppLocalizations {
   /// **'薪水周期从每月该日起算'**
   String get dialogSetAttendanceDayDesc;
 
-  /// No description provided for @hintInputAttendanceDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入日期 (1-31)'**
-  String get hintInputAttendanceDay;
-
-  /// No description provided for @suffixDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'号'**
-  String get suffixDay;
-
-  /// No description provided for @dialogSetWorkDaysTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'设置工作日'**
-  String get dialogSetWorkDaysTitle;
-
   /// No description provided for @sectionCurrentWorkSystem.
   ///
   /// In zh, this message translates to:
@@ -1662,29 +1332,11 @@ abstract class AppLocalizations {
   /// **'工资设置'**
   String get settingSalarySettings;
 
-  /// No description provided for @labelBaseSalary.
-  ///
-  /// In zh, this message translates to:
-  /// **'底薪：{salary}元/月'**
-  String labelBaseSalary(Object salary);
-
-  /// No description provided for @labelOvertimeHourlySalary.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班/小时工资'**
-  String get labelOvertimeHourlySalary;
-
   /// No description provided for @settingAttendanceCycle.
   ///
   /// In zh, this message translates to:
   /// **'结算周期'**
   String get settingAttendanceCycle;
-
-  /// No description provided for @payPeriodSettingsTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'结算周期'**
-  String get payPeriodSettingsTitle;
 
   /// No description provided for @payPeriodSettingsPageTitle.
   ///
@@ -1782,29 +1434,11 @@ abstract class AppLocalizations {
   /// **'每 2 周 {range}'**
   String payPeriodSummaryBiweekly(Object range);
 
-  /// No description provided for @overtimePayPeriodSplitTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班费计算周期'**
-  String get overtimePayPeriodSplitTitle;
-
-  /// No description provided for @overtimePayPeriodSplitDesc.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班费按独立周期统计，可与薪水周期不同'**
-  String get overtimePayPeriodSplitDesc;
-
   /// No description provided for @overtimePayPeriodStartDesc.
   ///
   /// In zh, this message translates to:
   /// **'每月几号起算'**
   String get overtimePayPeriodStartDesc;
-
-  /// No description provided for @overtimePayPeriodPreview.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班费周期：{range}'**
-  String overtimePayPeriodPreview(Object range);
 
   /// No description provided for @overtimePayPeriodStatsHint.
   ///
@@ -1836,29 +1470,11 @@ abstract class AppLocalizations {
   /// **'自定义（每月指定日期起）'**
   String get overtimePayPeriodModeCustom;
 
-  /// No description provided for @overtimePayPeriodPreviewSalary.
-  ///
-  /// In zh, this message translates to:
-  /// **'薪水周期：{range}'**
-  String overtimePayPeriodPreviewSalary(Object range);
-
   /// No description provided for @overtimePayPeriodPreviewOvertime.
   ///
   /// In zh, this message translates to:
   /// **'加班费周期：{range}'**
   String overtimePayPeriodPreviewOvertime(Object range);
-
-  /// No description provided for @labelAttendanceCycleCustom.
-  ///
-  /// In zh, this message translates to:
-  /// **'{startDay}号-下月{endDay}号'**
-  String labelAttendanceCycleCustom(Object startDay, Object endDay);
-
-  /// No description provided for @labelAttendanceCycleDefault.
-  ///
-  /// In zh, this message translates to:
-  /// **'1号-月末'**
-  String get labelAttendanceCycleDefault;
 
   /// No description provided for @labelAttendanceCyclePickerDefault.
   ///
@@ -1871,12 +1487,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'每月{startDay}号～下月{endDay}号'**
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay);
-
-  /// No description provided for @settingMonthlyStandardHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'月标准工时'**
-  String get settingMonthlyStandardHours;
 
   /// No description provided for @settingWorkDays.
   ///
@@ -2040,24 +1650,6 @@ abstract class AppLocalizations {
   /// **'每小时工资'**
   String get labelHourlySalary;
 
-  /// No description provided for @labelDeduction.
-  ///
-  /// In zh, this message translates to:
-  /// **'Deduction'**
-  String get labelDeduction;
-
-  /// No description provided for @sectionOvertimeSettings.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班工资设置'**
-  String get sectionOvertimeSettings;
-
-  /// No description provided for @labelOvertimeMultiplier.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班倍数：'**
-  String get labelOvertimeMultiplier;
-
   /// No description provided for @dialogConfirmSaveTitle.
   ///
   /// In zh, this message translates to:
@@ -2070,89 +1662,11 @@ abstract class AppLocalizations {
   /// **'保存'**
   String get btnSave;
 
-  /// No description provided for @btnSaveChanges.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存修改'**
-  String get btnSaveChanges;
-
   /// No description provided for @msgSaveSuccess.
   ///
   /// In zh, this message translates to:
   /// **'保存成功'**
   String get msgSaveSuccess;
-
-  /// No description provided for @overtimeNormal.
-  ///
-  /// In zh, this message translates to:
-  /// **'平时加班'**
-  String get overtimeNormal;
-
-  /// No description provided for @overtimeWeekend.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末加班'**
-  String get overtimeWeekend;
-
-  /// No description provided for @overtimeHoliday.
-  ///
-  /// In zh, this message translates to:
-  /// **'假期加班'**
-  String get overtimeHoliday;
-
-  /// No description provided for @actionAdd.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加'**
-  String get actionAdd;
-
-  /// No description provided for @titleHourlyWage.
-  ///
-  /// In zh, this message translates to:
-  /// **'小时工资'**
-  String get titleHourlyWage;
-
-  /// No description provided for @hintInputName.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入名称'**
-  String get hintInputName;
-
-  /// No description provided for @hintInputRate.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入金额'**
-  String get hintInputRate;
-
-  /// No description provided for @overtimeNight.
-  ///
-  /// In zh, this message translates to:
-  /// **'夜间加班'**
-  String get overtimeNight;
-
-  /// No description provided for @overtimeOther.
-  ///
-  /// In zh, this message translates to:
-  /// **'其他加班'**
-  String get overtimeOther;
-
-  /// No description provided for @labelNormal.
-  ///
-  /// In zh, this message translates to:
-  /// **'平时'**
-  String get labelNormal;
-
-  /// No description provided for @labelWeekend.
-  ///
-  /// In zh, this message translates to:
-  /// **'周末'**
-  String get labelWeekend;
-
-  /// No description provided for @labelHoliday.
-  ///
-  /// In zh, this message translates to:
-  /// **'假期'**
-  String get labelHoliday;
 
   /// No description provided for @labelWeekday.
   ///
@@ -2160,41 +1674,11 @@ abstract class AppLocalizations {
   /// **'平日'**
   String get labelWeekday;
 
-  /// No description provided for @labelRestDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'休息日'**
-  String get labelRestDay;
-
-  /// No description provided for @labelHolidayDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'休假日'**
-  String get labelHolidayDay;
-
-  /// No description provided for @labelStatutoryHoliday.
-  ///
-  /// In zh, this message translates to:
-  /// **'例假日'**
-  String get labelStatutoryHoliday;
-
   /// No description provided for @labelWorkDayType.
   ///
   /// In zh, this message translates to:
   /// **'工作日类型'**
   String get labelWorkDayType;
-
-  /// No description provided for @labelNight.
-  ///
-  /// In zh, this message translates to:
-  /// **'夜间'**
-  String get labelNight;
-
-  /// No description provided for @labelOther.
-  ///
-  /// In zh, this message translates to:
-  /// **'其他'**
-  String get labelOther;
 
   /// No description provided for @suffixMultiplier.
   ///
@@ -2207,12 +1691,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'¥'**
   String get currencySymbol;
-
-  /// No description provided for @suffixHourlyRate.
-  ///
-  /// In zh, this message translates to:
-  /// **'¥/h'**
-  String get suffixHourlyRate;
 
   /// No description provided for @tabOvertimeStats.
   ///
@@ -2250,12 +1728,6 @@ abstract class AppLocalizations {
   /// **'加班时长分布'**
   String get labelOvertimeDurationDist;
 
-  /// No description provided for @labelSummary.
-  ///
-  /// In zh, this message translates to:
-  /// **'汇总'**
-  String get labelSummary;
-
   /// No description provided for @labelOvertimeOverview.
   ///
   /// In zh, this message translates to:
@@ -2279,12 +1751,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'本周期暂无加班数据'**
   String get labelNoOvertimeData;
-
-  /// No description provided for @labelOvertimeIncomeAnalysis.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班收入分析'**
-  String get labelOvertimeIncomeAnalysis;
 
   /// No description provided for @labelNoData.
   ///
@@ -2400,18 +1866,6 @@ abstract class AppLocalizations {
   /// **'工时计薪'**
   String get labelHourlyWorkIncome;
 
-  /// No description provided for @btnDeletePermanent.
-  ///
-  /// In zh, this message translates to:
-  /// **'彻底删除'**
-  String get btnDeletePermanent;
-
-  /// No description provided for @dialogEditTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'编辑 - {name}'**
-  String dialogEditTitle(Object name);
-
   /// No description provided for @labelItemName.
   ///
   /// In zh, this message translates to:
@@ -2429,12 +1883,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'添加{title}项'**
   String dialogAddTitle(Object title);
-
-  /// No description provided for @btnCustomAdd.
-  ///
-  /// In zh, this message translates to:
-  /// **'自定义添加{title}一项'**
-  String btnCustomAdd(Object title);
 
   /// No description provided for @tooltipBack.
   ///
@@ -2664,48 +2112,6 @@ abstract class AppLocalizations {
   /// **'工作时长'**
   String get labelDurationWork;
 
-  /// No description provided for @labelDurationComprehensive.
-  ///
-  /// In zh, this message translates to:
-  /// **'工时时长'**
-  String get labelDurationComprehensive;
-
-  /// No description provided for @labelHourlyMultiplier.
-  ///
-  /// In zh, this message translates to:
-  /// **'时薪倍数'**
-  String get labelHourlyMultiplier;
-
-  /// No description provided for @btnConfirmOvertime.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认加班'**
-  String get btnConfirmOvertime;
-
-  /// No description provided for @btnConfirmHourly.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认记工'**
-  String get btnConfirmHourly;
-
-  /// No description provided for @btnConfirmComprehensive.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认工时'**
-  String get btnConfirmComprehensive;
-
-  /// No description provided for @titleCustomMultiplier.
-  ///
-  /// In zh, this message translates to:
-  /// **'自定义{label}'**
-  String titleCustomMultiplier(Object label);
-
-  /// No description provided for @hintMultiplier.
-  ///
-  /// In zh, this message translates to:
-  /// **'如: 1.25, 2.5...'**
-  String get hintMultiplier;
-
   /// No description provided for @labelStartTime.
   ///
   /// In zh, this message translates to:
@@ -2748,12 +2154,6 @@ abstract class AppLocalizations {
   /// **'点击编辑'**
   String get labelClickToEdit;
 
-  /// No description provided for @labelHourlySalaryValue.
-  ///
-  /// In zh, this message translates to:
-  /// **'时薪: {value}'**
-  String labelHourlySalaryValue(Object value);
-
   /// No description provided for @hintRemark.
   ///
   /// In zh, this message translates to:
@@ -2765,24 +2165,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'日期：'**
   String get labelDateColon;
-
-  /// No description provided for @labelSettlementMultiplierColon.
-  ///
-  /// In zh, this message translates to:
-  /// **'结算倍薪：'**
-  String get labelSettlementMultiplierColon;
-
-  /// No description provided for @msgConfirmSave.
-  ///
-  /// In zh, this message translates to:
-  /// **'确定要保存以上信息吗？'**
-  String get msgConfirmSave;
-
-  /// No description provided for @titleConfirmModify.
-  ///
-  /// In zh, this message translates to:
-  /// **'确认修改'**
-  String get titleConfirmModify;
 
   /// No description provided for @labelOvertimeMultiplierSimple.
   ///
@@ -2801,30 +2183,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'分钟'**
   String get suffixMinute;
-
-  /// No description provided for @appBarTitleSwitchWorkSystem.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换工时制度'**
-  String get appBarTitleSwitchWorkSystem;
-
-  /// No description provided for @dialogSwitchSystemTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'切换工时制度'**
-  String get dialogSwitchSystemTitle;
-
-  /// No description provided for @msgSwitchSystemConfirm.
-  ///
-  /// In zh, this message translates to:
-  /// **'确定要切换到“{title}”制度吗？切换后部分计算方式将发生改变。'**
-  String msgSwitchSystemConfirm(Object title);
-
-  /// No description provided for @msgSwitchSuccess.
-  ///
-  /// In zh, this message translates to:
-  /// **'已成功切换为：{title}'**
-  String msgSwitchSuccess(Object title);
 
   /// No description provided for @labelSelected.
   ///
@@ -3156,12 +2514,6 @@ abstract class AppLocalizations {
   /// **'加班{hours}小时，加班费：'**
   String hourlyOvertimeHoursFee(Object hours);
 
-  /// No description provided for @msgConfirmSaveDeduction.
-  ///
-  /// In zh, this message translates to:
-  /// **'确定要保存当前的扣款项配置吗？'**
-  String get msgConfirmSaveDeduction;
-
   /// No description provided for @dialogDeleteContentDeductionItem.
   ///
   /// In zh, this message translates to:
@@ -3276,47 +2628,11 @@ abstract class AppLocalizations {
   /// **'{hours} 小时'**
   String allowanceHourlyDetailDayHours(Object hours);
 
-  /// No description provided for @labelDeductionAmount.
-  ///
-  /// In zh, this message translates to:
-  /// **'扣款金额'**
-  String get labelDeductionAmount;
-
-  /// No description provided for @suffixYuan.
-  ///
-  /// In zh, this message translates to:
-  /// **'元'**
-  String get suffixYuan;
-
-  /// No description provided for @dialogTitleAddCustomItem.
-  ///
-  /// In zh, this message translates to:
-  /// **'自定义添加项'**
-  String get dialogTitleAddCustomItem;
-
-  /// No description provided for @hintEnterItemName.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入项目名称'**
-  String get hintEnterItemName;
-
   /// No description provided for @hintEnterAmount.
   ///
   /// In zh, this message translates to:
   /// **'请输入金额'**
   String get hintEnterAmount;
-
-  /// No description provided for @appBarTitleDeductionItems.
-  ///
-  /// In zh, this message translates to:
-  /// **'扣款项'**
-  String get appBarTitleDeductionItems;
-
-  /// No description provided for @labelAmountMoney.
-  ///
-  /// In zh, this message translates to:
-  /// **'金额: ¥{amount}'**
-  String labelAmountMoney(Object amount);
 
   /// No description provided for @btnAddCustomItem.
   ///
@@ -3450,18 +2766,6 @@ abstract class AppLocalizations {
   /// **'六'**
   String get shortWeekdaySat;
 
-  /// No description provided for @titleSelectWorkSystem.
-  ///
-  /// In zh, this message translates to:
-  /// **'薪资与工时模式'**
-  String get titleSelectWorkSystem;
-
-  /// No description provided for @settingsWorkHourMode.
-  ///
-  /// In zh, this message translates to:
-  /// **'工时模式'**
-  String get settingsWorkHourMode;
-
   /// No description provided for @settingsSalaryRelated.
   ///
   /// In zh, this message translates to:
@@ -3497,60 +2801,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'国家/地区'**
   String get menuCountry;
-
-  /// No description provided for @areaTaiwan.
-  ///
-  /// In zh, this message translates to:
-  /// **'台湾'**
-  String get areaTaiwan;
-
-  /// No description provided for @areaJapan.
-  ///
-  /// In zh, this message translates to:
-  /// **'日本'**
-  String get areaJapan;
-
-  /// No description provided for @areaKorea.
-  ///
-  /// In zh, this message translates to:
-  /// **'韩国'**
-  String get areaKorea;
-
-  /// No description provided for @areaHongkong.
-  ///
-  /// In zh, this message translates to:
-  /// **'香港'**
-  String get areaHongkong;
-
-  /// No description provided for @languageEn.
-  ///
-  /// In zh, this message translates to:
-  /// **'English'**
-  String get languageEn;
-
-  /// No description provided for @languageZh.
-  ///
-  /// In zh, this message translates to:
-  /// **'简体中文'**
-  String get languageZh;
-
-  /// No description provided for @languageZhHant.
-  ///
-  /// In zh, this message translates to:
-  /// **'繁体中文'**
-  String get languageZhHant;
-
-  /// No description provided for @languageJa.
-  ///
-  /// In zh, this message translates to:
-  /// **'日本語'**
-  String get languageJa;
-
-  /// No description provided for @languageKo.
-  ///
-  /// In zh, this message translates to:
-  /// **'한국어'**
-  String get languageKo;
 
   /// No description provided for @appBarTitleLanguage.
   ///
@@ -3792,12 +3042,6 @@ abstract class AppLocalizations {
   /// **'收入明细'**
   String get labelIncomeDetail;
 
-  /// No description provided for @btnReset.
-  ///
-  /// In zh, this message translates to:
-  /// **'重置'**
-  String get btnReset;
-
   /// No description provided for @hintClickToSelect.
   ///
   /// In zh, this message translates to:
@@ -3918,18 +3162,6 @@ abstract class AppLocalizations {
   /// **'工作时数'**
   String get allowanceHoursTotal;
 
-  /// No description provided for @allowanceHoursCustom.
-  ///
-  /// In zh, this message translates to:
-  /// **'自定义'**
-  String get allowanceHoursCustom;
-
-  /// No description provided for @allowanceHoursTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'时数'**
-  String get allowanceHoursTitle;
-
   /// No description provided for @allowanceHintHours.
   ///
   /// In zh, this message translates to:
@@ -3942,12 +3174,6 @@ abstract class AppLocalizations {
   /// **'小时'**
   String get allowanceUnitHour;
 
-  /// No description provided for @allowanceMsgInputValidHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入有效时数'**
-  String get allowanceMsgInputValidHours;
-
   /// No description provided for @allowanceConditionTitle.
   ///
   /// In zh, this message translates to:
@@ -3959,12 +3185,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'无条件，直接发放'**
   String get allowanceConditionNone;
-
-  /// No description provided for @allowanceConditionEnabled.
-  ///
-  /// In zh, this message translates to:
-  /// **'满足条件后发放'**
-  String get allowanceConditionEnabled;
 
   /// No description provided for @allowanceConditionMonthlyEnabled.
   ///
@@ -4019,12 +3239,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'当天至少'**
   String get allowanceConditionThreshold;
-
-  /// No description provided for @allowanceConditionDailyThreshold.
-  ///
-  /// In zh, this message translates to:
-  /// **'每天达标'**
-  String get allowanceConditionDailyThreshold;
 
   /// No description provided for @allowanceConditionMinDays.
   ///
@@ -4230,47 +3444,11 @@ abstract class AppLocalizations {
   /// **'加班'**
   String get overtimeTypeShort;
 
-  /// No description provided for @attendanceTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'打卡设置'**
-  String get attendanceTitle;
-
-  /// No description provided for @attendanceAutoCalc.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班打卡自动计算工时'**
-  String get attendanceAutoCalc;
-
-  /// No description provided for @attendanceRest4to8.
-  ///
-  /// In zh, this message translates to:
-  /// **'4～8 小时休息时间'**
-  String get attendanceRest4to8;
-
-  /// No description provided for @attendanceRestOver8.
-  ///
-  /// In zh, this message translates to:
-  /// **'超过 8 小时休息时间'**
-  String get attendanceRestOver8;
-
   /// No description provided for @attendanceRestNoDeduct.
   ///
   /// In zh, this message translates to:
   /// **'不扣除休息时间'**
   String get attendanceRestNoDeduct;
-
-  /// No description provided for @attendanceRestDeduct30.
-  ///
-  /// In zh, this message translates to:
-  /// **'扣除 30 分钟'**
-  String get attendanceRestDeduct30;
-
-  /// No description provided for @attendanceRestDeduct1h.
-  ///
-  /// In zh, this message translates to:
-  /// **'扣除 1 小时'**
-  String get attendanceRestDeduct1h;
 
   /// No description provided for @breakDeductionTitle.
   ///
@@ -4350,29 +3528,11 @@ abstract class AppLocalizations {
   /// **'到点提醒你打卡。与「班别打卡提醒」互不干扰，可同时开启。'**
   String get workScheduleReminderHint;
 
-  /// No description provided for @workScheduleNotSet.
-  ///
-  /// In zh, this message translates to:
-  /// **'未设定'**
-  String get workScheduleNotSet;
-
   /// No description provided for @workScheduleOvertimeSection.
   ///
   /// In zh, this message translates to:
   /// **'加班计算'**
   String get workScheduleOvertimeSection;
-
-  /// No description provided for @workScheduleSummaryReminderOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'提醒已开启'**
-  String get workScheduleSummaryReminderOn;
-
-  /// No description provided for @workScheduleSummaryReminderOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'提醒未开启'**
-  String get workScheduleSummaryReminderOff;
 
   /// No description provided for @workScheduleOvertimeByEndTime.
   ///
@@ -4386,48 +3546,6 @@ abstract class AppLocalizations {
   /// **'开启后，实际下班晚于上方设定的下班时间，超出部分将自动计为加班。'**
   String get workScheduleOvertimeByEndTimeHint;
 
-  /// No description provided for @attendanceWorkScheduleEntry.
-  ///
-  /// In zh, this message translates to:
-  /// **'固定上下班时间与提醒'**
-  String get attendanceWorkScheduleEntry;
-
-  /// No description provided for @workScheduleNormalEndTime.
-  ///
-  /// In zh, this message translates to:
-  /// **'正常下班时间'**
-  String get workScheduleNormalEndTime;
-
-  /// No description provided for @workScheduleNormalEndTimeHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'加班起算点，例如 17:00'**
-  String get workScheduleNormalEndTimeHint;
-
-  /// No description provided for @workScheduleClockInOptional.
-  ///
-  /// In zh, this message translates to:
-  /// **'选填，可用于记工时预填'**
-  String get workScheduleClockInOptional;
-
-  /// No description provided for @workScheduleDailyTimesHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'每日实际上下班时间请在记工弹窗或打卡中填写，不在此页设置。'**
-  String get workScheduleDailyTimesHint;
-
-  /// No description provided for @workScheduleSummaryOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'按总工时计算'**
-  String get workScheduleSummaryOff;
-
-  /// No description provided for @workScheduleSummaryOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班后计加班（{time}）'**
-  String workScheduleSummaryOn(String time);
-
   /// No description provided for @attendanceClockInReminder.
   ///
   /// In zh, this message translates to:
@@ -4439,288 +3557,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'下班打卡提醒'**
   String get attendanceClockOutReminder;
-
-  /// No description provided for @attendanceFixedReminderSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'固定上下班打卡提醒'**
-  String get attendanceFixedReminderSection;
-
-  /// No description provided for @attendanceFixedReminderHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'适合每天上下班时间固定的情况。与「班别打卡提醒」相互独立，可同时开启。'**
-  String get attendanceFixedReminderHint;
-
-  /// No description provided for @attendanceShiftReminderSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'班别打卡提醒'**
-  String get attendanceShiftReminderSection;
-
-  /// No description provided for @attendanceShiftReminderHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'适合轮班。可为每个班别单独设定星期与时间。'**
-  String get attendanceShiftReminderHint;
-
-  /// No description provided for @attendanceHoursCalcSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'工时计算'**
-  String get attendanceHoursCalcSection;
-
-  /// No description provided for @attendanceShortcutSection.
-  ///
-  /// In zh, this message translates to:
-  /// **'桌面快捷打卡'**
-  String get attendanceShortcutSection;
-
-  /// No description provided for @attendanceShortcutHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加后可从桌面一键打卡：未上班时点「上班打卡」，已上班时点「下班打卡」。名称会随状态自动更新。'**
-  String get attendanceShortcutHint;
-
-  /// No description provided for @attendanceShortcutIosHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'iPhone 支持两种方式：长按 App 图标打卡；或在「快捷指令」中找到本 App 的「上下班打卡」，添加到主屏幕后点击打卡。'**
-  String get attendanceShortcutIosHint;
-
-  /// No description provided for @attendanceShortcutIosSectionHint.
-  ///
-  /// In zh, this message translates to:
-  /// **'iPhone 提供两种用法，可任选或同时使用。'**
-  String get attendanceShortcutIosSectionHint;
-
-  /// No description provided for @attendanceShortcutIosSectionHintLongPressOnly.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前系统仅支持长按 App 图标快捷打卡。'**
-  String get attendanceShortcutIosSectionHintLongPressOnly;
-
-  /// No description provided for @attendanceShortcutIosLongPressTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按 App 图标'**
-  String get attendanceShortcutIosLongPressTitle;
-
-  /// No description provided for @attendanceShortcutIosMethod1Title.
-  ///
-  /// In zh, this message translates to:
-  /// **'方式一：长按 App 图标'**
-  String get attendanceShortcutIosMethod1Title;
-
-  /// No description provided for @attendanceShortcutIosMethod1Body.
-  ///
-  /// In zh, this message translates to:
-  /// **'启用后，长按主屏幕上的{appName}，点「上班打卡」或「下班打卡」。'**
-  String attendanceShortcutIosMethod1Body(String appName);
-
-  /// No description provided for @attendanceShortcutIosMethod2Title.
-  ///
-  /// In zh, this message translates to:
-  /// **'方式二：「快捷指令」→ 添加到主屏幕'**
-  String get attendanceShortcutIosMethod2Title;
-
-  /// No description provided for @attendanceShortcutIosMethod2Body.
-  ///
-  /// In zh, this message translates to:
-  /// **'「快捷指令」App 中会自动出现{appName}的「上下班打卡」。长按它 →「添加到主屏幕」，之后点一下上班、再点一下下班。'**
-  String attendanceShortcutIosMethod2Body(String appName);
-
-  /// No description provided for @attendanceShortcutIosEnableQuickAction.
-  ///
-  /// In zh, this message translates to:
-  /// **'启用长按打卡'**
-  String get attendanceShortcutIosEnableQuickAction;
-
-  /// No description provided for @attendanceShortcutIosCreateHome.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开「快捷指令」添加'**
-  String get attendanceShortcutIosCreateHome;
-
-  /// No description provided for @attendanceShortcutIosGuideTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加到主屏幕（点击打卡）'**
-  String get attendanceShortcutIosGuideTitle;
-
-  /// No description provided for @attendanceShortcutIosGuideSteps.
-  ///
-  /// In zh, this message translates to:
-  /// **'1. 打开「快捷指令」，在本 App 下找到「上下班打卡」（应显示打卡专用图标）\n2. 长按 →「添加到主屏幕」\n3. 确认名称为「上下班打卡」后添加\n\n若加入主屏幕时仍是 App 图标：点下方保存打卡图标到相册，添加时再点图标换成刚存的图。'**
-  String get attendanceShortcutIosGuideSteps;
-
-  /// No description provided for @attendanceShortcutIosCopyLink.
-  ///
-  /// In zh, this message translates to:
-  /// **'复制打卡链接'**
-  String get attendanceShortcutIosCopyLink;
-
-  /// No description provided for @attendanceShortcutIosOpenShortcuts.
-  ///
-  /// In zh, this message translates to:
-  /// **'打开「快捷指令」'**
-  String get attendanceShortcutIosOpenShortcuts;
-
-  /// No description provided for @attendanceShortcutIosOpenShortcutsFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'无法打开「快捷指令」，请手动打开'**
-  String get attendanceShortcutIosOpenShortcutsFailed;
-
-  /// No description provided for @attendanceShortcutIosShareIcon.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存打卡图标'**
-  String get attendanceShortcutIosShareIcon;
-
-  /// No description provided for @attendanceShortcutIosIconShared.
-  ///
-  /// In zh, this message translates to:
-  /// **'请在分享菜单中选择保存到相册'**
-  String get attendanceShortcutIosIconShared;
-
-  /// No description provided for @attendanceShortcutIosIconShareFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'保存打卡图标失败'**
-  String get attendanceShortcutIosIconShareFailed;
-
-  /// No description provided for @attendanceShortcutIosLinkCopied.
-  ///
-  /// In zh, this message translates to:
-  /// **'打卡链接已复制'**
-  String get attendanceShortcutIosLinkCopied;
-
-  /// No description provided for @attendanceShortcutIosQuickActionEnabled.
-  ///
-  /// In zh, this message translates to:
-  /// **'已启用长按打卡，请长按主屏幕 App 图标使用'**
-  String get attendanceShortcutIosQuickActionEnabled;
-
-  /// No description provided for @attendanceShortcutIosQuickActionOn.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按打卡：已启用'**
-  String get attendanceShortcutIosQuickActionOn;
-
-  /// No description provided for @attendanceShortcutIosQuickActionOff.
-  ///
-  /// In zh, this message translates to:
-  /// **'长按打卡：未启用'**
-  String get attendanceShortcutIosQuickActionOff;
-
-  /// No description provided for @attendanceShortcutCreate.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加快捷方式'**
-  String get attendanceShortcutCreate;
-
-  /// No description provided for @attendanceShortcutUpdateLabel.
-  ///
-  /// In zh, this message translates to:
-  /// **'刷新快捷方式名称'**
-  String get attendanceShortcutUpdateLabel;
-
-  /// No description provided for @attendanceShortcutPinned.
-  ///
-  /// In zh, this message translates to:
-  /// **'快捷方式已添加'**
-  String get attendanceShortcutPinned;
-
-  /// No description provided for @attendanceShortcutNotPinned.
-  ///
-  /// In zh, this message translates to:
-  /// **'尚未添加快捷方式'**
-  String get attendanceShortcutNotPinned;
-
-  /// No description provided for @attendanceShortcutNotSupported.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前设备不支持'**
-  String get attendanceShortcutNotSupported;
-
-  /// No description provided for @attendanceShortcutPinRequested.
-  ///
-  /// In zh, this message translates to:
-  /// **'请在系统弹窗中确认添加'**
-  String get attendanceShortcutPinRequested;
-
-  /// No description provided for @attendanceShortcutPinFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'添加快捷方式失败'**
-  String get attendanceShortcutPinFailed;
-
-  /// No description provided for @attendanceShortcutCreated.
-  ///
-  /// In zh, this message translates to:
-  /// **'快捷方式已添加'**
-  String get attendanceShortcutCreated;
-
-  /// No description provided for @attendanceShortcutCurrentAction.
-  ///
-  /// In zh, this message translates to:
-  /// **'当前显示：{action}'**
-  String attendanceShortcutCurrentAction(String action);
-
-  /// No description provided for @attendanceShortcutLabelUpdated.
-  ///
-  /// In zh, this message translates to:
-  /// **'快捷方式名称已更新'**
-  String get attendanceShortcutLabelUpdated;
-
-  /// No description provided for @shortcutLabelClockToggle.
-  ///
-  /// In zh, this message translates to:
-  /// **'上下班打卡'**
-  String get shortcutLabelClockToggle;
-
-  /// No description provided for @shortcutLabelClockIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'上班打卡'**
-  String get shortcutLabelClockIn;
-
-  /// No description provided for @shortcutLabelClockOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'下班打卡'**
-  String get shortcutLabelClockOut;
-
-  /// No description provided for @shortcutLongLabelClockIn.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击进行上班打卡'**
-  String get shortcutLongLabelClockIn;
-
-  /// No description provided for @shortcutLongLabelClockOut.
-  ///
-  /// In zh, this message translates to:
-  /// **'点击进行下班打卡'**
-  String get shortcutLongLabelClockOut;
-
-  /// No description provided for @shortcutLabelDoneToday.
-  ///
-  /// In zh, this message translates to:
-  /// **'今日已打卡'**
-  String get shortcutLabelDoneToday;
-
-  /// No description provided for @shortcutLongLabelDoneToday.
-  ///
-  /// In zh, this message translates to:
-  /// **'今日上下班已打卡'**
-  String get shortcutLongLabelDoneToday;
-
-  /// No description provided for @msgShortcutAlreadyDoneToday.
-  ///
-  /// In zh, this message translates to:
-  /// **'今日上下班均已打卡'**
-  String get msgShortcutAlreadyDoneToday;
 
   /// No description provided for @shiftReminderSettingsTitle.
   ///
@@ -4781,12 +3617,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'工时记录提醒'**
   String get attendanceWorkHoursReminder;
-
-  /// No description provided for @settingsAttendanceClockReminder.
-  ///
-  /// In zh, this message translates to:
-  /// **'上下班打卡提醒'**
-  String get settingsAttendanceClockReminder;
 
   /// No description provided for @attendanceWorkHoursReminderTime.
   ///
@@ -4919,18 +3749,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'请输入有效的请假时长'**
   String get msgInputValidLeaveDuration;
-
-  /// No description provided for @msgInputValidOvertimeWage.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入有效的加班费'**
-  String get msgInputValidOvertimeWage;
-
-  /// No description provided for @msgInputWorkDuration.
-  ///
-  /// In zh, this message translates to:
-  /// **'请输入工作时长'**
-  String get msgInputWorkDuration;
 
   /// No description provided for @labelLeaveType.
   ///
@@ -5074,18 +3892,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'请输入金额'**
   String get hintInputAmount;
-
-  /// No description provided for @msgAutoCalcFailed.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动计算失败：{error}'**
-  String msgAutoCalcFailed(Object error);
-
-  /// No description provided for @msgComprehensiveHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'全记录{hours}'**
-  String msgComprehensiveHours(Object hours);
 
   /// No description provided for @suffixHours.
   ///
@@ -5427,12 +4233,6 @@ abstract class AppLocalizations {
   /// **'月度规定工时'**
   String get labelMonthlyStandardHours;
 
-  /// No description provided for @hintMonthlyStandardHours.
-  ///
-  /// In zh, this message translates to:
-  /// **'当月累积工时超过此值后，超出部分按加班计算'**
-  String get hintMonthlyStandardHours;
-
   /// No description provided for @hintMonthlyStandardHoursAuto.
   ///
   /// In zh, this message translates to:
@@ -5444,108 +4244,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'点击月份可设置该月总规定工时。未单独设置的月份将按工作日（排除周末与法定假日）× 8 小时自动计算。'**
   String get hintMonthlyStandardHoursGrid;
-
-  /// No description provided for @onboardingSelectTitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'请选择您的计薪方式'**
-  String get onboardingSelectTitle;
-
-  /// No description provided for @onboardingSkipSetup.
-  ///
-  /// In zh, this message translates to:
-  /// **'稍后再设定'**
-  String get onboardingSkipSetup;
-
-  /// No description provided for @onboardingOptionTitle0.
-  ///
-  /// In zh, this message translates to:
-  /// **'月薪制（固定工时）'**
-  String get onboardingOptionTitle0;
-
-  /// No description provided for @onboardingOptionDesc0.
-  ///
-  /// In zh, this message translates to:
-  /// **'每天固定上班 8 小时，周休二日'**
-  String get onboardingOptionDesc0;
-
-  /// No description provided for @onboardingOptionTitle1.
-  ///
-  /// In zh, this message translates to:
-  /// **'月薪制（排班 / 变体工时）'**
-  String get onboardingOptionTitle1;
-
-  /// No description provided for @onboardingOptionDesc1.
-  ///
-  /// In zh, this message translates to:
-  /// **'班表不固定，单日正常工时可能超过 8 小时'**
-  String get onboardingOptionDesc1;
-
-  /// No description provided for @onboardingOptionTitle2.
-  ///
-  /// In zh, this message translates to:
-  /// **'时薪或日薪'**
-  String get onboardingOptionTitle2;
-
-  /// No description provided for @onboardingOptionDesc2.
-  ///
-  /// In zh, this message translates to:
-  /// **'按小时或按天计薪，想算收入总额'**
-  String get onboardingOptionDesc2;
-
-  /// No description provided for @onboardingOptionTitle3.
-  ///
-  /// In zh, this message translates to:
-  /// **'月次精算（弹性工时）'**
-  String get onboardingOptionTitle3;
-
-  /// No description provided for @onboardingOptionDesc3.
-  ///
-  /// In zh, this message translates to:
-  /// **'不计算每日加班，月末汇总超过法定月上限的部分'**
-  String get onboardingOptionDesc3;
-
-  /// No description provided for @onboarding2Title.
-  ///
-  /// In zh, this message translates to:
-  /// **'想记录什么？'**
-  String get onboarding2Title;
-
-  /// No description provided for @onboarding2OptionTitle0.
-  ///
-  /// In zh, this message translates to:
-  /// **'我只想记录「加班时数」'**
-  String get onboarding2OptionTitle0;
-
-  /// No description provided for @onboarding2OptionDesc0.
-  ///
-  /// In zh, this message translates to:
-  /// **'适合不需打卡，只想快速计算额外加班费的您。'**
-  String get onboarding2OptionDesc0;
-
-  /// No description provided for @onboarding2OptionTitle1.
-  ///
-  /// In zh, this message translates to:
-  /// **'我想要记录「上下班时间」'**
-  String get onboarding2OptionTitle1;
-
-  /// No description provided for @onboarding2OptionDesc1.
-  ///
-  /// In zh, this message translates to:
-  /// **'自动计算总工时与加班。适合需要对账打卡钟的您。'**
-  String get onboarding2OptionDesc1;
-
-  /// No description provided for @onboarding2OptionTitle2.
-  ///
-  /// In zh, this message translates to:
-  /// **'我想要记录「每天总工时」'**
-  String get onboarding2OptionTitle2;
-
-  /// No description provided for @onboarding2OptionDesc2.
-  ///
-  /// In zh, this message translates to:
-  /// **'直接填写今天做了多久。适合排班制或想快速记录的您。'**
-  String get onboarding2OptionDesc2;
 
   /// No description provided for @labelFormulaShort.
   ///
@@ -5792,12 +4490,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'超出规定'**
   String get labelMonthlyQuotaExcess;
-
-  /// No description provided for @hintThresholdQuotaExcess.
-  ///
-  /// In zh, this message translates to:
-  /// **'实际工时减去月规定工时后的超出部分。'**
-  String get hintThresholdQuotaExcess;
 
   /// No description provided for @labelThresholdPremiumBreakdown.
   ///
@@ -6340,12 +5032,6 @@ abstract class AppLocalizations {
   /// **'法定假日，这天不排，后面的班顺延'**
   String get scheduleHolidaySkipNote;
 
-  /// No description provided for @scheduleEditDay.
-  ///
-  /// In zh, this message translates to:
-  /// **'修改这一天'**
-  String get scheduleEditDay;
-
   /// No description provided for @scheduleFollowRule.
   ///
   /// In zh, this message translates to:
@@ -6363,18 +5049,6 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'取消这天'**
   String get scheduleClearDay;
-
-  /// No description provided for @scheduleThisDayEmpty.
-  ///
-  /// In zh, this message translates to:
-  /// **'这天没有排班'**
-  String get scheduleThisDayEmpty;
-
-  /// No description provided for @scheduleThisDayRest.
-  ///
-  /// In zh, this message translates to:
-  /// **'休息'**
-  String get scheduleThisDayRest;
 
   /// No description provided for @scheduleSave.
   ///

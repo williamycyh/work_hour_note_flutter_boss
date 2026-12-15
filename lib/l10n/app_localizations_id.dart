@@ -12,12 +12,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get appTitle => 'EasySalary Boss';
 
   @override
-  String get tabHome => 'Rumah';
-
-  @override
-  String get tabClockIn => 'Jam Masuk';
-
-  @override
   String get tabMine => 'AKU';
 
   @override
@@ -43,9 +37,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get actionExport => 'Ekspor';
-
-  @override
-  String get actionBackup => 'Data Cadangan';
 
   @override
   String get actionStatistics => 'Statistik';
@@ -80,13 +71,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get btnConfirm => 'Konfirmasi';
 
   @override
-  String get btnStart => 'Awal';
-
-  @override
   String get splashTagline => 'Lacak jam kerja, sederhanakan pembayaran Anda';
-
-  @override
-  String get splashAgreeText => 'Dengan mengetuk \"Mulai\" Anda menyetujuinya';
 
   @override
   String get loginAgreePrefix =>
@@ -94,9 +79,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get loginAgreeAnd => 'Dan';
-
-  @override
-  String get splashPrivacyPolicy => 'Kebijakan Privasi';
 
   @override
   String get labelJobFilter => 'Filter pekerjaan:';
@@ -118,9 +100,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get msgBackupStarted => 'Pencadangan dimulai...';
 
   @override
-  String get msgBackupCompleted => 'Pencadangan selesai';
-
-  @override
   String msgBackupFailed(Object error) {
     return 'Pencadangan gagal: $error';
   }
@@ -134,62 +113,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get msgBackupNothingPending => 'Tidak ada yang perlu cadangan.';
 
   @override
-  String get labelLocating => 'Menemukan...';
-
-  @override
-  String get labelLocationUnknownPermission => 'Tidak Diketahui (Tanpa Izin)';
-
-  @override
-  String get labelLocationUnknown => 'Tidak dikenal';
-
-  @override
-  String get msgClockInSuccess => 'Jam berhasil';
-
-  @override
-  String get msgClockInBeforeClockOut => 'Silakan masuk terlebih dahulu';
-
-  @override
-  String get msgClockOutSuccess => 'Jam keluar berhasil';
-
-  @override
-  String get msgUpdateClockInFailed =>
-      'Tidak dapat memperbarui jam masuk setelah jam keluar';
-
-  @override
-  String get msgUpdateClockInSuccess => 'Jam tepat waktu diperbarui';
-
-  @override
-  String get msgUpdateClockOutSuccess => 'Waktu keluar jam diperbarui';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return 'Selesai. Jam: $hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return 'Diperbarui. Jam: $hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => 'Silakan masuk terlebih dahulu';
-
-  @override
-  String get msgUndoClockOutNoMatch =>
-      'Tidak menemukan catatan absensi yang cocok. Status pulang sudah dibersihkan, cek atau hapus di Kalender';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job bekerja $hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst =>
       'Silakan tambahkan pekerjaan terlebih dahulu';
-
-  @override
-  String get msgPleaseSetHourlyBase =>
-      'Harap tetapkan basis per jam terlebih dahulu';
 
   @override
   String get msgPleaseSetSalary => 'Silakan tentukan gaji Anda terlebih dahulu';
@@ -200,90 +125,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get labelPleaseSelectJob => 'Silakan pilih pekerjaan';
-
-  @override
-  String get labelPleaseSetCompanyName =>
-      'Harap tetapkan nama perusahaan terlebih dahulu';
-
-  @override
-  String get labelJobDefault => 'Pekerjaan';
-
-  @override
-  String get btnUpdateClock => 'Perbarui jam';
-
-  @override
-  String get labelNotClocked => 'Tidak memiliki jam';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time jam';
-  }
-
-  @override
-  String get btnClockIn => 'Jam Masuk';
-
-  @override
-  String get btnClockOut => 'Jam Keluar';
-
-  @override
-  String get btnClocked => 'Jam';
-
-  @override
-  String get incompletePunchBannerTitle => 'Absensi belum selesai';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time masuk, belum keluar';
-  }
-
-  @override
-  String get btnMakeUpClockOut => 'Lengkapi keluar';
-
-  @override
-  String get btnClockOutNow => 'Pulang sekarang';
-
-  @override
-  String get btnDismissIncompletePunch => 'Abaikan';
-
-  @override
-  String get dialogDismissIncompleteTitle => 'Abaikan absensi ini?';
-
-  @override
-  String get dialogDismissIncompleteContent =>
-      'Catatan masuk hari itu akan dihapus dan tidak dihitung sebagai jam kerja.';
-
-  @override
-  String get notificationIncompletePunchTitle => 'Absensi belum selesai';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time masuk — silakan lengkapi jam keluar';
-  }
-
-  @override
-  String get labelLoginClick => 'Klik untuk Masuk';
-
-  @override
-  String get labelGuestMode => 'Modus Tamu';
-
-  @override
   String get labelClickAvatarLogin => 'Masuk untuk menyinkronkan data';
 
   @override
   String get labelDataEncryptionOn => 'Perlindungan enkripsi data aktif';
 
   @override
-  String get labelUser => 'Pengguna';
-
-  @override
   String get labelNotLoggedIn => 'Tidak Masuk';
-
-  @override
-  String get labelClockIn => 'Jam Masuk';
-
-  @override
-  String get labelClockOut => 'Jam Keluar';
 
   @override
   String get notificationClockInTitle =>
@@ -379,9 +227,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get btnLoginImmediately => 'Masuk Sekarang';
 
   @override
-  String get menuVipStatus => 'Status Pro';
-
-  @override
   String get labelActivated => 'Diaktifkan';
 
   @override
@@ -424,9 +269,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get proLinkPrivacy => 'Kebijakan Privasi';
-
-  @override
-  String get proFeatureAi => 'Kuota asisten AI harian lebih besar';
 
   @override
   String get proFeatureBackup => 'Cadangan data otomatis ke cloud';
@@ -523,9 +365,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get exportFormatPdf => 'Laporan PDF';
 
   @override
-  String get exportPdfTitle => 'Laporan kerja';
-
-  @override
   String get menuAutoBackup => 'Pencadangan Otomatis';
 
   @override
@@ -574,18 +413,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get msgLoginRequiredBackupNow =>
       'Silakan login untuk membuat cadangan data';
-
-  @override
-  String menuInvite(Object count) {
-    return 'Undang Teman ($count diundang)';
-  }
-
-  @override
-  String get menuInviteSubtitle =>
-      'Undang pengguna baru, keduanya mendapat waktu VIP';
-
-  @override
-  String get menuInputInviteCode => 'Masukkan Kode Undangan';
 
   @override
   String get menuSettings => 'Pengaturan';
@@ -679,11 +506,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get export_button_share => 'Membagikan';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'ID Perangkat: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '5 menit sebelum bekerja';
@@ -856,15 +678,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Siklus kehadiran dimulai pada hari ini setiap bulan';
 
   @override
-  String get hintInputAttendanceDay => 'Masuk hari (1-31)';
-
-  @override
-  String get suffixDay => '';
-
-  @override
-  String get dialogSetWorkDaysTitle => 'Tetapkan Hari Kerja';
-
-  @override
   String get sectionCurrentWorkSystem => 'Sistem Kerja Saat Ini';
 
   @override
@@ -874,18 +687,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingSalarySettings => 'Pengaturan Gaji';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return 'Gaji Pokok: $salary/bulan';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => 'Gaji Lembur/Per Jam';
-
-  @override
   String get settingAttendanceCycle => 'Periode gaji';
-
-  @override
-  String get payPeriodSettingsTitle => 'Periode gaji';
 
   @override
   String get payPeriodSettingsPageTitle => 'Pengaturan periode gaji';
@@ -945,19 +747,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => 'Periode lembur';
-
-  @override
-  String get overtimePayPeriodSplitDesc =>
-      'Upah lembur dapat dihitung dalam periode terpisah dari gaji';
-
-  @override
   String get overtimePayPeriodStartDesc => 'Tanggal mulai setiap bulan';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return 'Periode lembur: $range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -978,22 +768,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Kustom (bulanan dari tanggal tertentu)';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return 'Periode gaji: $range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return 'Periode lembur: $range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '$startDay ke bulan depan $endDay';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => 'tanggal 1 hingga akhir bulan';
 
   @override
   String get labelAttendanceCyclePickerDefault =>
@@ -1003,9 +780,6 @@ class AppLocalizationsId extends AppLocalizations {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return 'Bulanan: $startDay hingga bulan depan $endDay';
   }
-
-  @override
-  String get settingMonthlyStandardHours => 'Jam Standar Bulanan';
 
   @override
   String get settingWorkDays => 'Pengaturan Hari Kerja';
@@ -1094,91 +868,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelHourlySalary => 'Gaji Per Jam';
 
   @override
-  String get labelDeduction => 'Deduksi';
-
-  @override
-  String get sectionOvertimeSettings => 'Pengaturan Lembur';
-
-  @override
-  String get labelOvertimeMultiplier => 'Pengganda Perpanjangan Waktu:';
-
-  @override
   String get dialogConfirmSaveTitle => 'Konfirmasi Simpan';
 
   @override
   String get btnSave => 'Simpan';
 
   @override
-  String get btnSaveChanges => 'Simpan Perubahan';
-
-  @override
   String get msgSaveSuccess => 'Berhasil disimpan';
-
-  @override
-  String get overtimeNormal => 'Lembur Biasa';
-
-  @override
-  String get overtimeWeekend => 'Lembur Akhir Pekan';
-
-  @override
-  String get overtimeHoliday => 'Lembur Liburan';
-
-  @override
-  String get actionAdd => 'Tambah';
-
-  @override
-  String get titleHourlyWage => 'Upah Per Jam';
-
-  @override
-  String get hintInputName => 'Masukkan nama';
-
-  @override
-  String get hintInputRate => 'Masukkan tarif';
-
-  @override
-  String get overtimeNight => 'Lembur Malam';
-
-  @override
-  String get overtimeOther => 'Lembur Lainnya';
-
-  @override
-  String get labelNormal => 'Biasa';
-
-  @override
-  String get labelWeekend => 'Akhir pekan';
-
-  @override
-  String get labelHoliday => 'Hari libur';
 
   @override
   String get labelWeekday => 'Hari kerja';
 
   @override
-  String get labelRestDay => 'Hari istirahat';
-
-  @override
-  String get labelHolidayDay => 'Hari libur';
-
-  @override
-  String get labelStatutoryHoliday => 'Hari Libur Wajib';
-
-  @override
   String get labelWorkDayType => 'Jenis Hari Kerja';
-
-  @override
-  String get labelNight => 'Malam';
-
-  @override
-  String get labelOther => 'Lainnya';
 
   @override
   String get suffixMultiplier => 'X';
 
   @override
   String get currencySymbol => '\$';
-
-  @override
-  String get suffixHourlyRate => '\$/jam';
 
   @override
   String get tabOvertimeStats => 'Statistik Lembur';
@@ -1199,9 +907,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelOvertimeDurationDist => 'Distribusi Durasi';
 
   @override
-  String get labelSummary => 'Ringkasan';
-
-  @override
   String get labelOvertimeOverview => 'Ikhtisar Lembur';
 
   @override
@@ -1212,9 +917,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get labelNoOvertimeData => 'Tidak ada data lembur untuk siklus ini';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => 'Analisis Pendapatan';
 
   @override
   String get labelNoData => 'Tidak Ada Data';
@@ -1282,14 +984,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelHourlyWorkIncome => 'Gaji Kerja Per Jam';
 
   @override
-  String get btnDeletePermanent => 'Hapus Secara Permanen';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return 'Sunting - $name';
-  }
-
-  @override
   String get labelItemName => 'Nama Barang';
 
   @override
@@ -1298,11 +992,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String dialogAddTitle(Object title) {
     return 'Tambahkan $title';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return 'Kustom Tambahkan $title';
   }
 
   @override
@@ -1429,29 +1118,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelDurationWork => 'Lama pengerjaan';
 
   @override
-  String get labelDurationComprehensive => 'Durasi Jam';
-
-  @override
-  String get labelHourlyMultiplier => 'Pengganda Per Jam';
-
-  @override
-  String get btnConfirmOvertime => 'Konfirmasi Lembur';
-
-  @override
-  String get btnConfirmHourly => 'Konfirmasi Setiap Jam';
-
-  @override
-  String get btnConfirmComprehensive => 'Konfirmasi Jam';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return '$label khusus';
-  }
-
-  @override
-  String get hintMultiplier => 'misalnya 1.25, 2.5...';
-
-  @override
   String get labelStartTime => 'Waktu Mulai';
 
   @override
@@ -1473,24 +1139,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelClickToEdit => 'Klik untuk mengedit';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return 'Setiap Jam: $value';
-  }
-
-  @override
   String get hintRemark => 'Masukkan komentar...';
 
   @override
   String get labelDateColon => 'Tanggal:';
-
-  @override
-  String get labelSettlementMultiplierColon => 'Pengganda Penyelesaian:';
-
-  @override
-  String get msgConfirmSave => 'Simpan informasi ini?';
-
-  @override
-  String get titleConfirmModify => 'Konfirmasi Modifikasi';
 
   @override
   String get labelOvertimeMultiplierSimple => 'Pengganda Lembur';
@@ -1500,22 +1152,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get suffixMinute => 'menit';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => 'Ganti Sistem Kerja';
-
-  @override
-  String get dialogSwitchSystemTitle => 'Ganti Sistem Kerja';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return 'Beralih ke \"$title\"? Metode penghitungan dapat berubah.';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return 'Beralih ke: $title';
-  }
 
   @override
   String get labelSelected => 'Terpilih';
@@ -1708,10 +1344,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get msgConfirmSaveDeduction =>
-      'Simpan pengaturan pemotongan saat ini?';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return 'Hapus potongan \"$name\"? Setelah dihapus, tidak akan muncul lagi di daftar.';
   }
@@ -1788,27 +1420,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get labelDeductionAmount => 'Jumlah Pengurangan';
-
-  @override
-  String get suffixYuan => '';
-
-  @override
-  String get dialogTitleAddCustomItem => 'Tambahkan Item Khusus';
-
-  @override
-  String get hintEnterItemName => 'Masukkan Nama Barang';
-
-  @override
   String get hintEnterAmount => 'Masukkan Jumlah';
-
-  @override
-  String get appBarTitleDeductionItems => 'Item Pengurangan';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return 'Jumlah: $amount';
-  }
 
   @override
   String get btnAddCustomItem => 'Tambahkan Item Khusus';
@@ -1877,12 +1489,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get shortWeekdaySat => 'Duduk';
 
   @override
-  String get titleSelectWorkSystem => 'Pengaturan Pekerjaan & Gaji';
-
-  @override
-  String get settingsWorkHourMode => 'Sistem kerja';
-
-  @override
   String get settingsSalaryRelated => 'Kerja dan gaji';
 
   @override
@@ -1899,33 +1505,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get menuCountry => 'Negara/Wilayah';
-
-  @override
-  String get areaTaiwan => 'Taiwan';
-
-  @override
-  String get areaJapan => 'Jepang';
-
-  @override
-  String get areaKorea => 'Korea Selatan';
-
-  @override
-  String get areaHongkong => 'Hong Kong';
-
-  @override
-  String get languageEn => 'Bahasa Inggris';
-
-  @override
-  String get languageZh => '简体中文';
-
-  @override
-  String get languageZhHant => '繁體中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => 'Pengaturan Bahasa';
@@ -2057,9 +1636,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelIncomeDetail => 'Detil Pendapatan';
 
   @override
-  String get btnReset => 'Atur Ulang';
-
-  @override
   String get hintClickToSelect => 'Ketuk pilih';
 
   @override
@@ -2127,28 +1703,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get allowanceHoursTotal => 'Jam kerja';
 
   @override
-  String get allowanceHoursCustom => 'Kustom';
-
-  @override
-  String get allowanceHoursTitle => 'Jam';
-
-  @override
   String get allowanceHintHours => 'Masukkan jam';
 
   @override
   String get allowanceUnitHour => 'jam';
 
   @override
-  String get allowanceMsgInputValidHours => 'Masukkan jumlah jam yang valid';
-
-  @override
   String get allowanceConditionTitle => 'Syarat pembayaran';
 
   @override
   String get allowanceConditionNone => 'Tanpa syarat — selalu bayar';
-
-  @override
-  String get allowanceConditionEnabled => 'Bayar jika syarat terpenuhi';
 
   @override
   String get allowanceConditionMonthlyEnabled =>
@@ -2182,9 +1746,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get allowanceConditionThreshold => 'Minimal per hari';
-
-  @override
-  String get allowanceConditionDailyThreshold => 'Syarat harian';
 
   @override
   String get allowanceConditionMinDays => 'Hadir minimal';
@@ -2297,25 +1858,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get overtimeTypeShort => 'Lembur';
 
   @override
-  String get attendanceTitle => 'Pengaturan Jam Masuk';
-
-  @override
-  String get attendanceAutoCalc => 'Hitung jam secara otomatis saat jam habis';
-
-  @override
-  String get attendanceRest4to8 => 'Waktu istirahat (4–8 jam)';
-
-  @override
-  String get attendanceRestOver8 => 'Waktu istirahat (lebih dari 8 jam)';
-
-  @override
   String get attendanceRestNoDeduct => 'Tidak ada pengurangan';
-
-  @override
-  String get attendanceRestDeduct30 => 'Kurangi 30 menit';
-
-  @override
-  String get attendanceRestDeduct1h => 'Kurangi 1 jam';
 
   @override
   String get breakDeductionTitle => 'Aturan Istirahat';
@@ -2361,16 +1904,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Diberi tahu saat waktunya absen. Terpisah dari «pengingat per shift»; keduanya bisa aktif bersamaan.';
 
   @override
-  String get workScheduleNotSet => 'Belum diatur';
-
-  @override
   String get workScheduleOvertimeSection => 'Perhitungan lembur';
-
-  @override
-  String get workScheduleSummaryReminderOn => 'Pengingat aktif';
-
-  @override
-  String get workScheduleSummaryReminderOff => 'Pengingat nonaktif';
 
   @override
   String get workScheduleOvertimeByEndTime => 'Hitung lembur dari jam pulang';
@@ -2380,202 +1914,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Saat aktif, waktu pulang aktual yang melewati jam pulang di atas otomatis dihitung sebagai lembur.';
 
   @override
-  String get attendanceWorkScheduleEntry => 'Jam tetap & pengingat';
-
-  @override
-  String get workScheduleNormalEndTime => 'Jam pulang normal';
-
-  @override
-  String get workScheduleNormalEndTimeHint =>
-      'Mulai lembur setelah waktu ini, mis. 17:00';
-
-  @override
-  String get workScheduleClockInOptional =>
-      'Opsional, untuk pengisian awal catatan';
-
-  @override
-  String get workScheduleDailyTimesHint =>
-      'Isi waktu masuk/pulang aktual di dialog catatan atau saat absen, bukan di halaman ini.';
-
-  @override
-  String get workScheduleSummaryOff => 'Dari total jam';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return 'Lembur setelah $time';
-  }
-
-  @override
   String get attendanceClockInReminder => 'Pengingat Jam Masuk';
 
   @override
   String get attendanceClockOutReminder => 'Pengingat jam habis';
-
-  @override
-  String get attendanceFixedReminderSection => 'Pengingat jam tetap';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      'Untuk jam masuk/pulang tetap setiap hari. Terpisah dari «pengingat per shift»; keduanya bisa aktif.';
-
-  @override
-  String get attendanceShiftReminderSection => 'Pengingat absen per shift';
-
-  @override
-  String get attendanceShiftReminderHint =>
-      'Untuk shift bergilir. Setiap shift bisa punya hari dan jam absen sendiri.';
-
-  @override
-  String get attendanceHoursCalcSection => 'Perhitungan jam kerja';
-
-  @override
-  String get attendanceShortcutSection => 'Pintasan layar utama';
-
-  @override
-  String get attendanceShortcutHint =>
-      'Tambahkan pintasan layar utama untuk absen masuk atau keluar dengan satu ketukan. Nama diperbarui otomatis sesuai status hari ini.';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone mendukung dua cara: tekan lama ikon aplikasi, atau temukan “Absen masuk/keluar” milik app ini di Pintasan lalu tambahkan ke Layar Utama.';
-
-  @override
-  String get attendanceShortcutIosSectionHint =>
-      'iPhone menyediakan dua cara — pilih salah satu atau keduanya.';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      'Versi iOS ini hanya mendukung absen dengan menekan lama ikon aplikasi.';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => 'Tekan lama ikon aplikasi';
-
-  @override
-  String get attendanceShortcutIosMethod1Title =>
-      'Cara 1: Tekan lama ikon aplikasi';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return 'Setelah diaktifkan, tekan lama $appName di Layar Utama lalu ketuk Absen masuk atau Absen keluar.';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title =>
-      'Cara 2: Pintasan → Tambah ke Layar Utama';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '“Absen masuk/keluar” milik $appName muncul otomatis di app Pintasan. Tekan lama → Tambahkan ke Layar Utama, lalu ketuk sekali untuk masuk dan ketuk lagi untuk keluar.';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction =>
-      'Aktifkan absen tekan lama';
-
-  @override
-  String get attendanceShortcutIosCreateHome => 'Buka Pintasan untuk menambah';
-
-  @override
-  String get attendanceShortcutIosGuideTitle =>
-      'Tambah ke Layar Utama (ketuk untuk absen)';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. Buka Pintasan dan temukan “Absen masuk/keluar” di bawah app ini (ikon absen seharusnya tampil)\n2. Tekan lama → Tambahkan ke Layar Utama\n3. Pastikan namanya “Absen masuk/keluar”, lalu ketuk Tambah\n\nJika Layar Utama masih ikon app: simpan ikon absen di bawah ke Foto, lalu saat menambah ketuk ikon dan pilih foto itu';
-
-  @override
-  String get attendanceShortcutIosCopyLink => 'Salin tautan absen';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => 'Buka Pintasan';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed =>
-      'Tidak dapat membuka Pintasan. Buka secara manual.';
-
-  @override
-  String get attendanceShortcutIosShareIcon => 'Simpan ikon absen';
-
-  @override
-  String get attendanceShortcutIosIconShared =>
-      'Gunakan menu berbagi untuk menyimpan ke Foto';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed =>
-      'Gagal membagikan ikon absen';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => 'Tautan absen disalin';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      'Absen tekan lama diaktifkan. Tekan lama ikon aplikasi di Layar Utama untuk menggunakannya.';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => 'Absen tekan lama: Aktif';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff =>
-      'Absen tekan lama: Nonaktif';
-
-  @override
-  String get attendanceShortcutCreate => 'Tambah pintasan';
-
-  @override
-  String get attendanceShortcutUpdateLabel => 'Perbarui nama pintasan';
-
-  @override
-  String get attendanceShortcutPinned => 'Pintasan ditambahkan';
-
-  @override
-  String get attendanceShortcutNotPinned => 'Pintasan belum ditambahkan';
-
-  @override
-  String get attendanceShortcutNotSupported =>
-      'Tidak didukung di perangkat ini';
-
-  @override
-  String get attendanceShortcutPinRequested =>
-      'Konfirmasi di dialog sistem untuk menambahkan';
-
-  @override
-  String get attendanceShortcutPinFailed => 'Gagal menambahkan pintasan';
-
-  @override
-  String get attendanceShortcutCreated => 'Pintasan ditambahkan';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return 'Menampilkan: $action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => 'Nama pintasan diperbarui';
-
-  @override
-  String get shortcutLabelClockToggle => 'Absen masuk/keluar';
-
-  @override
-  String get shortcutLabelClockIn => 'Absen masuk';
-
-  @override
-  String get shortcutLabelClockOut => 'Absen keluar';
-
-  @override
-  String get shortcutLongLabelClockIn => 'Ketuk untuk absen masuk';
-
-  @override
-  String get shortcutLongLabelClockOut => 'Ketuk untuk absen keluar';
-
-  @override
-  String get shortcutLabelDoneToday => 'Selesai hari ini';
-
-  @override
-  String get shortcutLongLabelDoneToday => 'Absen hari ini selesai';
-
-  @override
-  String get msgShortcutAlreadyDoneToday =>
-      'Absen masuk dan keluar hari ini sudah selesai';
 
   @override
   String get shiftReminderSettingsTitle =>
@@ -2608,9 +1950,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get attendanceWorkHoursReminder => 'Pengingat Jam Kerja';
-
-  @override
-  String get settingsAttendanceClockReminder => 'Pengingat jam masuk/pulang';
 
   @override
   String get attendanceWorkHoursReminderTime => 'Waktu Pengingat';
@@ -2686,13 +2025,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get msgInputValidLeaveDuration =>
       'Silakan masukkan durasi cuti yang valid';
-
-  @override
-  String get msgInputValidOvertimeWage =>
-      'Silakan masukkan upah lembur yang valid';
-
-  @override
-  String get msgInputWorkDuration => 'Silakan masukkan durasi kerja';
 
   @override
   String get labelLeaveType => 'Tinggalkan Jenis';
@@ -2780,16 +2112,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hintInputAmount => 'Masukkan jumlah';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return 'Penghitungan otomatis gagal: $error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return 'Kehadiran penuh $hours';
-  }
 
   @override
   String get suffixHours => 'H';
@@ -3002,10 +2324,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get labelMonthlyStandardHours => 'Jam standar bulanan';
 
   @override
-  String get hintMonthlyStandardHours =>
-      'Lembur dihitung berdasarkan jam yang melebihi total bulanan ini';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return 'Default: $workDays hari kerja × 8 jam (tidak termasuk akhir pekan dan hari libur nasional)';
   }
@@ -3013,64 +2331,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get hintMonthlyStandardHoursGrid =>
       'Ketuk satu bulan untuk menyetel jam standarnya. Bulan tanpa nilai khusus dihitung sebagai hari kerja (tidak termasuk akhir pekan dan hari libur nasional) × 8 jam.';
-
-  @override
-  String get onboardingSelectTitle => 'Pilih Jenis Pembayaran Anda';
-
-  @override
-  String get onboardingSkipSetup => 'Siapkan nanti';
-
-  @override
-  String get onboardingOptionTitle0 => 'Gaji Bulanan (Jam Tetap)';
-
-  @override
-  String get onboardingOptionDesc0 =>
-      'Memperbaiki hari kerja 8 jam, libur akhir pekan';
-
-  @override
-  String get onboardingOptionTitle1 => 'Gaji Bulanan (Shift / Jam Variabel)';
-
-  @override
-  String get onboardingOptionDesc1 =>
-      'Jadwal fleksibel; jam kerja sehari-hari mungkin melebihi 8';
-
-  @override
-  String get onboardingOptionTitle2 => 'Upah per jam atau harian';
-
-  @override
-  String get onboardingOptionDesc2 =>
-      'Dibayar per jam atau per hari, ingin melacak total penghasilan';
-
-  @override
-  String get onboardingOptionTitle3 => 'Setelmen Bulanan (Waktu Fleksibel)';
-
-  @override
-  String get onboardingOptionDesc3 =>
-      'Lewati lembur setiap hari; total jam melebihi batas bulanan pada akhir bulan';
-
-  @override
-  String get onboarding2Title => 'Apa yang ingin Anda rekam?';
-
-  @override
-  String get onboarding2OptionTitle0 => 'Catat saja \"Jam Lembur\"';
-
-  @override
-  String get onboarding2OptionDesc0 =>
-      'Bagus jika Anda tidak masuk/keluar dan hanya ingin menghitung upah lembur dengan cepat.';
-
-  @override
-  String get onboarding2OptionTitle1 => 'Rekam \"Jam masuk / Jam keluar\"';
-
-  @override
-  String get onboarding2OptionDesc1 =>
-      'Menghitung otomatis total jam dan lembur. Sempurna untuk mencocokkan catatan waktu-jam.';
-
-  @override
-  String get onboarding2OptionTitle2 => 'Catat \"Jam Total Harian\"';
-
-  @override
-  String get onboarding2OptionDesc2 =>
-      'Cukup masukkan berapa jam Anda bekerja hari ini. Cocok untuk pekerja shift atau logging cepat.';
 
   @override
   String get labelFormulaShort => 'Rumus:';
@@ -3212,10 +2472,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get labelMonthlyQuotaExcess => 'Melebihi kuota';
-
-  @override
-  String get hintThresholdQuotaExcess =>
-      'Jam sebenarnya dikurangi jam standar bulanan.';
 
   @override
   String get labelThresholdPremiumBreakdown => 'Perincian premium';
@@ -3540,9 +2796,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Hari libur nasional. Hari ini libur, shift berikutnya geser.';
 
   @override
-  String get scheduleEditDay => 'Ubah hari ini';
-
-  @override
   String get scheduleFollowRule => 'Ikuti aturan';
 
   @override
@@ -3550,12 +2803,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scheduleClearDay => 'Hapus hari ini';
-
-  @override
-  String get scheduleThisDayEmpty => 'Tidak ada jadwal';
-
-  @override
-  String get scheduleThisDayRest => 'Libur';
 
   @override
   String get scheduleSave => 'Simpan';

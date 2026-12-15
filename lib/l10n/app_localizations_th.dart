@@ -12,12 +12,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get appTitle => 'EasySalary Boss';
 
   @override
-  String get tabHome => 'หน้าแรก';
-
-  @override
-  String get tabClockIn => 'ลงเวลา';
-
-  @override
   String get tabMine => 'โปรไฟล์';
 
   @override
@@ -43,9 +37,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get actionExport => 'ส่งออก';
-
-  @override
-  String get actionBackup => 'สำรองข้อมูล';
 
   @override
   String get actionStatistics => 'สถิติ';
@@ -78,22 +69,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get btnConfirm => 'ยืนยัน';
 
   @override
-  String get btnStart => 'เริ่มต้น';
-
-  @override
   String get splashTagline => 'บันทึกชั่วโมง คำนวณเงินเดือนง่ายขึ้น';
-
-  @override
-  String get splashAgreeText => 'เมื่อแตะ \"เริ่มต้น\" ถือว่าคุณยอมรับ';
 
   @override
   String get loginAgreePrefix => 'เมื่อสมัครหรือเข้าสู่ระบบ ถือว่าคุณยอมรับ';
 
   @override
   String get loginAgreeAnd => 'และ';
-
-  @override
-  String get splashPrivacyPolicy => 'นโยบายความเป็นส่วนตัว';
 
   @override
   String get labelJobFilter => 'กรองงาน: ';
@@ -115,9 +97,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get msgBackupStarted => 'กำลังสำรองข้อมูล...';
 
   @override
-  String get msgBackupCompleted => 'สำรองข้อมูลเสร็จสิ้น';
-
-  @override
   String msgBackupFailed(Object error) {
     return 'สำรองข้อมูลล้มเหลว: $error';
   }
@@ -131,60 +110,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get msgBackupNothingPending => 'ไม่มีข้อมูลที่ต้องสำรอง';
 
   @override
-  String get labelLocating => 'กำลังระบุตำแหน่ง...';
-
-  @override
-  String get labelLocationUnknownPermission => 'ไม่ทราบ (ไม่มีสิทธิ์)';
-
-  @override
-  String get labelLocationUnknown => 'ไม่ทราบ';
-
-  @override
-  String get msgClockInSuccess => 'ลงเวลาเข้างานสำเร็จ';
-
-  @override
-  String get msgClockInBeforeClockOut => 'กรุณาลงเวลาเข้างานก่อน';
-
-  @override
-  String get msgClockOutSuccess => 'ลงเวลาออกงานสำเร็จ';
-
-  @override
-  String get msgUpdateClockInFailed =>
-      'ไม่สามารถแก้ไขเวลาเข้างานหลังลงเวลาออกงานแล้ว';
-
-  @override
-  String get msgUpdateClockInSuccess => 'อัปเดตเวลาเข้างานแล้ว';
-
-  @override
-  String get msgUpdateClockOutSuccess => 'อัปเดตเวลาออกงานแล้ว';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return 'ออกงานแล้ว ชั่วโมง: $hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return 'อัปเดตแล้ว ชั่วโมง: $hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => 'กรุณาลงเวลาเข้างานก่อน';
-
-  @override
-  String get msgUndoClockOutNoMatch =>
-      'ไม่พบบันทึกการลงเวลาที่ตรงกัน สถานะออกงานถูกยกเลิกแล้ว กรุณาตรวจสอบหรือลบในปฏิทิน';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job ทำงาน $hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => 'กรุณาเพิ่มงานก่อน';
-
-  @override
-  String get msgPleaseSetHourlyBase => 'กรุณาตั้งค่าค่าแรงรายชั่วโมงก่อน';
 
   @override
   String get msgPleaseSetSalary => 'กรุณาตั้งค่าเงินเดือนก่อน';
@@ -195,89 +121,13 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get labelPleaseSelectJob => 'กรุณาเลือกงาน';
-
-  @override
-  String get labelPleaseSetCompanyName => 'กรุณาตั้งชื่อบริษัทก่อน';
-
-  @override
-  String get labelJobDefault => 'งาน';
-
-  @override
-  String get btnUpdateClock => 'อัปเดตเวลา';
-
-  @override
-  String get labelNotClocked => 'ยังไม่ได้ลงเวลา';
-
-  @override
-  String msgClockedAt(Object time) {
-    return 'ลงเวลาแล้ว $time';
-  }
-
-  @override
-  String get btnClockIn => 'ลงเวลาเข้างาน';
-
-  @override
-  String get btnClockOut => 'ลงเวลาออกงาน';
-
-  @override
-  String get btnClocked => 'ลงเวลาแล้ว';
-
-  @override
-  String get incompletePunchBannerTitle => 'การลงเวลายังไม่ครบ';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time เข้างานแล้ว ยังไม่ออกงาน';
-  }
-
-  @override
-  String get btnMakeUpClockOut => 'ลงเวลาออกงาน';
-
-  @override
-  String get btnClockOutNow => 'ออกงานทันที';
-
-  @override
-  String get btnDismissIncompletePunch => 'ยกเลิก';
-
-  @override
-  String get dialogDismissIncompleteTitle => 'ยกเลิกการลงเวลานี้?';
-
-  @override
-  String get dialogDismissIncompleteContent =>
-      'จะลบการลงเวลาเข้างานของวันนั้น และจะไม่นับเป็นชั่วโมงทำงาน';
-
-  @override
-  String get notificationIncompletePunchTitle => 'มีการลงเวลาที่ยังไม่ครบ';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time เข้างานแล้ว — กรุณาลงเวลาออกงาน';
-  }
-
-  @override
-  String get labelLoginClick => 'แตะเพื่อเข้าสู่ระบบ';
-
-  @override
-  String get labelGuestMode => 'โหมดแขก';
-
-  @override
   String get labelClickAvatarLogin => 'เข้าสู่ระบบเพื่อซิงค์ข้อมูล';
 
   @override
   String get labelDataEncryptionOn => 'เปิดใช้การเข้ารหัสข้อมูลแล้ว';
 
   @override
-  String get labelUser => 'ผู้ใช้';
-
-  @override
   String get labelNotLoggedIn => 'ยังไม่เข้าสู่ระบบ';
-
-  @override
-  String get labelClockIn => 'ลงเวลาเข้างาน';
-
-  @override
-  String get labelClockOut => 'ลงเวลาออกงาน';
 
   @override
   String get notificationClockInTitle => 'สวัสดีตอนเช้า! อย่าลืมลงเวลาเข้างาน';
@@ -371,9 +221,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get btnLoginImmediately => 'เข้าสู่ระบบเลย';
 
   @override
-  String get menuVipStatus => 'สถานะ Pro';
-
-  @override
   String get labelActivated => 'เปิดใช้งานแล้ว';
 
   @override
@@ -416,9 +263,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get proLinkPrivacy => 'นโยบายความเป็นส่วนตัว';
-
-  @override
-  String get proFeatureAi => 'ใช้ผู้ช่วย AI ได้มากขึ้นต่อวัน';
 
   @override
   String get proFeatureBackup => 'สำรองข้อมูลขึ้นคลาวด์อัตโนมัติ';
@@ -513,9 +357,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get exportFormatPdf => 'รายงาน PDF';
 
   @override
-  String get exportPdfTitle => 'รายงานเวลาทำงาน';
-
-  @override
   String get menuAutoBackup => 'สำรองอัตโนมัติ';
 
   @override
@@ -563,17 +404,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get msgLoginRequiredBackupNow => 'กรุณาเข้าสู่ระบบเพื่อสำรองข้อมูล';
-
-  @override
-  String menuInvite(Object count) {
-    return 'เชิญเพื่อน ($count คน)';
-  }
-
-  @override
-  String get menuInviteSubtitle => 'เชิญผู้ใช้ใหม่ ทั้งคู่ได้รับ Pro';
-
-  @override
-  String get menuInputInviteCode => 'ใส่รหัสเชิญ';
 
   @override
   String get menuSettings => 'การตั้งค่า';
@@ -666,11 +496,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get export_button_share => 'แชร์';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'รหัสอุปกรณ์: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '5 นาทีก่อนเริ่มงาน';
@@ -841,15 +666,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'รอบคำนวณเงินเดือนเริ่มในวันนี้ของทุกเดือน';
 
   @override
-  String get hintInputAttendanceDay => 'ใส่วันที่ (1-31)';
-
-  @override
-  String get suffixDay => '';
-
-  @override
-  String get dialogSetWorkDaysTitle => 'ตั้งวันทำงาน';
-
-  @override
   String get sectionCurrentWorkSystem => 'ระบบการทำงานปัจจุบัน';
 
   @override
@@ -859,18 +675,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingSalarySettings => 'ตั้งค่าเงินเดือน';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return 'เงินเดือนฐาน: ฿$salary/เดือน';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => 'ค่าล่วงเวลา / ค่าจ้างรายชั่วโมง';
-
-  @override
   String get settingAttendanceCycle => 'รอบคำนวณ';
-
-  @override
-  String get payPeriodSettingsTitle => 'รอบคำนวณ';
 
   @override
   String get payPeriodSettingsPageTitle => 'ตั้งค่ารอบคำนวณ';
@@ -929,19 +734,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => 'รอบคำนวณค่าล่วงเวลา';
-
-  @override
-  String get overtimePayPeriodSplitDesc =>
-      'ค่าล่วงเวลาคำนวณแยกจากรอบเงินเดือนได้';
-
-  @override
   String get overtimePayPeriodStartDesc => 'วันเริ่มต้นของเดือน';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return 'รอบค่าล่วงเวลา: $range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -962,22 +755,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'กำหนดเอง (เริ่มวันที่ของแต่ละเดือน)';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return 'รอบเงินเดือน: $range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return 'รอบค่าล่วงเวลา: $range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '$startDay ถึง $endDay เดือนถัดไป';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => 'วันที่ 1 ถึงสิ้นเดือน';
 
   @override
   String get labelAttendanceCyclePickerDefault =>
@@ -987,9 +767,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return 'รายเดือน: $startDay ถึง $endDay เดือนถัดไป';
   }
-
-  @override
-  String get settingMonthlyStandardHours => 'ชั่วโมงมาตรฐานรายเดือน';
 
   @override
   String get settingWorkDays => 'ตั้งค่าวันทำงาน';
@@ -1077,91 +854,25 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelHourlySalary => 'ค่าจ้างรายชั่วโมง';
 
   @override
-  String get labelDeduction => 'หัก';
-
-  @override
-  String get sectionOvertimeSettings => 'ตั้งค่าล่วงเวลา';
-
-  @override
-  String get labelOvertimeMultiplier => 'ตัวคูณล่วงเวลา:';
-
-  @override
   String get dialogConfirmSaveTitle => 'ยืนยันการบันทึก';
 
   @override
   String get btnSave => 'บันทึก';
 
   @override
-  String get btnSaveChanges => 'บันทึกการเปลี่ยนแปลง';
-
-  @override
   String get msgSaveSuccess => 'บันทึกสำเร็จ';
-
-  @override
-  String get overtimeNormal => 'ค่าล่วงเวลาวันทำงานปกติ';
-
-  @override
-  String get overtimeWeekend => 'ค่าทำงาน/ล่วงเวลาวันหยุดประจำสัปดาห์';
-
-  @override
-  String get overtimeHoliday => 'ค่าทำงาน/ล่วงเวลาวันหยุดนักขัตฤกษ์';
-
-  @override
-  String get actionAdd => 'เพิ่ม';
-
-  @override
-  String get titleHourlyWage => 'ค่าแรงรายชั่วโมง';
-
-  @override
-  String get hintInputName => 'ใส่ชื่อ';
-
-  @override
-  String get hintInputRate => 'ใส่อัตรา';
-
-  @override
-  String get overtimeNight => 'ล่วงเวลากลางคืน';
-
-  @override
-  String get overtimeOther => 'ล่วงเวลาอื่นๆ';
-
-  @override
-  String get labelNormal => 'ปกติ';
-
-  @override
-  String get labelWeekend => 'วันหยุดประจำสัปดาห์';
-
-  @override
-  String get labelHoliday => 'วันหยุดนักขัตฤกษ์';
 
   @override
   String get labelWeekday => 'วันทำงานปกติ';
 
   @override
-  String get labelRestDay => 'วันหยุดประจำสัปดาห์';
-
-  @override
-  String get labelHolidayDay => 'วันหยุดนักขัตฤกษ์';
-
-  @override
-  String get labelStatutoryHoliday => 'วันหยุดนักขัตฤกษ์';
-
-  @override
   String get labelWorkDayType => 'ประเภทวันทำงาน';
-
-  @override
-  String get labelNight => 'กลางคืน';
-
-  @override
-  String get labelOther => 'อื่นๆ';
 
   @override
   String get suffixMultiplier => 'x';
 
   @override
   String get currencySymbol => '฿';
-
-  @override
-  String get suffixHourlyRate => '฿/ชม.';
 
   @override
   String get tabOvertimeStats => 'สถิติล่วงเวลา';
@@ -1182,9 +893,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelOvertimeDurationDist => 'สัดส่วนชั่วโมงล่วงเวลา';
 
   @override
-  String get labelSummary => 'สรุป';
-
-  @override
   String get labelOvertimeOverview => 'ภาพรวมล่วงเวลา';
 
   @override
@@ -1195,9 +903,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get labelNoOvertimeData => 'ไม่มีข้อมูลล่วงเวลาในรอบนี้';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => 'วิเคราะห์รายได้';
 
   @override
   String get labelNoData => 'ไม่มีข้อมูล';
@@ -1265,14 +970,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelHourlyWorkIncome => 'ค่าจ้างรายชั่วโมง';
 
   @override
-  String get btnDeletePermanent => 'ลบถาวร';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return 'แก้ไข - $name';
-  }
-
-  @override
   String get labelItemName => 'ชื่อรายการ';
 
   @override
@@ -1281,11 +978,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String dialogAddTitle(Object title) {
     return 'เพิ่ม $title';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return 'เพิ่ม $title กำหนดเอง';
   }
 
   @override
@@ -1409,29 +1101,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelDurationWork => 'ระยะเวลาทำงาน';
 
   @override
-  String get labelDurationComprehensive => 'ชั่วโมงทำงาน';
-
-  @override
-  String get labelHourlyMultiplier => 'ตัวคูณรายชั่วโมง';
-
-  @override
-  String get btnConfirmOvertime => 'ยืนยันล่วงเวลา';
-
-  @override
-  String get btnConfirmHourly => 'ยืนยันรายชั่วโมง';
-
-  @override
-  String get btnConfirmComprehensive => 'ยืนยันชั่วโมง';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return 'กำหนด $label เอง';
-  }
-
-  @override
-  String get hintMultiplier => 'เช่น 1.25, 2.5...';
-
-  @override
   String get labelStartTime => 'เวลาเริ่ม';
 
   @override
@@ -1453,24 +1122,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelClickToEdit => 'แตะเพื่อแก้ไข';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return 'รายชั่วโมง: $value';
-  }
-
-  @override
   String get hintRemark => 'ใส่หมายเหตุ...';
 
   @override
   String get labelDateColon => 'วันที่: ';
-
-  @override
-  String get labelSettlementMultiplierColon => 'ตัวคูณคำนวณ: ';
-
-  @override
-  String get msgConfirmSave => 'บันทึกข้อมูลนี้?';
-
-  @override
-  String get titleConfirmModify => 'ยืนยันการแก้ไข';
 
   @override
   String get labelOvertimeMultiplierSimple => 'ตัวคูณล่วงเวลา';
@@ -1480,22 +1135,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get suffixMinute => ' นาที';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => 'สลับระบบการทำงาน';
-
-  @override
-  String get dialogSwitchSystemTitle => 'สลับระบบการทำงาน';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return 'สลับไป \"$title\"? วิธีคำนวณอาจเปลี่ยนแปลง';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return 'สลับเป็น: $title';
-  }
 
   @override
   String get labelSelected => 'เลือกแล้ว';
@@ -1686,9 +1325,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get msgConfirmSaveDeduction => 'บันทึกการตั้งค่าการหักปัจจุบัน?';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return 'ลบรายการหัก \"$name\"? หลังลบจะไม่แสดงในรายการอีก';
   }
@@ -1763,27 +1399,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get labelDeductionAmount => 'ยอดหัก';
-
-  @override
-  String get suffixYuan => 'บาท';
-
-  @override
-  String get dialogTitleAddCustomItem => 'เพิ่มรายการกำหนดเอง';
-
-  @override
-  String get hintEnterItemName => 'ใส่ชื่อรายการ';
-
-  @override
   String get hintEnterAmount => 'ใส่จำนวนเงิน';
-
-  @override
-  String get appBarTitleDeductionItems => 'รายการหัก';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return 'จำนวน: $amount';
-  }
 
   @override
   String get btnAddCustomItem => 'เพิ่มรายการกำหนดเอง';
@@ -1852,12 +1468,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shortWeekdaySat => 'ส.';
 
   @override
-  String get titleSelectWorkSystem => 'ตั้งค่างานและเงินเดือน';
-
-  @override
-  String get settingsWorkHourMode => 'ระบบการทำงาน';
-
-  @override
   String get settingsSalaryRelated => 'งานและเงินเดือน';
 
   @override
@@ -1874,33 +1484,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get menuCountry => 'ประเทศ/ภูมิภาค';
-
-  @override
-  String get areaTaiwan => 'ไต้หวัน';
-
-  @override
-  String get areaJapan => 'ญี่ปุ่น';
-
-  @override
-  String get areaKorea => 'เกาหลีใต้';
-
-  @override
-  String get areaHongkong => 'ฮ่องกง';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '简体中文';
-
-  @override
-  String get languageZhHant => '繁體中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => 'ตั้งค่าภาษา';
@@ -2032,9 +1615,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelIncomeDetail => 'รายละเอียดรายได้';
 
   @override
-  String get btnReset => 'รีเซ็ต';
-
-  @override
   String get hintClickToSelect => 'แตะเพื่อเลือก';
 
   @override
@@ -2102,28 +1682,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get allowanceHoursTotal => 'ชั่วโมงทำงาน';
 
   @override
-  String get allowanceHoursCustom => 'กำหนดเอง';
-
-  @override
-  String get allowanceHoursTitle => 'จำนวนชั่วโมง';
-
-  @override
   String get allowanceHintHours => 'กรอกชั่วโมง';
 
   @override
   String get allowanceUnitHour => 'ชั่วโมง';
 
   @override
-  String get allowanceMsgInputValidHours => 'กรอกจำนวนชั่วโมงที่ถูกต้อง';
-
-  @override
   String get allowanceConditionTitle => 'เงื่อนไขการจ่าย';
 
   @override
   String get allowanceConditionNone => 'ไม่มีเงื่อนไข — จ่ายเสมอ';
-
-  @override
-  String get allowanceConditionEnabled => 'จ่ายเมื่อเงื่อนไขครบ';
 
   @override
   String get allowanceConditionMonthlyEnabled => 'จ่ายเมื่อวันเข้างานครบ';
@@ -2154,9 +1722,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get allowanceConditionThreshold => 'อย่างน้อยต่อวัน';
-
-  @override
-  String get allowanceConditionDailyThreshold => 'เงื่อนไขรายวัน';
 
   @override
   String get allowanceConditionMinDays => 'เข้างานอย่างน้อย';
@@ -2268,25 +1833,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get overtimeTypeShort => 'ล่วงเวลา';
 
   @override
-  String get attendanceTitle => 'ตั้งค่าลงเวลา';
-
-  @override
-  String get attendanceAutoCalc => 'คำนวณชั่วโมงอัตโนมัติเมื่อลงเวลาออกงาน';
-
-  @override
-  String get attendanceRest4to8 => 'เวลาพัก (4–8 ชม.)';
-
-  @override
-  String get attendanceRestOver8 => 'เวลาพัก (เกิน 8 ชม.)';
-
-  @override
   String get attendanceRestNoDeduct => 'ไม่หัก';
-
-  @override
-  String get attendanceRestDeduct30 => 'หัก 30 นาที';
-
-  @override
-  String get attendanceRestDeduct1h => 'หัก 1 ชั่วโมง';
 
   @override
   String get breakDeductionTitle => 'กฎการหักเวลาพัก';
@@ -2332,16 +1879,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'แจ้งเตือนเมื่อถึงเวลาลงเวลา ไม่ชนกับ「แจ้งเตือนตามกะ」 และเปิดพร้อมกันได้';
 
   @override
-  String get workScheduleNotSet => 'ยังไม่ได้ตั้ง';
-
-  @override
   String get workScheduleOvertimeSection => 'คำนวณล่วงเวลา';
-
-  @override
-  String get workScheduleSummaryReminderOn => 'เปิดการเตือน';
-
-  @override
-  String get workScheduleSummaryReminderOff => 'ปิดการเตือน';
 
   @override
   String get workScheduleOvertimeByEndTime => 'คำนวณล่วงเวลาจากเวลาออกงาน';
@@ -2351,195 +1889,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'เมื่อเปิด เวลาออกงานจริงที่เกินเวลาเลิกงานด้านบนจะนับเป็นล่วงเวลาอัตโนมัติ';
 
   @override
-  String get attendanceWorkScheduleEntry => 'เวลาเข้า-ออกงานคงที่และการเตือน';
-
-  @override
-  String get workScheduleNormalEndTime => 'เวลาเลิกงานปกติ';
-
-  @override
-  String get workScheduleNormalEndTimeHint => 'จุดเริ่มล่วงเวลา เช่น 17:00';
-
-  @override
-  String get workScheduleClockInOptional =>
-      'ไม่บังคับ ใช้เติมล่วงหน้าในการบันทึก';
-
-  @override
-  String get workScheduleDailyTimesHint =>
-      'กรอกเวลาเข้า-ออกจริงในการบันทึกหรือการลงเวลา ไม่ตั้งในหน้านี้';
-
-  @override
-  String get workScheduleSummaryOff => 'คำนวณจากชั่วโมงรวม';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return 'ล่วงเวลาหลัง $time';
-  }
-
-  @override
   String get attendanceClockInReminder => 'แจ้งเตือนลงเวลาเข้างาน';
 
   @override
   String get attendanceClockOutReminder => 'แจ้งเตือนลงเวลาออกงาน';
-
-  @override
-  String get attendanceFixedReminderSection => 'แจ้งเตือนเข้า-ออกงานคงที่';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      'เหมาะกับเวลาเข้า-ออกงานคงที่ทุกวัน ไม่ชนกับ「แจ้งเตือนตามกะ」 และเปิดพร้อมกันได้';
-
-  @override
-  String get attendanceShiftReminderSection => 'แจ้งเตือนลงเวลาตามกะ';
-
-  @override
-  String get attendanceShiftReminderHint =>
-      'เหมาะกับผลัดกะ แต่ละกะตั้งวันและเวลาลงเวลาเองได้';
-
-  @override
-  String get attendanceHoursCalcSection => 'คำนวณชั่วโมงทำงาน';
-
-  @override
-  String get attendanceShortcutSection => 'ทางลัดหน้าจอหลัก';
-
-  @override
-  String get attendanceShortcutHint =>
-      'เพิ่มทางลัดหน้าจอหลักเพื่อลงเวลาเข้า/ออกงานด้วยการแตะครั้งเดียว ชื่อจะอัปเดตตามสถานะอัตโนมัติ';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone รองรับ 2 วิธี: กดค้างไอคอนแอป หรือหา 「ลงเวลาเข้า-ออกงาน」ของแอปนี้ใน「คำสั่งลัด」แล้วเพิ่มไปยังหน้าจอหลัก';
-
-  @override
-  String get attendanceShortcutIosSectionHint =>
-      'iPhone มี 2 วิธี เลือกอย่างใดอย่างหนึ่งหรือใช้ทั้งสองก็ได้';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      'iOS เวอร์ชันนี้รองรับเฉพาะการกดค้างไอคอนแอปเพื่อลงเวลา';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => 'กดค้างไอคอนแอป';
-
-  @override
-  String get attendanceShortcutIosMethod1Title => 'วิธีที่ 1: กดค้างไอคอนแอป';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return 'เมื่อเปิดใช้แล้ว กดค้าง $appName บนหน้าจอหลัก แล้วแตะ「ลงเวลาเข้างาน」หรือ「ลงเวลาออกงาน」';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title =>
-      'วิธีที่ 2: 「คำสั่งลัด」→ เพิ่มไปยังหน้าจอหลัก';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return 'ในแอป「คำสั่งลัด」จะมี $appName「ลงเวลาเข้า-ออกงาน」ปรากฏโดยอัตโนมัติ กดค้าง →「เพิ่มไปยังหน้าจอหลัก」จากนั้นแตะครั้งเดียวเพื่อเข้างาน และแตะอีกครั้งเพื่อออกงาน';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction => 'เปิดใช้การกดค้างลงเวลา';
-
-  @override
-  String get attendanceShortcutIosCreateHome => 'เปิด「คำสั่งลัด」เพื่อเพิ่ม';
-
-  @override
-  String get attendanceShortcutIosGuideTitle =>
-      'เพิ่มไปยังหน้าจอหลัก (แตะเพื่อลงเวลา)';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. เปิด「คำสั่งลัด」แล้วหา「ลงเวลาเข้า-ออกงาน」ของแอปนี้ (ควรเห็นไอคอนลงเวลา)\n2. กดค้าง →「เพิ่มไปยังหน้าจอหลัก」\n3. ตรวจชื่อเป็น「ลงเวลาเข้า-ออกงาน」แล้วแตะเพิ่ม\n\nถ้าหน้าจอหลักยังเป็นไอคอนแอป: บันทึกไอคอนด้านล่างลงรูปภาพ แล้วตอนเพิ่มให้แตะไอคอนเลือกภาพนั้น';
-
-  @override
-  String get attendanceShortcutIosCopyLink => 'คัดลอกลิงก์ลงเวลา';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => 'เปิด「คำสั่งลัด」';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed =>
-      'เปิด「คำสั่งลัด」ไม่สำเร็จ กรุณาเปิดเอง';
-
-  @override
-  String get attendanceShortcutIosShareIcon => 'บันทึกไอคอนลงเวลา';
-
-  @override
-  String get attendanceShortcutIosIconShared =>
-      'ใช้เมนูแชร์เพื่อบันทึกลงรูปภาพ';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed =>
-      'บันทึกไอคอนลงเวลาไม่สำเร็จ';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => 'คัดลอกลิงก์ลงเวลาแล้ว';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      'เปิดใช้การกดค้างลงเวลาแล้ว กดค้างไอคอนแอปบนหน้าจอหลักเพื่อใช้งาน';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => 'กดค้างลงเวลา: เปิด';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => 'กดค้างลงเวลา: ปิด';
-
-  @override
-  String get attendanceShortcutCreate => 'เพิ่มทางลัด';
-
-  @override
-  String get attendanceShortcutUpdateLabel => 'อัปเดตชื่อทางลัด';
-
-  @override
-  String get attendanceShortcutPinned => 'เพิ่มทางลัดแล้ว';
-
-  @override
-  String get attendanceShortcutNotPinned => 'ยังไม่ได้เพิ่มทางลัด';
-
-  @override
-  String get attendanceShortcutNotSupported => 'อุปกรณ์นี้ไม่รองรับ';
-
-  @override
-  String get attendanceShortcutPinRequested => 'โปรดยืนยันในกล่องโต้ตอบของระบบ';
-
-  @override
-  String get attendanceShortcutPinFailed => 'เพิ่มทางลัดไม่สำเร็จ';
-
-  @override
-  String get attendanceShortcutCreated => 'เพิ่มทางลัดแล้ว';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return 'แสดง: $action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => 'อัปเดตชื่อทางลัดแล้ว';
-
-  @override
-  String get shortcutLabelClockToggle => 'ลงเวลาเข้า-ออกงาน';
-
-  @override
-  String get shortcutLabelClockIn => 'ลงเวลาเข้างาน';
-
-  @override
-  String get shortcutLabelClockOut => 'ลงเวลาออกงาน';
-
-  @override
-  String get shortcutLongLabelClockIn => 'แตะเพื่อลงเวลาเข้างาน';
-
-  @override
-  String get shortcutLongLabelClockOut => 'แตะเพื่อลงเวลาออกงาน';
-
-  @override
-  String get shortcutLabelDoneToday => 'ครบแล้ววันนี้';
-
-  @override
-  String get shortcutLongLabelDoneToday => 'ลงเวลาวันนี้ครบแล้ว';
-
-  @override
-  String get msgShortcutAlreadyDoneToday => 'ลงเวลาเข้า-ออกงานวันนี้ครบแล้ว';
 
   @override
   String get shiftReminderSettingsTitle => 'ตั้งค่าแจ้งเตือนลงเวลาตามกะ';
@@ -2571,9 +1924,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get attendanceWorkHoursReminder => 'แจ้งเตือนชั่วโมงทำงาน';
-
-  @override
-  String get settingsAttendanceClockReminder => 'แจ้งเตือนลงเวลาเข้า-ออกงาน';
 
   @override
   String get attendanceWorkHoursReminderTime => 'เวลาแจ้งเตือน';
@@ -2645,12 +1995,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get msgInputValidLeaveDuration => 'กรุณาใส่ระยะเวลาลาที่ถูกต้อง';
-
-  @override
-  String get msgInputValidOvertimeWage => 'กรุณาใส่ค่าจ้างล่วงเวลาที่ถูกต้อง';
-
-  @override
-  String get msgInputWorkDuration => 'กรุณาใส่ระยะเวลาทำงาน';
 
   @override
   String get labelLeaveType => 'ประเภทการลา';
@@ -2738,16 +2082,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hintInputAmount => 'ใส่จำนวนเงิน';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return 'คำนวณอัตโนมัติล้มเหลว: $error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return 'เข้างานครบ $hours';
-  }
 
   @override
   String get suffixHours => 'ชม.';
@@ -2964,10 +2298,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get labelMonthlyStandardHours => 'ชั่วโมงมาตรฐานรายเดือน';
 
   @override
-  String get hintMonthlyStandardHours =>
-      'คำนวณล่วงเวลาจากชั่วโมงที่เกินยอดรวมรายเดือนนี้';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return 'ค่าเริ่มต้น: $workDays วันทำงาน × 8 ชั่วโมง (ไม่รวมวันหยุดประจำสัปดาห์และวันหยุดนักขัตฤกษ์)';
   }
@@ -2975,63 +2305,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get hintMonthlyStandardHoursGrid =>
       'แตะเดือนเพื่อตั้งชั่วโมงมาตรฐาน เดือนที่ไม่ได้กำหนดเองจะคำนวณเป็นวันทำงาน (ไม่รวมวันหยุดประจำสัปดาห์และวันหยุดนักขัตฤกษ์) × 8 ชั่วโมง';
-
-  @override
-  String get onboardingSelectTitle => 'เลือกประเภทการจ่ายเงิน';
-
-  @override
-  String get onboardingSkipSetup => 'ตั้งค่าภายหลัง';
-
-  @override
-  String get onboardingOptionTitle0 => 'เงินเดือนรายเดือน (ชั่วโมงคงที่)';
-
-  @override
-  String get onboardingOptionDesc0 =>
-      'ทำงาน 8 ชม./วันคงที่ หยุดวันหยุดประจำสัปดาห์';
-
-  @override
-  String get onboardingOptionTitle1 => 'เงินเดือนประจำ (จัดกะ/เวลาไม่แน่นอน)';
-
-  @override
-  String get onboardingOptionDesc1 => 'ตารางยืดหยุ่น ชั่วโมงรายวันอาจเกิน 8';
-
-  @override
-  String get onboardingOptionTitle2 => 'รายชั่วโมงหรือรายวัน';
-
-  @override
-  String get onboardingOptionDesc2 =>
-      'ได้ค่าจ้างรายชั่วโมงหรือรายวัน ต้องการติดตามรายได้รวม';
-
-  @override
-  String get onboardingOptionTitle3 => 'สรุปรายเดือน (ชั่วโมงยืดหยุ่น)';
-
-  @override
-  String get onboardingOptionDesc3 =>
-      'ข้ามล่วงเวลารายวัน รวมชั่วโมงเกินเพดานรายเดือนสิ้นเดือน';
-
-  @override
-  String get onboarding2Title => 'คุณต้องการบันทึกอะไร?';
-
-  @override
-  String get onboarding2OptionTitle0 => 'บันทึกเฉพาะ \"ชั่วโมงล่วงเวลา\"';
-
-  @override
-  String get onboarding2OptionDesc0 =>
-      'เหมาะหากไม่ลงเวลาเข้า-ออก และต้องการคำนวณค่าล่วงเวลาอย่างรวดเร็ว';
-
-  @override
-  String get onboarding2OptionTitle1 => 'บันทึก \"ลงเวลาเข้า/ออกงาน\"';
-
-  @override
-  String get onboarding2OptionDesc1 =>
-      'คำนวณชั่วโมงรวมและล่วงเวลาอัตโนมัติ เหมาะกับการจับคู่บันทึกลงเวลา';
-
-  @override
-  String get onboarding2OptionTitle2 => 'บันทึก \"ชั่วโมงรวมรายวัน\"';
-
-  @override
-  String get onboarding2OptionDesc2 =>
-      'ใส่จำนวนชั่วโมงที่ทำงานวันนี้ เหมาะกับคนทำกะหรือบันทึกด่วน';
 
   @override
   String get labelFormulaShort => 'สูตร:';
@@ -3171,9 +2444,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get labelMonthlyQuotaExcess => 'เกินโควตา';
-
-  @override
-  String get hintThresholdQuotaExcess => 'ชั่วโมงจริงลบชั่วโมงมาตรฐานรายเดือน';
 
   @override
   String get labelThresholdPremiumBreakdown => 'รายละเอียดค่าเพิ่ม';
@@ -3490,9 +2760,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'วันหยุดนักขัตฤกษ์ วันนี้ไม่เข้ากะ กะถัดไปเลื่อนไป';
 
   @override
-  String get scheduleEditDay => 'แก้วันนี้';
-
-  @override
   String get scheduleFollowRule => 'ตามกฎ';
 
   @override
@@ -3500,12 +2767,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get scheduleClearDay => 'ลบวันนี้';
-
-  @override
-  String get scheduleThisDayEmpty => 'ไม่มีเวร';
-
-  @override
-  String get scheduleThisDayRest => 'หยุด';
 
   @override
   String get scheduleSave => 'บันทึก';

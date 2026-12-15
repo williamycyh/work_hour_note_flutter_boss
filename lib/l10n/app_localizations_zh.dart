@@ -12,12 +12,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => '薪水算算老闆版';
 
   @override
-  String get tabHome => '首页';
-
-  @override
-  String get tabClockIn => '打卡';
-
-  @override
   String get tabMine => '我的';
 
   @override
@@ -43,9 +37,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get actionExport => '导出';
-
-  @override
-  String get actionBackup => '备份数据';
 
   @override
   String get actionStatistics => '统计';
@@ -78,22 +69,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get btnConfirm => '确认';
 
   @override
-  String get btnStart => '开始';
-
-  @override
   String get splashTagline => '简单记工时，精准算薪水';
-
-  @override
-  String get splashAgreeText => '点击「开始」即代表您同意';
 
   @override
   String get loginAgreePrefix => '注册或登录即表示您同意本程序的';
 
   @override
   String get loginAgreeAnd => '与';
-
-  @override
-  String get splashPrivacyPolicy => '隐私政策';
 
   @override
   String get labelJobFilter => '工作筛选：';
@@ -114,9 +96,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get msgBackupStarted => '开始备份...';
 
   @override
-  String get msgBackupCompleted => '备份完成';
-
-  @override
   String msgBackupFailed(Object error) {
     return '备份失败: $error';
   }
@@ -130,58 +109,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get msgBackupNothingPending => '没有需要备份的';
 
   @override
-  String get labelLocating => '定位中...';
-
-  @override
-  String get labelLocationUnknownPermission => '未知(无权限)';
-
-  @override
-  String get labelLocationUnknown => '未知';
-
-  @override
-  String get msgClockInSuccess => '上班打卡成功';
-
-  @override
-  String get msgClockInBeforeClockOut => '请先完成上班打卡';
-
-  @override
-  String get msgClockOutSuccess => '下班打卡成功';
-
-  @override
-  String get msgUpdateClockInFailed => '下班打卡后无法更新上班打卡时间';
-
-  @override
-  String get msgUpdateClockInSuccess => '上班打卡时间已更新';
-
-  @override
-  String get msgUpdateClockOutSuccess => '下班打卡时间已更新';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return '下班成功，工时：$hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return '已更新，工时：$hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => '请先进行上班打卡';
-
-  @override
-  String get msgUndoClockOutNoMatch => '未找到对应打卡记录，下班状态已清除，请到日历中核对或删除记录';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job工作$hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => '请先添加工作项目';
-
-  @override
-  String get msgPleaseSetHourlyBase => '请先设置时薪基础';
 
   @override
   String get msgPleaseSetSalary => '请先设置薪资';
@@ -192,88 +120,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get labelPleaseSelectJob => '请选择工作';
-
-  @override
-  String get labelPleaseSetCompanyName => '请先设置公司名称';
-
-  @override
-  String get labelJobDefault => '工作';
-
-  @override
-  String get btnUpdateClock => '更新打卡';
-
-  @override
-  String get labelNotClocked => '未打卡';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time已打卡';
-  }
-
-  @override
-  String get btnClockIn => '上班打卡';
-
-  @override
-  String get btnClockOut => '下班打卡';
-
-  @override
-  String get btnClocked => '已打卡';
-
-  @override
-  String get incompletePunchBannerTitle => '未完成打卡';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time 已上班，尚未下班';
-  }
-
-  @override
-  String get btnMakeUpClockOut => '补打下班';
-
-  @override
-  String get btnClockOutNow => '立即下班';
-
-  @override
-  String get btnDismissIncompletePunch => '放弃';
-
-  @override
-  String get dialogDismissIncompleteTitle => '放弃此次打卡？';
-
-  @override
-  String get dialogDismissIncompleteContent => '将清除该日的上班打卡记录，且不会记入工时。';
-
-  @override
-  String get notificationIncompletePunchTitle => '尚有未完成打卡';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time 已上班，请补打下班';
-  }
-
-  @override
-  String get labelLoginClick => '点击登录';
-
-  @override
-  String get labelGuestMode => '游客模式';
-
-  @override
   String get labelClickAvatarLogin => '登录账户以同步数据';
 
   @override
   String get labelDataEncryptionOn => '数据加密保护已开启';
 
   @override
-  String get labelUser => '用户';
-
-  @override
   String get labelNotLoggedIn => '未登录';
-
-  @override
-  String get labelClockIn => '上班';
-
-  @override
-  String get labelClockOut => '下班';
 
   @override
   String get notificationClockInTitle => '早安！记得打卡上班喔';
@@ -362,9 +215,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get btnLoginImmediately => '立即登录';
 
   @override
-  String get menuVipStatus => '专业版状态';
-
-  @override
   String get labelActivated => '已开通';
 
   @override
@@ -406,9 +256,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proLinkPrivacy => '隐私政策';
-
-  @override
-  String get proFeatureAi => 'AI 助理每日可用次数更多';
 
   @override
   String get proFeatureBackup => '自动备份数据到云端';
@@ -499,9 +346,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exportFormatPdf => 'PDF 报表';
 
   @override
-  String get exportPdfTitle => '工时报表';
-
-  @override
   String get menuAutoBackup => '自动备份';
 
   @override
@@ -549,17 +393,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgLoginRequiredBackupNow => '请先登录账号以备份数据';
-
-  @override
-  String menuInvite(Object count) {
-    return '邀请好友 (已邀请 $count 人)';
-  }
-
-  @override
-  String get menuInviteSubtitle => '邀请新用户注册，双方均可获得VIP时长';
-
-  @override
-  String get menuInputInviteCode => '输入邀请码';
 
   @override
   String get menuSettings => '设置';
@@ -651,11 +484,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get export_button_share => '分享';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'Device ID: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '上班前5分钟';
@@ -825,15 +653,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dialogSetAttendanceDayDesc => '薪水周期从每月该日起算';
 
   @override
-  String get hintInputAttendanceDay => '请输入日期 (1-31)';
-
-  @override
-  String get suffixDay => '号';
-
-  @override
-  String get dialogSetWorkDaysTitle => '设置工作日';
-
-  @override
   String get sectionCurrentWorkSystem => '当前工时制度';
 
   @override
@@ -843,18 +662,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingSalarySettings => '工资设置';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return '底薪：$salary元/月';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => '加班/小时工资';
-
-  @override
   String get settingAttendanceCycle => '结算周期';
-
-  @override
-  String get payPeriodSettingsTitle => '结算周期';
 
   @override
   String get payPeriodSettingsPageTitle => '结算周期设置';
@@ -911,18 +719,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => '加班费计算周期';
-
-  @override
-  String get overtimePayPeriodSplitDesc => '加班费按独立周期统计，可与薪水周期不同';
-
-  @override
   String get overtimePayPeriodStartDesc => '每月几号起算';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return '加班费周期：$range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -942,22 +739,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overtimePayPeriodModeCustom => '自定义（每月指定日期起）';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return '薪水周期：$range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return '加班费周期：$range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '$startDay号-下月$endDay号';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => '1号-月末';
 
   @override
   String get labelAttendanceCyclePickerDefault => '每月1号～月末';
@@ -966,9 +750,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return '每月$startDay号～下月$endDay号';
   }
-
-  @override
-  String get settingMonthlyStandardHours => '月标准工时';
 
   @override
   String get settingWorkDays => '工作日设置';
@@ -1054,91 +835,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelHourlySalary => '每小时工资';
 
   @override
-  String get labelDeduction => 'Deduction';
-
-  @override
-  String get sectionOvertimeSettings => '加班工资设置';
-
-  @override
-  String get labelOvertimeMultiplier => '加班倍数：';
-
-  @override
   String get dialogConfirmSaveTitle => '确认保存';
 
   @override
   String get btnSave => '保存';
 
   @override
-  String get btnSaveChanges => '保存修改';
-
-  @override
   String get msgSaveSuccess => '保存成功';
-
-  @override
-  String get overtimeNormal => '平时加班';
-
-  @override
-  String get overtimeWeekend => '周末加班';
-
-  @override
-  String get overtimeHoliday => '假期加班';
-
-  @override
-  String get actionAdd => '添加';
-
-  @override
-  String get titleHourlyWage => '小时工资';
-
-  @override
-  String get hintInputName => '请输入名称';
-
-  @override
-  String get hintInputRate => '请输入金额';
-
-  @override
-  String get overtimeNight => '夜间加班';
-
-  @override
-  String get overtimeOther => '其他加班';
-
-  @override
-  String get labelNormal => '平时';
-
-  @override
-  String get labelWeekend => '周末';
-
-  @override
-  String get labelHoliday => '假期';
 
   @override
   String get labelWeekday => '平日';
 
   @override
-  String get labelRestDay => '休息日';
-
-  @override
-  String get labelHolidayDay => '休假日';
-
-  @override
-  String get labelStatutoryHoliday => '例假日';
-
-  @override
   String get labelWorkDayType => '工作日类型';
-
-  @override
-  String get labelNight => '夜间';
-
-  @override
-  String get labelOther => '其他';
 
   @override
   String get suffixMultiplier => '倍';
 
   @override
   String get currencySymbol => '¥';
-
-  @override
-  String get suffixHourlyRate => '¥/h';
 
   @override
   String get tabOvertimeStats => '加班统计';
@@ -1159,9 +874,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelOvertimeDurationDist => '加班时长分布';
 
   @override
-  String get labelSummary => '汇总';
-
-  @override
   String get labelOvertimeOverview => '加班总览';
 
   @override
@@ -1172,9 +884,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get labelNoOvertimeData => '本周期暂无加班数据';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => '加班收入分析';
 
   @override
   String get labelNoData => '暂无数据';
@@ -1240,14 +949,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelHourlyWorkIncome => '工时计薪';
 
   @override
-  String get btnDeletePermanent => '彻底删除';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return '编辑 - $name';
-  }
-
-  @override
   String get labelItemName => '项目名称';
 
   @override
@@ -1256,11 +957,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String dialogAddTitle(Object title) {
     return '添加$title项';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return '自定义添加$title一项';
   }
 
   @override
@@ -1381,29 +1077,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelDurationWork => '工作时长';
 
   @override
-  String get labelDurationComprehensive => '工时时长';
-
-  @override
-  String get labelHourlyMultiplier => '时薪倍数';
-
-  @override
-  String get btnConfirmOvertime => '确认加班';
-
-  @override
-  String get btnConfirmHourly => '确认记工';
-
-  @override
-  String get btnConfirmComprehensive => '确认工时';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return '自定义$label';
-  }
-
-  @override
-  String get hintMultiplier => '如: 1.25, 2.5...';
-
-  @override
   String get labelStartTime => '开始时间';
 
   @override
@@ -1425,24 +1098,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelClickToEdit => '点击编辑';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return '时薪: $value';
-  }
-
-  @override
   String get hintRemark => '请输入备注信息...';
 
   @override
   String get labelDateColon => '日期：';
-
-  @override
-  String get labelSettlementMultiplierColon => '结算倍薪：';
-
-  @override
-  String get msgConfirmSave => '确定要保存以上信息吗？';
-
-  @override
-  String get titleConfirmModify => '确认修改';
 
   @override
   String get labelOvertimeMultiplierSimple => '加班倍数';
@@ -1452,22 +1111,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get suffixMinute => '分钟';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => '切换工时制度';
-
-  @override
-  String get dialogSwitchSystemTitle => '切换工时制度';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return '确定要切换到“$title”制度吗？切换后部分计算方式将发生改变。';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return '已成功切换为：$title';
-  }
 
   @override
   String get labelSelected => '选择';
@@ -1656,9 +1299,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get msgConfirmSaveDeduction => '确定要保存当前的扣款项配置吗？';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return '确定要删除扣款项“$name”吗？删除后不会再出现在列表里。';
   }
@@ -1731,27 +1371,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get labelDeductionAmount => '扣款金额';
-
-  @override
-  String get suffixYuan => '元';
-
-  @override
-  String get dialogTitleAddCustomItem => '自定义添加项';
-
-  @override
-  String get hintEnterItemName => '请输入项目名称';
-
-  @override
   String get hintEnterAmount => '请输入金额';
-
-  @override
-  String get appBarTitleDeductionItems => '扣款项';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return '金额: ¥$amount';
-  }
 
   @override
   String get btnAddCustomItem => '自定义添加一项';
@@ -1820,12 +1440,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortWeekdaySat => '六';
 
   @override
-  String get titleSelectWorkSystem => '薪资与工时模式';
-
-  @override
-  String get settingsWorkHourMode => '工时模式';
-
-  @override
   String get settingsSalaryRelated => '工作与薪资';
 
   @override
@@ -1842,33 +1456,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get menuCountry => '国家/地区';
-
-  @override
-  String get areaTaiwan => '台湾';
-
-  @override
-  String get areaJapan => '日本';
-
-  @override
-  String get areaKorea => '韩国';
-
-  @override
-  String get areaHongkong => '香港';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '简体中文';
-
-  @override
-  String get languageZhHant => '繁体中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => '语言设置';
@@ -1999,9 +1586,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelIncomeDetail => '收入明细';
 
   @override
-  String get btnReset => '重置';
-
-  @override
   String get hintClickToSelect => '点击选择';
 
   @override
@@ -2064,28 +1648,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get allowanceHoursTotal => '工作时数';
 
   @override
-  String get allowanceHoursCustom => '自定义';
-
-  @override
-  String get allowanceHoursTitle => '时数';
-
-  @override
   String get allowanceHintHours => '请输入时数';
 
   @override
   String get allowanceUnitHour => '小时';
 
   @override
-  String get allowanceMsgInputValidHours => '请输入有效时数';
-
-  @override
   String get allowanceConditionTitle => '发放条件';
 
   @override
   String get allowanceConditionNone => '无条件，直接发放';
-
-  @override
-  String get allowanceConditionEnabled => '满足条件后发放';
 
   @override
   String get allowanceConditionMonthlyEnabled => '出勤满一定天数才发放';
@@ -2114,9 +1686,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get allowanceConditionThreshold => '当天至少';
-
-  @override
-  String get allowanceConditionDailyThreshold => '每天达标';
 
   @override
   String get allowanceConditionMinDays => '出勤满';
@@ -2225,25 +1794,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get overtimeTypeShort => '加班';
 
   @override
-  String get attendanceTitle => '打卡设置';
-
-  @override
-  String get attendanceAutoCalc => '下班打卡自动计算工时';
-
-  @override
-  String get attendanceRest4to8 => '4～8 小时休息时间';
-
-  @override
-  String get attendanceRestOver8 => '超过 8 小时休息时间';
-
-  @override
   String get attendanceRestNoDeduct => '不扣除休息时间';
-
-  @override
-  String get attendanceRestDeduct30 => '扣除 30 分钟';
-
-  @override
-  String get attendanceRestDeduct1h => '扣除 1 小时';
 
   @override
   String get breakDeductionTitle => '休息规则';
@@ -2286,16 +1837,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get workScheduleReminderHint => '到点提醒你打卡。与「班别打卡提醒」互不干扰，可同时开启。';
 
   @override
-  String get workScheduleNotSet => '未设定';
-
-  @override
   String get workScheduleOvertimeSection => '加班计算';
-
-  @override
-  String get workScheduleSummaryReminderOn => '提醒已开启';
-
-  @override
-  String get workScheduleSummaryReminderOff => '提醒未开启';
 
   @override
   String get workScheduleOvertimeByEndTime => '根据下班时间自动计算加班';
@@ -2305,186 +1847,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '开启后，实际下班晚于上方设定的下班时间，超出部分将自动计为加班。';
 
   @override
-  String get attendanceWorkScheduleEntry => '固定上下班时间与提醒';
-
-  @override
-  String get workScheduleNormalEndTime => '正常下班时间';
-
-  @override
-  String get workScheduleNormalEndTimeHint => '加班起算点，例如 17:00';
-
-  @override
-  String get workScheduleClockInOptional => '选填，可用于记工时预填';
-
-  @override
-  String get workScheduleDailyTimesHint => '每日实际上下班时间请在记工弹窗或打卡中填写，不在此页设置。';
-
-  @override
-  String get workScheduleSummaryOff => '按总工时计算';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return '下班后计加班（$time）';
-  }
-
-  @override
   String get attendanceClockInReminder => '上班打卡提醒';
 
   @override
   String get attendanceClockOutReminder => '下班打卡提醒';
-
-  @override
-  String get attendanceFixedReminderSection => '固定上下班打卡提醒';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      '适合每天上下班时间固定的情况。与「班别打卡提醒」相互独立，可同时开启。';
-
-  @override
-  String get attendanceShiftReminderSection => '班别打卡提醒';
-
-  @override
-  String get attendanceShiftReminderHint => '适合轮班。可为每个班别单独设定星期与时间。';
-
-  @override
-  String get attendanceHoursCalcSection => '工时计算';
-
-  @override
-  String get attendanceShortcutSection => '桌面快捷打卡';
-
-  @override
-  String get attendanceShortcutHint =>
-      '添加后可从桌面一键打卡：未上班时点「上班打卡」，已上班时点「下班打卡」。名称会随状态自动更新。';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone 支持两种方式：长按 App 图标打卡；或在「快捷指令」中找到本 App 的「上下班打卡」，添加到主屏幕后点击打卡。';
-
-  @override
-  String get attendanceShortcutIosSectionHint => 'iPhone 提供两种用法，可任选或同时使用。';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      '当前系统仅支持长按 App 图标快捷打卡。';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => '长按 App 图标';
-
-  @override
-  String get attendanceShortcutIosMethod1Title => '方式一：长按 App 图标';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return '启用后，长按主屏幕上的$appName，点「上班打卡」或「下班打卡」。';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title => '方式二：「快捷指令」→ 添加到主屏幕';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '「快捷指令」App 中会自动出现$appName的「上下班打卡」。长按它 →「添加到主屏幕」，之后点一下上班、再点一下下班。';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction => '启用长按打卡';
-
-  @override
-  String get attendanceShortcutIosCreateHome => '打开「快捷指令」添加';
-
-  @override
-  String get attendanceShortcutIosGuideTitle => '添加到主屏幕（点击打卡）';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. 打开「快捷指令」，在本 App 下找到「上下班打卡」（应显示打卡专用图标）\n2. 长按 →「添加到主屏幕」\n3. 确认名称为「上下班打卡」后添加\n\n若加入主屏幕时仍是 App 图标：点下方保存打卡图标到相册，添加时再点图标换成刚存的图。';
-
-  @override
-  String get attendanceShortcutIosCopyLink => '复制打卡链接';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => '打开「快捷指令」';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed => '无法打开「快捷指令」，请手动打开';
-
-  @override
-  String get attendanceShortcutIosShareIcon => '保存打卡图标';
-
-  @override
-  String get attendanceShortcutIosIconShared => '请在分享菜单中选择保存到相册';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed => '保存打卡图标失败';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => '打卡链接已复制';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      '已启用长按打卡，请长按主屏幕 App 图标使用';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => '长按打卡：已启用';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => '长按打卡：未启用';
-
-  @override
-  String get attendanceShortcutCreate => '添加快捷方式';
-
-  @override
-  String get attendanceShortcutUpdateLabel => '刷新快捷方式名称';
-
-  @override
-  String get attendanceShortcutPinned => '快捷方式已添加';
-
-  @override
-  String get attendanceShortcutNotPinned => '尚未添加快捷方式';
-
-  @override
-  String get attendanceShortcutNotSupported => '当前设备不支持';
-
-  @override
-  String get attendanceShortcutPinRequested => '请在系统弹窗中确认添加';
-
-  @override
-  String get attendanceShortcutPinFailed => '添加快捷方式失败';
-
-  @override
-  String get attendanceShortcutCreated => '快捷方式已添加';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return '当前显示：$action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => '快捷方式名称已更新';
-
-  @override
-  String get shortcutLabelClockToggle => '上下班打卡';
-
-  @override
-  String get shortcutLabelClockIn => '上班打卡';
-
-  @override
-  String get shortcutLabelClockOut => '下班打卡';
-
-  @override
-  String get shortcutLongLabelClockIn => '点击进行上班打卡';
-
-  @override
-  String get shortcutLongLabelClockOut => '点击进行下班打卡';
-
-  @override
-  String get shortcutLabelDoneToday => '今日已打卡';
-
-  @override
-  String get shortcutLongLabelDoneToday => '今日上下班已打卡';
-
-  @override
-  String get msgShortcutAlreadyDoneToday => '今日上下班均已打卡';
 
   @override
   String get shiftReminderSettingsTitle => '班别打卡提醒设置';
@@ -2516,9 +1882,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get attendanceWorkHoursReminder => '工时记录提醒';
-
-  @override
-  String get settingsAttendanceClockReminder => '上下班打卡提醒';
 
   @override
   String get attendanceWorkHoursReminderTime => '提醒时间';
@@ -2585,12 +1948,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgInputValidLeaveDuration => '请输入有效的请假时长';
-
-  @override
-  String get msgInputValidOvertimeWage => '请输入有效的加班费';
-
-  @override
-  String get msgInputWorkDuration => '请输入工作时长';
 
   @override
   String get labelLeaveType => '请假类型';
@@ -2677,16 +2034,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hintInputAmount => '请输入金额';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return '自动计算失败：$error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return '全记录$hours';
-  }
 
   @override
   String get suffixHours => '小时';
@@ -2879,9 +2226,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelMonthlyStandardHours => '月度规定工时';
 
   @override
-  String get hintMonthlyStandardHours => '当月累积工时超过此值后，超出部分按加班计算';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return '默认：$workDays 个工作日 × 8 小时（已排除周末与法定假日）';
   }
@@ -2889,57 +2233,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get hintMonthlyStandardHoursGrid =>
       '点击月份可设置该月总规定工时。未单独设置的月份将按工作日（排除周末与法定假日）× 8 小时自动计算。';
-
-  @override
-  String get onboardingSelectTitle => '请选择您的计薪方式';
-
-  @override
-  String get onboardingSkipSetup => '稍后再设定';
-
-  @override
-  String get onboardingOptionTitle0 => '月薪制（固定工时）';
-
-  @override
-  String get onboardingOptionDesc0 => '每天固定上班 8 小时，周休二日';
-
-  @override
-  String get onboardingOptionTitle1 => '月薪制（排班 / 变体工时）';
-
-  @override
-  String get onboardingOptionDesc1 => '班表不固定，单日正常工时可能超过 8 小时';
-
-  @override
-  String get onboardingOptionTitle2 => '时薪或日薪';
-
-  @override
-  String get onboardingOptionDesc2 => '按小时或按天计薪，想算收入总额';
-
-  @override
-  String get onboardingOptionTitle3 => '月次精算（弹性工时）';
-
-  @override
-  String get onboardingOptionDesc3 => '不计算每日加班，月末汇总超过法定月上限的部分';
-
-  @override
-  String get onboarding2Title => '想记录什么？';
-
-  @override
-  String get onboarding2OptionTitle0 => '我只想记录「加班时数」';
-
-  @override
-  String get onboarding2OptionDesc0 => '适合不需打卡，只想快速计算额外加班费的您。';
-
-  @override
-  String get onboarding2OptionTitle1 => '我想要记录「上下班时间」';
-
-  @override
-  String get onboarding2OptionDesc1 => '自动计算总工时与加班。适合需要对账打卡钟的您。';
-
-  @override
-  String get onboarding2OptionTitle2 => '我想要记录「每天总工时」';
-
-  @override
-  String get onboarding2OptionDesc2 => '直接填写今天做了多久。适合排班制或想快速记录的您。';
 
   @override
   String get labelFormulaShort => '公式：';
@@ -3076,9 +2369,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get labelMonthlyQuotaExcess => '超出规定';
-
-  @override
-  String get hintThresholdQuotaExcess => '实际工时减去月规定工时后的超出部分。';
 
   @override
   String get labelThresholdPremiumBreakdown => '加给明细';
@@ -3382,9 +2672,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scheduleHolidaySkipNote => '法定假日，这天不排，后面的班顺延';
 
   @override
-  String get scheduleEditDay => '修改这一天';
-
-  @override
   String get scheduleFollowRule => '按排班规则';
 
   @override
@@ -3392,12 +2679,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scheduleClearDay => '取消这天';
-
-  @override
-  String get scheduleThisDayEmpty => '这天没有排班';
-
-  @override
-  String get scheduleThisDayRest => '休息';
 
   @override
   String get scheduleSave => '保存';
@@ -3443,12 +2724,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get appTitle => 'EasySalary 老闆版';
 
   @override
-  String get tabHome => '首頁';
-
-  @override
-  String get tabClockIn => '打卡';
-
-  @override
   String get tabMine => '我的';
 
   @override
@@ -3474,9 +2749,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get actionExport => '匯出';
-
-  @override
-  String get actionBackup => '備份資料';
 
   @override
   String get actionStatistics => '統計';
@@ -3509,22 +2781,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get btnConfirm => '確定';
 
   @override
-  String get btnStart => '開始';
-
-  @override
   String get splashTagline => '簡單記工時，精準算薪水';
-
-  @override
-  String get splashAgreeText => '點擊『開始』即代表您同意';
 
   @override
   String get loginAgreePrefix => '註冊或登入即表示您同意本程式的';
 
   @override
   String get loginAgreeAnd => '與';
-
-  @override
-  String get splashPrivacyPolicy => '隱私權政策';
 
   @override
   String get labelJobFilter => '工作篩選：';
@@ -3545,9 +2808,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get msgBackupStarted => '開始備份...';
 
   @override
-  String get msgBackupCompleted => '備份完成';
-
-  @override
   String msgBackupFailed(Object error) {
     return '備份失敗: $error';
   }
@@ -3561,58 +2821,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get msgBackupNothingPending => '沒有需要備份的';
 
   @override
-  String get labelLocating => '定位中...';
-
-  @override
-  String get labelLocationUnknownPermission => '無法定位 (需權限)';
-
-  @override
-  String get labelLocationUnknown => '未知位置';
-
-  @override
-  String get msgClockInSuccess => '上班打卡成功';
-
-  @override
-  String get msgClockInBeforeClockOut => '尚未上班打卡，請先進行上班打卡';
-
-  @override
-  String get msgClockOutSuccess => '下班打卡成功，辛苦了！';
-
-  @override
-  String get msgUpdateClockInFailed => '已下班，無法修改上班打卡時間';
-
-  @override
-  String get msgUpdateClockInSuccess => '上班時間已更新';
-
-  @override
-  String get msgUpdateClockOutSuccess => '下班時間已更新';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return '下班成功，工時：$hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return '已更新，工時：$hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => '尚未上班打卡，請先進行上班打卡';
-
-  @override
-  String get msgUndoClockOutNoMatch => '找不到對應打卡記錄，下班狀態已清除，請到日曆核對或刪除記錄';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job工作$hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => '請先新增工作項目';
-
-  @override
-  String get msgPleaseSetHourlyBase => '請先設定時薪';
 
   @override
   String get msgPleaseSetSalary => '請先設定薪資';
@@ -3623,88 +2832,13 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get labelPleaseSelectJob => '選擇工作';
-
-  @override
-  String get labelPleaseSetCompanyName => '請先輸入公司名稱';
-
-  @override
-  String get labelJobDefault => '工作';
-
-  @override
-  String get btnUpdateClock => '更新時間';
-
-  @override
-  String get labelNotClocked => '尚未打卡';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time已打卡';
-  }
-
-  @override
-  String get btnClockIn => '上班打卡';
-
-  @override
-  String get btnClockOut => '下班打卡';
-
-  @override
-  String get btnClocked => '已打卡';
-
-  @override
-  String get incompletePunchBannerTitle => '未完成打卡';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time 已上班，尚未下班';
-  }
-
-  @override
-  String get btnMakeUpClockOut => '補打下班';
-
-  @override
-  String get btnClockOutNow => '立即下班';
-
-  @override
-  String get btnDismissIncompletePunch => '放棄';
-
-  @override
-  String get dialogDismissIncompleteTitle => '放棄此次打卡？';
-
-  @override
-  String get dialogDismissIncompleteContent => '將清除該日的上班打卡記錄，且不會記入工時。';
-
-  @override
-  String get notificationIncompletePunchTitle => '尚有未完成打卡';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time 已上班，請補打下班';
-  }
-
-  @override
-  String get labelLoginClick => '點擊登入';
-
-  @override
-  String get labelGuestMode => '訪客模式';
-
-  @override
   String get labelClickAvatarLogin => '登入帳戶以同步資料';
 
   @override
   String get labelDataEncryptionOn => '資料加密保護中';
 
   @override
-  String get labelUser => '名稱';
-
-  @override
   String get labelNotLoggedIn => '未登入';
-
-  @override
-  String get labelClockIn => '上班';
-
-  @override
-  String get labelClockOut => '下班';
 
   @override
   String get notificationClockInTitle => '早安！記得打卡上班喔';
@@ -3793,9 +2927,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get btnLoginImmediately => '立即登入';
 
   @override
-  String get menuVipStatus => '專業版狀態';
-
-  @override
   String get labelActivated => '已啟用';
 
   @override
@@ -3837,9 +2968,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get proLinkPrivacy => '私隱政策';
-
-  @override
-  String get proFeatureAi => 'AI 助理每日可用次數更多';
 
   @override
   String get proFeatureBackup => '自動備份資料到雲端';
@@ -3930,9 +3058,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get exportFormatPdf => 'PDF 報表';
 
   @override
-  String get exportPdfTitle => '工時報表';
-
-  @override
   String get menuAutoBackup => '自動備份';
 
   @override
@@ -3980,17 +3105,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get msgLoginRequiredBackupNow => '請先登入帳號以進行備份';
-
-  @override
-  String menuInvite(Object count) {
-    return '邀請好友 (已成功邀請 $count 人)';
-  }
-
-  @override
-  String get menuInviteSubtitle => '邀請新好友註冊，雙方皆可獲得 VIP 天數';
-
-  @override
-  String get menuInputInviteCode => '輸入邀請碼';
 
   @override
   String get menuSettings => '設定';
@@ -4082,11 +3196,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get export_button_share => '分享';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'Device ID: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '上班前 5 分鐘';
@@ -4256,15 +3365,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get dialogSetAttendanceDayDesc => '薪水週期從每月該日起算';
 
   @override
-  String get hintInputAttendanceDay => '請輸入日期 (1-28)';
-
-  @override
-  String get suffixDay => '號';
-
-  @override
-  String get dialogSetWorkDaysTitle => '設定工作日';
-
-  @override
   String get sectionCurrentWorkSystem => '目前工時模式';
 
   @override
@@ -4274,18 +3374,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get settingSalarySettings => '薪資設定';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return '基本薪資：$salary元/月';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => '時薪';
-
-  @override
   String get settingAttendanceCycle => '結算週期';
-
-  @override
-  String get payPeriodSettingsTitle => '結算週期';
 
   @override
   String get payPeriodSettingsPageTitle => '結算週期設定';
@@ -4342,18 +3431,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => '加班費計算週期';
-
-  @override
-  String get overtimePayPeriodSplitDesc => '加班費可依獨立週期統計，可與薪水週期不同';
-
-  @override
   String get overtimePayPeriodStartDesc => '每月幾號起算';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return '加班費週期：$range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -4373,22 +3451,9 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get overtimePayPeriodModeCustom => '自訂（每月指定日期起）';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return '薪水週期：$range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return '加班費週期：$range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '每月 $startDay 號 至 下月 $endDay 號';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => '每月 1 號至月底';
 
   @override
   String get labelAttendanceCyclePickerDefault => '每月 1 號～月底';
@@ -4397,9 +3462,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return '每月 $startDay 號～下月 $endDay 號';
   }
-
-  @override
-  String get settingMonthlyStandardHours => '每月法定工時';
 
   @override
   String get settingWorkDays => '上班日設定';
@@ -4485,91 +3547,25 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelHourlySalary => '時薪';
 
   @override
-  String get labelDeduction => '扣款';
-
-  @override
-  String get sectionOvertimeSettings => '加班費計算';
-
-  @override
-  String get labelOvertimeMultiplier => '加班費倍率：';
-
-  @override
   String get dialogConfirmSaveTitle => '確認儲存';
 
   @override
   String get btnSave => '儲存';
 
   @override
-  String get btnSaveChanges => '儲存修改';
-
-  @override
   String get msgSaveSuccess => '儲存成功';
-
-  @override
-  String get overtimeNormal => '平日加班';
-
-  @override
-  String get overtimeWeekend => '休息日加班';
-
-  @override
-  String get overtimeHoliday => '國定假日';
-
-  @override
-  String get actionAdd => '新增';
-
-  @override
-  String get titleHourlyWage => '時薪';
-
-  @override
-  String get hintInputName => '請輸入名稱';
-
-  @override
-  String get hintInputRate => '請輸入金額';
-
-  @override
-  String get overtimeNight => '夜間加班';
-
-  @override
-  String get overtimeOther => '其他加班';
-
-  @override
-  String get labelNormal => '平日';
-
-  @override
-  String get labelWeekend => '週末';
-
-  @override
-  String get labelHoliday => '國定假日';
 
   @override
   String get labelWeekday => '平日';
 
   @override
-  String get labelRestDay => '休息日';
-
-  @override
-  String get labelHolidayDay => '國定假日';
-
-  @override
-  String get labelStatutoryHoliday => '例假日';
-
-  @override
   String get labelWorkDayType => '當日類型';
-
-  @override
-  String get labelNight => '夜間';
-
-  @override
-  String get labelOther => '其他';
 
   @override
   String get suffixMultiplier => '倍';
 
   @override
   String get currencySymbol => '\$';
-
-  @override
-  String get suffixHourlyRate => '\$/h';
 
   @override
   String get tabOvertimeStats => '加班統計';
@@ -4590,9 +3586,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelOvertimeDurationDist => '加班時數分佈';
 
   @override
-  String get labelSummary => '總覽';
-
-  @override
   String get labelOvertimeOverview => '加班總覽';
 
   @override
@@ -4603,9 +3596,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get labelNoOvertimeData => '本週期暫無加班紀錄';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => '加班費收入分析';
 
   @override
   String get labelNoData => '暫無紀錄';
@@ -4671,14 +3661,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelHourlyWorkIncome => '工時計薪';
 
   @override
-  String get btnDeletePermanent => '永久刪除';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return '編輯 - $name';
-  }
-
-  @override
   String get labelItemName => '項目名稱';
 
   @override
@@ -4687,11 +3669,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   @override
   String dialogAddTitle(Object title) {
     return '新增$title';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return '自訂新增$title';
   }
 
   @override
@@ -4812,29 +3789,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelDurationWork => '工作時數';
 
   @override
-  String get labelDurationComprehensive => '總工時';
-
-  @override
-  String get labelHourlyMultiplier => '時薪倍率';
-
-  @override
-  String get btnConfirmOvertime => '確認加班';
-
-  @override
-  String get btnConfirmHourly => '確認紀錄';
-
-  @override
-  String get btnConfirmComprehensive => '確認工時';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return '自訂$label';
-  }
-
-  @override
-  String get hintMultiplier => '如: 1.25, 2.5...';
-
-  @override
   String get labelStartTime => '開始時間';
 
   @override
@@ -4856,24 +3810,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelClickToEdit => '按此編輯';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return '時薪: $value';
-  }
-
-  @override
   String get hintRemark => '請輸入備註內容...';
 
   @override
   String get labelDateColon => '日期：';
-
-  @override
-  String get labelSettlementMultiplierColon => '計算倍率：';
-
-  @override
-  String get msgConfirmSave => '確定要儲存以上內容嗎？';
-
-  @override
-  String get titleConfirmModify => '確認修改';
 
   @override
   String get labelOvertimeMultiplierSimple => '加班倍率';
@@ -4883,22 +3823,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get suffixMinute => '分鐘';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => '切換工時模式';
-
-  @override
-  String get dialogSwitchSystemTitle => '切換工時模式';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return '確定要切換到「$title」嗎？切換後計算方式將隨之調整。';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return '已切換至：$title';
-  }
 
   @override
   String get labelSelected => '選擇';
@@ -5087,9 +4011,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get msgConfirmSaveDeduction => '確定要儲存目前的扣項設定嗎？';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return '確定要刪除扣項「$name」嗎？刪除後就不會再出現在清單裡。';
   }
@@ -5162,27 +4083,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   }
 
   @override
-  String get labelDeductionAmount => '扣款金額';
-
-  @override
-  String get suffixYuan => '元';
-
-  @override
-  String get dialogTitleAddCustomItem => '自訂新增項目';
-
-  @override
-  String get hintEnterItemName => '請輸入項目名稱';
-
-  @override
   String get hintEnterAmount => '請輸入金額';
-
-  @override
-  String get appBarTitleDeductionItems => '扣款項目';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return '金額: \$$amount';
-  }
 
   @override
   String get btnAddCustomItem => '自訂新增項目';
@@ -5251,12 +4152,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get shortWeekdaySat => '六';
 
   @override
-  String get titleSelectWorkSystem => '薪資與工時模式';
-
-  @override
-  String get settingsWorkHourMode => '工時模式';
-
-  @override
   String get settingsSalaryRelated => '工作與薪資';
 
   @override
@@ -5273,33 +4168,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get menuCountry => '國家/地區';
-
-  @override
-  String get areaTaiwan => '台灣';
-
-  @override
-  String get areaJapan => '日本';
-
-  @override
-  String get areaKorea => '韓國';
-
-  @override
-  String get areaHongkong => '香港';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '簡體中文';
-
-  @override
-  String get languageZhHant => '繁體中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => '語言設定';
@@ -5430,9 +4298,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelIncomeDetail => '薪資明細';
 
   @override
-  String get btnReset => '重設';
-
-  @override
   String get hintClickToSelect => '請選擇';
 
   @override
@@ -5495,28 +4360,16 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get allowanceHoursTotal => '工作時數';
 
   @override
-  String get allowanceHoursCustom => '自訂';
-
-  @override
-  String get allowanceHoursTitle => '時數';
-
-  @override
   String get allowanceHintHours => '請輸入時數';
 
   @override
   String get allowanceUnitHour => '小時';
 
   @override
-  String get allowanceMsgInputValidHours => '請輸入有效時數';
-
-  @override
   String get allowanceConditionTitle => '發放條件';
 
   @override
   String get allowanceConditionNone => '無條件，直接發放';
-
-  @override
-  String get allowanceConditionEnabled => '滿足條件後發放';
 
   @override
   String get allowanceConditionMonthlyEnabled => '出勤滿一定天數才發放';
@@ -5547,9 +4400,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get allowanceConditionThreshold => '當天至少';
-
-  @override
-  String get allowanceConditionDailyThreshold => '每天達標';
 
   @override
   String get allowanceConditionMinDays => '出勤滿';
@@ -5658,25 +4508,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get overtimeTypeShort => '加班';
 
   @override
-  String get attendanceTitle => '打卡設定';
-
-  @override
-  String get attendanceAutoCalc => '下班打卡自動計算工時';
-
-  @override
-  String get attendanceRest4to8 => '4～8 小時休息時間';
-
-  @override
-  String get attendanceRestOver8 => '超過 8 小時休息時間';
-
-  @override
   String get attendanceRestNoDeduct => '不扣除休息時間';
-
-  @override
-  String get attendanceRestDeduct30 => '扣除 30 分鐘';
-
-  @override
-  String get attendanceRestDeduct1h => '扣除 1 小時';
 
   @override
   String get breakDeductionTitle => '休息規則';
@@ -5719,16 +4551,7 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get workScheduleReminderHint => '到點提醒你打卡。與「班別打卡提醒」互不干擾，可同時開啟。';
 
   @override
-  String get workScheduleNotSet => '未設定';
-
-  @override
   String get workScheduleOvertimeSection => '加班計算';
-
-  @override
-  String get workScheduleSummaryReminderOn => '提醒已開啟';
-
-  @override
-  String get workScheduleSummaryReminderOff => '提醒未開啟';
 
   @override
   String get workScheduleOvertimeByEndTime => '根據下班時間自動計算加班';
@@ -5738,186 +4561,10 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
       '開啟後，實際下班晚於上方設定的下班時間，超出部分將自動計為加班。';
 
   @override
-  String get attendanceWorkScheduleEntry => '固定上下班時間與提醒';
-
-  @override
-  String get workScheduleNormalEndTime => '正常下班時間';
-
-  @override
-  String get workScheduleNormalEndTimeHint => '加班起算點，例如 17:00';
-
-  @override
-  String get workScheduleClockInOptional => '選填，可用於記工時預填';
-
-  @override
-  String get workScheduleDailyTimesHint => '每日實際上下班時間請在記工彈窗或打卡中填寫，不在此頁設定。';
-
-  @override
-  String get workScheduleSummaryOff => '按總工時計算';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return '下班後計加班（$time）';
-  }
-
-  @override
   String get attendanceClockInReminder => '上班打卡提醒';
 
   @override
   String get attendanceClockOutReminder => '下班打卡提醒';
-
-  @override
-  String get attendanceFixedReminderSection => '固定上下班打卡提醒';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      '適合每天上下班時間固定的情況。與「班別打卡提醒」相互獨立，可同時開啟。';
-
-  @override
-  String get attendanceShiftReminderSection => '班別打卡提醒';
-
-  @override
-  String get attendanceShiftReminderHint => '適合輪班。可為每個班別單獨設定星期與時間。';
-
-  @override
-  String get attendanceHoursCalcSection => '工時計算';
-
-  @override
-  String get attendanceShortcutSection => '桌面捷徑打卡';
-
-  @override
-  String get attendanceShortcutHint =>
-      '加入後可從桌面一鍵打卡：未上班時點「上班打卡」，已上班時點「下班打卡」。名稱會隨狀態自動更新。';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone 支援兩種方式：長按 App 圖示打卡；或在「捷徑」中找到本 App 的「上下班打卡」，加入主畫面後點擊打卡。';
-
-  @override
-  String get attendanceShortcutIosSectionHint => 'iPhone 提供兩種用法，可任選或同時使用。';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      '目前系統僅支援長按 App 圖示快捷打卡。';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => '長按 App 圖示';
-
-  @override
-  String get attendanceShortcutIosMethod1Title => '方式一：長按 App 圖示';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return '啟用後，長按主畫面上的$appName，點「上班打卡」或「下班打卡」。';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title => '方式二：「捷徑」→ 加入主畫面';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '「捷徑」App 中會自動出現$appName的「上下班打卡」。長按它 →「加入主畫面」，之後點一下上班、再點一下下班。';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction => '啟用長按打卡';
-
-  @override
-  String get attendanceShortcutIosCreateHome => '開啟「捷徑」加入';
-
-  @override
-  String get attendanceShortcutIosGuideTitle => '加入主畫面（點擊打卡）';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. 開啟「捷徑」，在本 App 下找到「上下班打卡」（應顯示打卡專用圖示）\n2. 長按 →「加入主畫面」\n3. 確認名稱為「上下班打卡」後加入\n\n若加入主畫面時仍是 App 圖示：點下方儲存打卡圖示到相簿，加入時再點圖示換成剛存的圖。';
-
-  @override
-  String get attendanceShortcutIosCopyLink => '複製打卡連結';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => '開啟「捷徑」';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed => '無法開啟「捷徑」，請手動開啟';
-
-  @override
-  String get attendanceShortcutIosShareIcon => '儲存打卡圖示';
-
-  @override
-  String get attendanceShortcutIosIconShared => '請在分享選單中選擇儲存到相簿';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed => '儲存打卡圖示失敗';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => '打卡連結已複製';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      '已啟用長按打卡，請長按主畫面 App 圖示使用';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => '長按打卡：已啟用';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => '長按打卡：未啟用';
-
-  @override
-  String get attendanceShortcutCreate => '加入桌面捷徑';
-
-  @override
-  String get attendanceShortcutUpdateLabel => '重新整理捷徑名稱';
-
-  @override
-  String get attendanceShortcutPinned => '捷徑已加入';
-
-  @override
-  String get attendanceShortcutNotPinned => '尚未加入捷徑';
-
-  @override
-  String get attendanceShortcutNotSupported => '目前裝置不支援';
-
-  @override
-  String get attendanceShortcutPinRequested => '請在系統彈窗中確認加入';
-
-  @override
-  String get attendanceShortcutPinFailed => '加入捷徑失敗';
-
-  @override
-  String get attendanceShortcutCreated => '捷徑已加入';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return '目前顯示：$action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => '捷徑名稱已更新';
-
-  @override
-  String get shortcutLabelClockToggle => '上下班打卡';
-
-  @override
-  String get shortcutLabelClockIn => '上班打卡';
-
-  @override
-  String get shortcutLabelClockOut => '下班打卡';
-
-  @override
-  String get shortcutLongLabelClockIn => '點一下即可上班打卡';
-
-  @override
-  String get shortcutLongLabelClockOut => '點一下即可下班打卡';
-
-  @override
-  String get shortcutLabelDoneToday => '今日已打卡';
-
-  @override
-  String get shortcutLongLabelDoneToday => '今日上下班已打卡';
-
-  @override
-  String get msgShortcutAlreadyDoneToday => '今日上下班均已打卡';
 
   @override
   String get shiftReminderSettingsTitle => '班別打卡提醒設定';
@@ -5949,9 +4596,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get attendanceWorkHoursReminder => '工時紀錄提醒';
-
-  @override
-  String get settingsAttendanceClockReminder => '上下班打卡提醒';
 
   @override
   String get attendanceWorkHoursReminderTime => '提醒時間';
@@ -6018,12 +4662,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get msgInputValidLeaveDuration => '請輸入正確的請假時數';
-
-  @override
-  String get msgInputValidOvertimeWage => '請輸入正確的加班費金額';
-
-  @override
-  String get msgInputWorkDuration => '請輸入工作時數';
 
   @override
   String get labelLeaveType => '假別名稱';
@@ -6110,16 +4748,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get hintInputAmount => '請輸入金額';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return '自動計算失敗：$error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return '總計 $hours';
-  }
 
   @override
   String get suffixHours => '小時';
@@ -6312,9 +4940,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get labelMonthlyStandardHours => '月度規定工時';
 
   @override
-  String get hintMonthlyStandardHours => '當月累積工時超過此值後，超出部分按加班計算';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return '預設：$workDays 個工作日 × 8 小時（已排除週末與法定假日）';
   }
@@ -6322,57 +4947,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   @override
   String get hintMonthlyStandardHoursGrid =>
       '點擊月份可設定該月總規定工時。未單獨設定的月份將按工作日（排除週末與法定假日）× 8 小時自動計算。';
-
-  @override
-  String get onboardingSelectTitle => '請選擇您的計薪方式';
-
-  @override
-  String get onboardingSkipSetup => '稍後再設定';
-
-  @override
-  String get onboardingOptionTitle0 => '月薪制（固定工時）';
-
-  @override
-  String get onboardingOptionDesc0 => '每天固定上班 8 小時，週休二日';
-
-  @override
-  String get onboardingOptionTitle1 => '月薪制（排班 / 變形工時）';
-
-  @override
-  String get onboardingOptionDesc1 => '班表不固定，單日正常工時可能超過 8 小時';
-
-  @override
-  String get onboardingOptionTitle2 => '時薪或日薪';
-
-  @override
-  String get onboardingOptionDesc2 => '按小時或按天計薪，想算薪水總額';
-
-  @override
-  String get onboardingOptionTitle3 => '彈性工時';
-
-  @override
-  String get onboardingOptionDesc3 => '不計算每日加班，以每月總工時計算加班';
-
-  @override
-  String get onboarding2Title => '您最想記錄什麼？';
-
-  @override
-  String get onboarding2OptionTitle0 => '我只想記「加班時數」';
-
-  @override
-  String get onboarding2OptionDesc0 => '適合不需精確打卡，只想快速算出加班費的您';
-
-  @override
-  String get onboarding2OptionTitle1 => '我想記「上下班時間」';
-
-  @override
-  String get onboarding2OptionDesc1 => '自動計算工時與加班，適合需要與打卡鐘對帳的您';
-
-  @override
-  String get onboarding2OptionTitle2 => '我想記「每日總工時」';
-
-  @override
-  String get onboarding2OptionDesc2 => '直接填寫工時長度，適合排班制或追求效率的您';
 
   @override
   String get labelFormulaShort => '公式：';
@@ -6509,9 +5083,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get labelMonthlyQuotaExcess => '超出規定';
-
-  @override
-  String get hintThresholdQuotaExcess => '實際工時減去月規定工時後的超出部分。';
 
   @override
   String get labelThresholdPremiumBreakdown => '津貼明細';
@@ -6815,9 +5386,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
   String get scheduleHolidaySkipNote => '法定假期，這天不排，後面的班順延';
 
   @override
-  String get scheduleEditDay => '修改這一天';
-
-  @override
   String get scheduleFollowRule => '按排班規則';
 
   @override
@@ -6825,12 +5393,6 @@ class AppLocalizationsZhHk extends AppLocalizationsZh {
 
   @override
   String get scheduleClearDay => '取消這天';
-
-  @override
-  String get scheduleThisDayEmpty => '這天沒有排班';
-
-  @override
-  String get scheduleThisDayRest => '休息';
 
   @override
   String get scheduleSave => '儲存';
@@ -6876,12 +5438,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get appTitle => '薪水算算老闆版';
 
   @override
-  String get tabHome => '首頁';
-
-  @override
-  String get tabClockIn => '打卡';
-
-  @override
   String get tabMine => '我的';
 
   @override
@@ -6907,9 +5463,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get actionExport => '匯出';
-
-  @override
-  String get actionBackup => '備份資料';
 
   @override
   String get actionStatistics => '統計';
@@ -6942,22 +5495,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get btnConfirm => '確定';
 
   @override
-  String get btnStart => '開始';
-
-  @override
   String get splashTagline => '簡單記工時，精準算薪水';
-
-  @override
-  String get splashAgreeText => '點擊『開始』即代表您同意';
 
   @override
   String get loginAgreePrefix => '註冊或登入即表示您同意本程式的';
 
   @override
   String get loginAgreeAnd => '與';
-
-  @override
-  String get splashPrivacyPolicy => '隱私權政策';
 
   @override
   String get labelJobFilter => '工作篩選：';
@@ -6978,9 +5522,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get msgBackupStarted => '開始備份...';
 
   @override
-  String get msgBackupCompleted => '備份完成';
-
-  @override
   String msgBackupFailed(Object error) {
     return '備份失敗: $error';
   }
@@ -6994,58 +5535,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get msgBackupNothingPending => '沒有需要備份的';
 
   @override
-  String get labelLocating => '定位中...';
-
-  @override
-  String get labelLocationUnknownPermission => '無法定位 (需權限)';
-
-  @override
-  String get labelLocationUnknown => '未知位置';
-
-  @override
-  String get msgClockInSuccess => '上班打卡成功';
-
-  @override
-  String get msgClockInBeforeClockOut => '尚未上班打卡，請先進行上班打卡';
-
-  @override
-  String get msgClockOutSuccess => '下班打卡成功，辛苦了！';
-
-  @override
-  String get msgUpdateClockInFailed => '已下班，無法修改上班打卡時間';
-
-  @override
-  String get msgUpdateClockInSuccess => '上班時間已更新';
-
-  @override
-  String get msgUpdateClockOutSuccess => '下班時間已更新';
-
-  @override
-  String msgClockOutSuccessWithHours(Object hours) {
-    return '下班成功，工時：$hours';
-  }
-
-  @override
-  String msgUpdateClockOutSuccessWithHours(Object hours) {
-    return '已更新，工時：$hours';
-  }
-
-  @override
-  String get msgPleaseClockInFirst => '尚未上班打卡，請先進行上班打卡';
-
-  @override
-  String get msgUndoClockOutNoMatch => '找不到對應打卡記錄，下班狀態已清除，請到日曆核對或刪除記錄';
-
-  @override
-  String msgJobWorkHours(Object job, Object hours) {
-    return '$job工作$hours';
-  }
-
-  @override
   String get msgPleaseAddJobFirst => '請先新增工作項目';
-
-  @override
-  String get msgPleaseSetHourlyBase => '請先設定時薪';
 
   @override
   String get msgPleaseSetSalary => '請先設定薪資';
@@ -7056,88 +5546,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get labelPleaseSelectJob => '選擇工作';
-
-  @override
-  String get labelPleaseSetCompanyName => '請先輸入公司名稱';
-
-  @override
-  String get labelJobDefault => '工作';
-
-  @override
-  String get btnUpdateClock => '更新時間';
-
-  @override
-  String get labelNotClocked => '尚未打卡';
-
-  @override
-  String msgClockedAt(Object time) {
-    return '$time已打卡';
-  }
-
-  @override
-  String get btnClockIn => '上班打卡';
-
-  @override
-  String get btnClockOut => '下班打卡';
-
-  @override
-  String get btnClocked => '已打卡';
-
-  @override
-  String get incompletePunchBannerTitle => '未完成打卡';
-
-  @override
-  String incompletePunchBannerMessage(String date, String time) {
-    return '$date $time 已上班，尚未下班';
-  }
-
-  @override
-  String get btnMakeUpClockOut => '補打下班';
-
-  @override
-  String get btnClockOutNow => '立即下班';
-
-  @override
-  String get btnDismissIncompletePunch => '放棄';
-
-  @override
-  String get dialogDismissIncompleteTitle => '放棄此次打卡？';
-
-  @override
-  String get dialogDismissIncompleteContent => '將清除該日的上班打卡記錄，且不會記入工時。';
-
-  @override
-  String get notificationIncompletePunchTitle => '尚有未完成打卡';
-
-  @override
-  String notificationIncompletePunchBody(String date, String time) {
-    return '$date $time 已上班，請補打下班';
-  }
-
-  @override
-  String get labelLoginClick => '點擊登入';
-
-  @override
-  String get labelGuestMode => '訪客模式';
-
-  @override
   String get labelClickAvatarLogin => '登入帳戶以同步資料';
 
   @override
   String get labelDataEncryptionOn => '資料加密保護中';
 
   @override
-  String get labelUser => '名稱';
-
-  @override
   String get labelNotLoggedIn => '未登入';
-
-  @override
-  String get labelClockIn => '上班';
-
-  @override
-  String get labelClockOut => '下班';
 
   @override
   String get notificationClockInTitle => '早安！記得打卡上班喔';
@@ -7226,9 +5641,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get btnLoginImmediately => '立即登入';
 
   @override
-  String get menuVipStatus => '專業版狀態';
-
-  @override
   String get labelActivated => '已啟用';
 
   @override
@@ -7270,9 +5682,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get proLinkPrivacy => '隱私權政策';
-
-  @override
-  String get proFeatureAi => 'AI 助理每日可用次數更多';
 
   @override
   String get proFeatureBackup => '自動備份資料到雲端';
@@ -7363,9 +5772,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get exportFormatPdf => 'PDF 報表';
 
   @override
-  String get exportPdfTitle => '工時報表';
-
-  @override
   String get menuAutoBackup => '自動備份';
 
   @override
@@ -7413,17 +5819,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get msgLoginRequiredBackupNow => '請先登入帳號以進行備份';
-
-  @override
-  String menuInvite(Object count) {
-    return '邀請好友 (已成功邀請 $count 人)';
-  }
-
-  @override
-  String get menuInviteSubtitle => '邀請新好友註冊，雙方皆可獲得 VIP 天數';
-
-  @override
-  String get menuInputInviteCode => '輸入邀請碼';
 
   @override
   String get menuSettings => '設定';
@@ -7515,11 +5910,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get export_button_share => '分享';
-
-  @override
-  String labelDeviceId(Object deviceId) {
-    return 'Device ID: $deviceId';
-  }
 
   @override
   String get reminderBefore5Min => '上班前 5 分鐘';
@@ -7689,15 +6079,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get dialogSetAttendanceDayDesc => '薪水週期從每月該日起算';
 
   @override
-  String get hintInputAttendanceDay => '請輸入日期 (1-28)';
-
-  @override
-  String get suffixDay => '號';
-
-  @override
-  String get dialogSetWorkDaysTitle => '設定工作日';
-
-  @override
   String get sectionCurrentWorkSystem => '目前工時模式';
 
   @override
@@ -7707,18 +6088,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settingSalarySettings => '薪資設定';
 
   @override
-  String labelBaseSalary(Object salary) {
-    return '基本薪資：$salary元/月';
-  }
-
-  @override
-  String get labelOvertimeHourlySalary => '時薪';
-
-  @override
   String get settingAttendanceCycle => '結算週期';
-
-  @override
-  String get payPeriodSettingsTitle => '結算週期';
 
   @override
   String get payPeriodSettingsPageTitle => '結算週期設定';
@@ -7775,18 +6145,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get overtimePayPeriodSplitTitle => '加班費計算週期';
-
-  @override
-  String get overtimePayPeriodSplitDesc => '加班費可依獨立週期統計，可與薪水週期不同';
-
-  @override
   String get overtimePayPeriodStartDesc => '每月幾號起算';
-
-  @override
-  String overtimePayPeriodPreview(Object range) {
-    return '加班費週期：$range';
-  }
 
   @override
   String overtimePayPeriodStatsHint(Object range) {
@@ -7806,22 +6165,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get overtimePayPeriodModeCustom => '自訂（每月指定日期起）';
 
   @override
-  String overtimePayPeriodPreviewSalary(Object range) {
-    return '薪水週期：$range';
-  }
-
-  @override
   String overtimePayPeriodPreviewOvertime(Object range) {
     return '加班費週期：$range';
   }
-
-  @override
-  String labelAttendanceCycleCustom(Object startDay, Object endDay) {
-    return '每月 $startDay 號 至 下月 $endDay 號';
-  }
-
-  @override
-  String get labelAttendanceCycleDefault => '每月 1 號至月底';
 
   @override
   String get labelAttendanceCyclePickerDefault => '每月 1 號～月底';
@@ -7830,9 +6176,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String labelAttendanceCyclePickerOption(Object startDay, Object endDay) {
     return '每月 $startDay 號～下月 $endDay 號';
   }
-
-  @override
-  String get settingMonthlyStandardHours => '每月法定工時';
 
   @override
   String get settingWorkDays => '上班日設定';
@@ -7918,91 +6261,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelHourlySalary => '時薪';
 
   @override
-  String get labelDeduction => '扣款';
-
-  @override
-  String get sectionOvertimeSettings => '加班費計算';
-
-  @override
-  String get labelOvertimeMultiplier => '加班費倍率：';
-
-  @override
   String get dialogConfirmSaveTitle => '確認儲存';
 
   @override
   String get btnSave => '儲存';
 
   @override
-  String get btnSaveChanges => '儲存修改';
-
-  @override
   String get msgSaveSuccess => '儲存成功';
-
-  @override
-  String get overtimeNormal => '平日加班';
-
-  @override
-  String get overtimeWeekend => '休息日加班';
-
-  @override
-  String get overtimeHoliday => '國定假日';
-
-  @override
-  String get actionAdd => '新增';
-
-  @override
-  String get titleHourlyWage => '時薪';
-
-  @override
-  String get hintInputName => '請輸入名稱';
-
-  @override
-  String get hintInputRate => '請輸入金額';
-
-  @override
-  String get overtimeNight => '夜間加班';
-
-  @override
-  String get overtimeOther => '其他加班';
-
-  @override
-  String get labelNormal => '平日';
-
-  @override
-  String get labelWeekend => '週末';
-
-  @override
-  String get labelHoliday => '國定假日';
 
   @override
   String get labelWeekday => '平日';
 
   @override
-  String get labelRestDay => '休息日';
-
-  @override
-  String get labelHolidayDay => '國定假日';
-
-  @override
-  String get labelStatutoryHoliday => '例假日';
-
-  @override
   String get labelWorkDayType => '當日類型';
-
-  @override
-  String get labelNight => '夜間';
-
-  @override
-  String get labelOther => '其他';
 
   @override
   String get suffixMultiplier => '倍';
 
   @override
   String get currencySymbol => '\$';
-
-  @override
-  String get suffixHourlyRate => '\$/h';
 
   @override
   String get tabOvertimeStats => '加班統計';
@@ -8023,9 +6300,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelOvertimeDurationDist => '加班時數分佈';
 
   @override
-  String get labelSummary => '總覽';
-
-  @override
   String get labelOvertimeOverview => '加班總覽';
 
   @override
@@ -8036,9 +6310,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get labelNoOvertimeData => '本週期暫無加班紀錄';
-
-  @override
-  String get labelOvertimeIncomeAnalysis => '加班費收入分析';
 
   @override
   String get labelNoData => '暫無紀錄';
@@ -8104,14 +6375,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelHourlyWorkIncome => '工時計薪';
 
   @override
-  String get btnDeletePermanent => '永久刪除';
-
-  @override
-  String dialogEditTitle(Object name) {
-    return '編輯 - $name';
-  }
-
-  @override
   String get labelItemName => '項目名稱';
 
   @override
@@ -8120,11 +6383,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String dialogAddTitle(Object title) {
     return '新增$title';
-  }
-
-  @override
-  String btnCustomAdd(Object title) {
-    return '自訂新增$title';
   }
 
   @override
@@ -8245,29 +6503,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelDurationWork => '工作時數';
 
   @override
-  String get labelDurationComprehensive => '總工時';
-
-  @override
-  String get labelHourlyMultiplier => '時薪倍率';
-
-  @override
-  String get btnConfirmOvertime => '確認加班';
-
-  @override
-  String get btnConfirmHourly => '確認紀錄';
-
-  @override
-  String get btnConfirmComprehensive => '確認工時';
-
-  @override
-  String titleCustomMultiplier(Object label) {
-    return '自訂$label';
-  }
-
-  @override
-  String get hintMultiplier => '如: 1.25, 2.5...';
-
-  @override
   String get labelStartTime => '開始時間';
 
   @override
@@ -8289,24 +6524,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelClickToEdit => '按此編輯';
 
   @override
-  String labelHourlySalaryValue(Object value) {
-    return '時薪: $value';
-  }
-
-  @override
   String get hintRemark => '請輸入備註內容...';
 
   @override
   String get labelDateColon => '日期：';
-
-  @override
-  String get labelSettlementMultiplierColon => '計算倍率：';
-
-  @override
-  String get msgConfirmSave => '確定要儲存以上內容嗎？';
-
-  @override
-  String get titleConfirmModify => '確認修改';
 
   @override
   String get labelOvertimeMultiplierSimple => '加班倍率';
@@ -8316,22 +6537,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get suffixMinute => '分鐘';
-
-  @override
-  String get appBarTitleSwitchWorkSystem => '切換工時模式';
-
-  @override
-  String get dialogSwitchSystemTitle => '切換工時模式';
-
-  @override
-  String msgSwitchSystemConfirm(Object title) {
-    return '確定要切換到「$title」嗎？切換後計算方式將隨之調整。';
-  }
-
-  @override
-  String msgSwitchSuccess(Object title) {
-    return '已切換至：$title';
-  }
 
   @override
   String get labelSelected => '選擇';
@@ -8520,9 +6725,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get msgConfirmSaveDeduction => '確定要儲存目前的扣項設定嗎？';
-
-  @override
   String dialogDeleteContentDeductionItem(Object name) {
     return '確定要刪除扣項「$name」嗎？刪除後就不會再出現在清單裡。';
   }
@@ -8595,27 +6797,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get labelDeductionAmount => '扣款金額';
-
-  @override
-  String get suffixYuan => '元';
-
-  @override
-  String get dialogTitleAddCustomItem => '自訂新增項目';
-
-  @override
-  String get hintEnterItemName => '請輸入項目名稱';
-
-  @override
   String get hintEnterAmount => '請輸入金額';
-
-  @override
-  String get appBarTitleDeductionItems => '扣款項目';
-
-  @override
-  String labelAmountMoney(Object amount) {
-    return '金額: \$$amount';
-  }
 
   @override
   String get btnAddCustomItem => '自訂新增項目';
@@ -8684,12 +6866,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get shortWeekdaySat => '六';
 
   @override
-  String get titleSelectWorkSystem => '薪資與工時模式';
-
-  @override
-  String get settingsWorkHourMode => '工時模式';
-
-  @override
   String get settingsSalaryRelated => '工作與薪資';
 
   @override
@@ -8706,33 +6882,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get menuCountry => '國家/地區';
-
-  @override
-  String get areaTaiwan => '台灣';
-
-  @override
-  String get areaJapan => '日本';
-
-  @override
-  String get areaKorea => '韓國';
-
-  @override
-  String get areaHongkong => '香港';
-
-  @override
-  String get languageEn => 'English';
-
-  @override
-  String get languageZh => '簡體中文';
-
-  @override
-  String get languageZhHant => '繁體中文';
-
-  @override
-  String get languageJa => '日本語';
-
-  @override
-  String get languageKo => '한국어';
 
   @override
   String get appBarTitleLanguage => '語言設定';
@@ -8863,9 +7012,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelIncomeDetail => '薪資明細';
 
   @override
-  String get btnReset => '重設';
-
-  @override
   String get hintClickToSelect => '請選擇';
 
   @override
@@ -8928,28 +7074,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get allowanceHoursTotal => '工作時數';
 
   @override
-  String get allowanceHoursCustom => '自訂';
-
-  @override
-  String get allowanceHoursTitle => '時數';
-
-  @override
   String get allowanceHintHours => '請輸入時數';
 
   @override
   String get allowanceUnitHour => '小時';
 
   @override
-  String get allowanceMsgInputValidHours => '請輸入有效時數';
-
-  @override
   String get allowanceConditionTitle => '發放條件';
 
   @override
   String get allowanceConditionNone => '無條件，直接發放';
-
-  @override
-  String get allowanceConditionEnabled => '滿足條件後發放';
 
   @override
   String get allowanceConditionMonthlyEnabled => '出勤滿一定天數才發放';
@@ -8978,9 +7112,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get allowanceConditionThreshold => '當天至少';
-
-  @override
-  String get allowanceConditionDailyThreshold => '每天達標';
 
   @override
   String get allowanceConditionMinDays => '出勤滿';
@@ -9089,25 +7220,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get overtimeTypeShort => '加班';
 
   @override
-  String get attendanceTitle => '打卡設定';
-
-  @override
-  String get attendanceAutoCalc => '下班打卡自動計算工時';
-
-  @override
-  String get attendanceRest4to8 => '4～8 小時休息時間';
-
-  @override
-  String get attendanceRestOver8 => '超過 8 小時休息時間';
-
-  @override
   String get attendanceRestNoDeduct => '不扣除休息時間';
-
-  @override
-  String get attendanceRestDeduct30 => '扣除 30 分鐘';
-
-  @override
-  String get attendanceRestDeduct1h => '扣除 1 小時';
 
   @override
   String get breakDeductionTitle => '休息規則';
@@ -9150,16 +7263,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get workScheduleReminderHint => '到點提醒你打卡。與「班別打卡提醒」互不干擾，可同時開啟。';
 
   @override
-  String get workScheduleNotSet => '未設定';
-
-  @override
   String get workScheduleOvertimeSection => '加班計算';
-
-  @override
-  String get workScheduleSummaryReminderOn => '提醒已開啟';
-
-  @override
-  String get workScheduleSummaryReminderOff => '提醒未開啟';
 
   @override
   String get workScheduleOvertimeByEndTime => '根據下班時間自動計算加班';
@@ -9169,186 +7273,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '開啟後，實際下班晚於上方設定的下班時間，超出部分將自動計為加班。';
 
   @override
-  String get attendanceWorkScheduleEntry => '固定上下班時間與提醒';
-
-  @override
-  String get workScheduleNormalEndTime => '正常下班時間';
-
-  @override
-  String get workScheduleNormalEndTimeHint => '加班起算點，例如 17:00';
-
-  @override
-  String get workScheduleClockInOptional => '選填，可用於記工時預填';
-
-  @override
-  String get workScheduleDailyTimesHint => '每日實際上下班時間請在記工彈窗或打卡中填寫，不在此頁設定。';
-
-  @override
-  String get workScheduleSummaryOff => '按總工時計算';
-
-  @override
-  String workScheduleSummaryOn(String time) {
-    return '下班後計加班（$time）';
-  }
-
-  @override
   String get attendanceClockInReminder => '上班打卡提醒';
 
   @override
   String get attendanceClockOutReminder => '下班打卡提醒';
-
-  @override
-  String get attendanceFixedReminderSection => '固定上下班打卡提醒';
-
-  @override
-  String get attendanceFixedReminderHint =>
-      '適合每天上下班時間固定的情況。與「班別打卡提醒」相互獨立，可同時開啟。';
-
-  @override
-  String get attendanceShiftReminderSection => '班別打卡提醒';
-
-  @override
-  String get attendanceShiftReminderHint => '適合輪班。可為每個班別單獨設定星期與時間。';
-
-  @override
-  String get attendanceHoursCalcSection => '工時計算';
-
-  @override
-  String get attendanceShortcutSection => '桌面捷徑打卡';
-
-  @override
-  String get attendanceShortcutHint =>
-      '加入後可從桌面一鍵打卡：未上班時點「上班打卡」，已上班時點「下班打卡」。名稱會隨狀態自動更新。';
-
-  @override
-  String get attendanceShortcutIosHint =>
-      'iPhone 支援兩種方式：長按 App 圖示打卡；或在「捷徑」中找到本 App 的「上下班打卡」，加入主畫面後點擊打卡。';
-
-  @override
-  String get attendanceShortcutIosSectionHint => 'iPhone 提供兩種用法，可任選或同時使用。';
-
-  @override
-  String get attendanceShortcutIosSectionHintLongPressOnly =>
-      '目前系統僅支援長按 App 圖示快捷打卡。';
-
-  @override
-  String get attendanceShortcutIosLongPressTitle => '長按 App 圖示';
-
-  @override
-  String get attendanceShortcutIosMethod1Title => '方式一：長按 App 圖示';
-
-  @override
-  String attendanceShortcutIosMethod1Body(String appName) {
-    return '啟用後，長按主畫面上的$appName，點「上班打卡」或「下班打卡」。';
-  }
-
-  @override
-  String get attendanceShortcutIosMethod2Title => '方式二：「捷徑」→ 加入主畫面';
-
-  @override
-  String attendanceShortcutIosMethod2Body(String appName) {
-    return '「捷徑」App 中會自動出現$appName的「上下班打卡」。長按它 →「加入主畫面」，之後點一下上班、再點一下下班。';
-  }
-
-  @override
-  String get attendanceShortcutIosEnableQuickAction => '啟用長按打卡';
-
-  @override
-  String get attendanceShortcutIosCreateHome => '開啟「捷徑」加入';
-
-  @override
-  String get attendanceShortcutIosGuideTitle => '加入主畫面（點擊打卡）';
-
-  @override
-  String get attendanceShortcutIosGuideSteps =>
-      '1. 開啟「捷徑」，在本 App 下找到「上下班打卡」（應顯示打卡專用圖示）\n2. 長按 →「加入主畫面」\n3. 確認名稱為「上下班打卡」後加入\n\n若加入主畫面時仍是 App 圖示：點下方儲存打卡圖示到相簿，加入時再點圖示換成剛存的圖。';
-
-  @override
-  String get attendanceShortcutIosCopyLink => '複製打卡連結';
-
-  @override
-  String get attendanceShortcutIosOpenShortcuts => '開啟「捷徑」';
-
-  @override
-  String get attendanceShortcutIosOpenShortcutsFailed => '無法開啟「捷徑」，請手動開啟';
-
-  @override
-  String get attendanceShortcutIosShareIcon => '儲存打卡圖示';
-
-  @override
-  String get attendanceShortcutIosIconShared => '請在分享選單中選擇儲存到相簿';
-
-  @override
-  String get attendanceShortcutIosIconShareFailed => '儲存打卡圖示失敗';
-
-  @override
-  String get attendanceShortcutIosLinkCopied => '打卡連結已複製';
-
-  @override
-  String get attendanceShortcutIosQuickActionEnabled =>
-      '已啟用長按打卡，請長按主畫面 App 圖示使用';
-
-  @override
-  String get attendanceShortcutIosQuickActionOn => '長按打卡：已啟用';
-
-  @override
-  String get attendanceShortcutIosQuickActionOff => '長按打卡：未啟用';
-
-  @override
-  String get attendanceShortcutCreate => '加入桌面捷徑';
-
-  @override
-  String get attendanceShortcutUpdateLabel => '重新整理捷徑名稱';
-
-  @override
-  String get attendanceShortcutPinned => '捷徑已加入';
-
-  @override
-  String get attendanceShortcutNotPinned => '尚未加入捷徑';
-
-  @override
-  String get attendanceShortcutNotSupported => '目前裝置不支援';
-
-  @override
-  String get attendanceShortcutPinRequested => '請在系統彈窗中確認加入';
-
-  @override
-  String get attendanceShortcutPinFailed => '加入捷徑失敗';
-
-  @override
-  String get attendanceShortcutCreated => '捷徑已加入';
-
-  @override
-  String attendanceShortcutCurrentAction(String action) {
-    return '目前顯示：$action';
-  }
-
-  @override
-  String get attendanceShortcutLabelUpdated => '捷徑名稱已更新';
-
-  @override
-  String get shortcutLabelClockToggle => '上下班打卡';
-
-  @override
-  String get shortcutLabelClockIn => '上班打卡';
-
-  @override
-  String get shortcutLabelClockOut => '下班打卡';
-
-  @override
-  String get shortcutLongLabelClockIn => '點一下即可上班打卡';
-
-  @override
-  String get shortcutLongLabelClockOut => '點一下即可下班打卡';
-
-  @override
-  String get shortcutLabelDoneToday => '今日已打卡';
-
-  @override
-  String get shortcutLongLabelDoneToday => '今日上下班已打卡';
-
-  @override
-  String get msgShortcutAlreadyDoneToday => '今日上下班均已打卡';
 
   @override
   String get shiftReminderSettingsTitle => '班別打卡提醒設定';
@@ -9380,9 +7308,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get attendanceWorkHoursReminder => '工時紀錄提醒';
-
-  @override
-  String get settingsAttendanceClockReminder => '上下班打卡提醒';
 
   @override
   String get attendanceWorkHoursReminderTime => '提醒時間';
@@ -9449,12 +7374,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get msgInputValidLeaveDuration => '請輸入正確的請假時數';
-
-  @override
-  String get msgInputValidOvertimeWage => '請輸入正確的加班費金額';
-
-  @override
-  String get msgInputWorkDuration => '請輸入工作時數';
 
   @override
   String get labelLeaveType => '假別名稱';
@@ -9541,16 +7460,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get hintInputAmount => '請輸入金額';
-
-  @override
-  String msgAutoCalcFailed(Object error) {
-    return '自動計算失敗：$error';
-  }
-
-  @override
-  String msgComprehensiveHours(Object hours) {
-    return '總計 $hours';
-  }
 
   @override
   String get suffixHours => '小時';
@@ -9743,9 +7652,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get labelMonthlyStandardHours => '月度規定工時';
 
   @override
-  String get hintMonthlyStandardHours => '當月累積工時超過此值後，超出部分按加班計算';
-
-  @override
   String hintMonthlyStandardHoursAuto(int workDays) {
     return '預設：$workDays 個工作日 × 8 小時（已排除週末與法定假日）';
   }
@@ -9753,57 +7659,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get hintMonthlyStandardHoursGrid =>
       '點擊月份可設定該月總規定工時。未單獨設定的月份將按工作日（排除週末與法定假日）× 8 小時自動計算。';
-
-  @override
-  String get onboardingSelectTitle => '請選擇您的計薪方式';
-
-  @override
-  String get onboardingSkipSetup => '稍後再設定';
-
-  @override
-  String get onboardingOptionTitle0 => '月薪制（固定工時）';
-
-  @override
-  String get onboardingOptionDesc0 => '每天固定上班 8 小時，週休二日';
-
-  @override
-  String get onboardingOptionTitle1 => '月薪制（排班 / 變形工時）';
-
-  @override
-  String get onboardingOptionDesc1 => '班表不固定，單日正常工時可能超過 8 小時';
-
-  @override
-  String get onboardingOptionTitle2 => '時薪或日薪';
-
-  @override
-  String get onboardingOptionDesc2 => '按小時或按天計薪，想算薪水總額';
-
-  @override
-  String get onboardingOptionTitle3 => '彈性工時';
-
-  @override
-  String get onboardingOptionDesc3 => '不計算每日加班，以每月總工時計算加班';
-
-  @override
-  String get onboarding2Title => '您最想記錄什麼？';
-
-  @override
-  String get onboarding2OptionTitle0 => '我只想記「加班時數」';
-
-  @override
-  String get onboarding2OptionDesc0 => '適合不需精確打卡，只想快速算出加班費的您';
-
-  @override
-  String get onboarding2OptionTitle1 => '我想記「上下班時間」';
-
-  @override
-  String get onboarding2OptionDesc1 => '自動計算工時與加班，適合需要與打卡鐘對帳的您';
-
-  @override
-  String get onboarding2OptionTitle2 => '我想記「每日總工時」';
-
-  @override
-  String get onboarding2OptionDesc2 => '直接填寫工時長度，適合排班制或追求效率的您';
 
   @override
   String get labelFormulaShort => '公式：';
@@ -9940,9 +7795,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get labelMonthlyQuotaExcess => '超出規定';
-
-  @override
-  String get hintThresholdQuotaExcess => '實際工時減去月規定工時後的超出部分。';
 
   @override
   String get labelThresholdPremiumBreakdown => '加給明細';
@@ -10246,9 +8098,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scheduleHolidaySkipNote => '國定假日，這天不排，後面的班順延';
 
   @override
-  String get scheduleEditDay => '修改這一天';
-
-  @override
   String get scheduleFollowRule => '按排班規則';
 
   @override
@@ -10256,12 +8105,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scheduleClearDay => '取消這天';
-
-  @override
-  String get scheduleThisDayEmpty => '這天沒有排班';
-
-  @override
-  String get scheduleThisDayRest => '休息';
 
   @override
   String get scheduleSave => '儲存';

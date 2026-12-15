@@ -14,7 +14,6 @@ import '../widgets/add_work_dialog_overtime.dart';
 import '../widgets/add_work_dialog_total.dart';
 import '../widgets/add_work_dialog_monthly_threshold.dart';
 import '../widgets/work_system_page.dart';
-import '../widgets/switch_work_system_dialog.dart' as switch_dialog;
 
 /// 地区模块抽象基类。
 /// 每个地区（TW、HK、JP 等）实现此类，提供该地区特有的业务规则。
@@ -309,9 +308,6 @@ abstract class RegionModule {
           (jobs: jobs, changed: false);
 
   Widget buildWorkSystemPage() => const WorkSystemPage();
-
-  Future<void> showSwitchWorkSystemDialog(BuildContext context) =>
-      switch_dialog.showSwitchWorkSystemDialog(context);
 
   Widget buildAddWorkDialog({
     required int workSystemType,
