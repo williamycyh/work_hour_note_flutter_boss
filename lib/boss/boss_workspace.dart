@@ -18,6 +18,7 @@ import '../utils/leave_type_catalog.dart';
 import '../utils/work_records_cache.dart';
 import '../utils/work_system_constants.dart';
 import 'boss_employee.dart';
+import 'boss_employee_store.dart';
 
 /// 老板版：员工列表 + 按员工隔离的数据空间。
 ///
@@ -103,23 +104,32 @@ class BossWorkspace extends ChangeNotifier {
 
   Future<void> ensureLoaded() async {
     if (_loaded) return;
+    // 旧版名单：SharedPreferences 里的 JSON，只在 employees 表尚未迁移时使用。
+    final legacy = <BossEmployee>[];
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_keyEmployees);
     if (raw != null && raw.isNotEmpty) {
       try {
         final list = jsonDecode(raw) as List;
-        _employees = list
-            .map((e) => BossEmployee.fromJson(Map<String, dynamic>.from(e as Map)))
-            .toList();
+        legacy.addAll(list
+            .map((e) => BossEmployee.fromJson(Map<String, dynamic>.from(e as Map))));
       } catch (e) {
         debugPrint('BossWorkspace: failed to parse employees: $e');
-        _employees = [];
       }
+    }
+    try {
+      _employees = await BossEmployeeStore.load(legacy: legacy);
+    } catch (e) {
+      // 数据库暂时打不开时退回旧的 prefs 名单，不让名单看起来被清空。
+      debugPrint('BossWorkspace: failed to load employees table: $e');
+      _employees = legacy;
     }
     _loaded = true;
   }
 
   Future<void> _saveEmployees() async {
+    await BossEmployeeStore.saveAll(_employees);
+    // 同步一份到旧的 prefs 键，回退到旧版本时名单仍在。
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _keyEmployees,

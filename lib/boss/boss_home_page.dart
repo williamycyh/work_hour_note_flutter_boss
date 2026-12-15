@@ -7,13 +7,14 @@ import '../utils/number_format_helper.dart';
 import 'boss_attendance.dart';
 import 'boss_employee_detail_page.dart';
 import 'boss_employee_edit_sheet.dart';
-import 'boss_kiosk_page.dart';
-import 'boss_record_page.dart';
+import 'boss_clock_in_page.dart';
+import 'boss_record_actions.dart';
 import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
 
-/// 老板版首页：今日出勤、待处理异常、本月工时与预估应付、今日员工状态。
+/// 老板版首页：今日出勤（默认列出所有员工，可记录工时 / 进入考勤打卡）、
+/// 本月工时与预估应付、待处理异常。
 class BossHomePage extends StatefulWidget {
   const BossHomePage({super.key, this.refreshTick, this.onOpenEmployees, this.onOpenStats});
 
@@ -64,85 +65,29 @@ class _BossHomePageState extends State<BossHomePage> {
     await _reload();
   }
 
-  Future<void> _openPage(Widget page) async {
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+  /// 方式一：记录工时弹窗（填上下班时间），保存时按原有逻辑自动计算加班费。
+  Future<void> _recordHours(BossEmployeeOverview o) async {
+    final recs = o.todayRecords;
+    final open = recs.where(BossEmployeeOverview.isOpenPunch).toList();
+    if (recs.length == 1 && open.length == 1) {
+      // 已上班打卡、还没下班：补上下班时间。
+      await BossRecordActions.openRecordDialog(
+          context, o.employee.id, record: open.first);
+    } else {
+      await BossRecordActions.openRecordDialog(
+          context, o.employee.id, date: o.today);
+    }
     await _reload();
   }
 
-  Widget _recordActions(BossStrings s) => Row(
-        children: [
-          Expanded(
-            child: _actionButton(
-              icon: Icons.edit_calendar_outlined,
-              title: s.recordHoursTitle,
-              subtitle: s.recordHoursSubtitle,
-              filled: true,
-              onTap: () => _openPage(const BossRecordPage()),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _actionButton(
-              icon: Icons.touch_app_outlined,
-              title: s.kioskTitle,
-              subtitle: s.kioskSubtitle,
-              filled: false,
-              onTap: () => _openPage(const BossKioskPage()),
-            ),
-          ),
-        ],
-      );
+  /// 方式二：独立的考勤打卡页面（类似个人版打卡页）。
+  Future<void> _openClockIn() async {
+    await _openPage(const BossClockInPage());
+  }
 
-  Widget _actionButton({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required bool filled,
-    required VoidCallback onTap,
-  }) {
-    final fg = filled ? Colors.white : AppColors.primary;
-    return Material(
-      color: filled ? AppColors.primary : Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: filled ? null : Border.all(color: AppColors.primary),
-          ),
-          child: Row(
-            children: [
-              Icon(icon, color: fg, size: 26),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: fg,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 2),
-                    Text(subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: filled ? Colors.white70 : AppColors.textSecondary,
-                            fontSize: 11)),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+  Future<void> _openPage(Widget page) async {
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    await _reload();
   }
 
   Future<void> _addEmployee() async {
@@ -218,6 +163,13 @@ class _BossHomePageState extends State<BossHomePage> {
                     now.year.toString() + '/' + bossMonthDay(now),
                     style: AppText.bodySecondary,
                   ),
+                  IconButton(
+                    tooltip: s.addEmployee,
+                    onPressed: _addEmployee,
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.add_circle_outline,
+                        color: AppColors.primary, size: 28),
+                  ),
                 ],
               ),
             ),
@@ -250,24 +202,30 @@ class _BossHomePageState extends State<BossHomePage> {
             style: AppText.pageTitle.copyWith(fontSize: 18)),
         const SizedBox(height: 8),
         Text(s.emptyHint, textAlign: TextAlign.center, style: AppText.bodySecondary),
-        const SizedBox(height: 20),
-        _addButton(s),
-      ];
-
-  Widget _addButton(BossStrings s) => SizedBox(
-        height: 50,
-        child: ElevatedButton.icon(
-          onPressed: _addEmployee,
-          icon: const Icon(Icons.person_add_alt_1),
-          label: Text(s.addEmployee,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        const SizedBox(height: 16),
+        Center(
+          child: Material(
+            color: AppColors.primary,
+            shape: const CircleBorder(),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: _addEmployee,
+              child: Tooltip(
+                message: s.addEmployee,
+                child: const SizedBox(
+                  width: 56,
+                  height: 56,
+                  child: Icon(Icons.add, size: 32, color: Colors.white),
+                ),
+              ),
+            ),
           ),
         ),
-      );
+        const SizedBox(height: 6),
+        Text(s.addEmployee,
+            textAlign: TextAlign.center,
+            style: AppText.bodySecondary.copyWith(fontSize: 12)),
+      ];
 
   List<Widget> _dashboard(BossStrings s) {
     final counts = <BossTodayStatus, int>{};
@@ -290,8 +248,6 @@ class _BossHomePageState extends State<BossHomePage> {
     final fmtA = NumberFormatHelper.formatAmount;
 
     return [
-      _recordActions(s),
-      const SizedBox(height: 12),
       // 今日出勤
       BossCard(
         child: Column(
@@ -306,6 +262,20 @@ class _BossHomePageState extends State<BossHomePage> {
                 ),
                 Text(s.employeeCount(_overviews.length),
                     style: AppText.bodySecondary.copyWith(fontSize: 12)),
+                const SizedBox(width: 8),
+                // 考勤打卡入口：进入独立打卡页
+                TextButton.icon(
+                  onPressed: () => _openClockIn(),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.primary,
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  icon: const Icon(Icons.touch_app_outlined, size: 18),
+                  label: Text(s.clockInEntry,
+                      style: const TextStyle(
+                          fontSize: 13, fontWeight: FontWeight.w600)),
+                ),
               ],
             ),
             const SizedBox(height: 14),
@@ -324,6 +294,10 @@ class _BossHomePageState extends State<BossHomePage> {
                     Colors.grey),
               ],
             ),
+            // 默认显示所有员工
+            const SizedBox(height: 8),
+            const Divider(height: 17),
+            for (final o in _overviews) _todayRow(o, s),
           ],
         ),
       ),
@@ -438,24 +412,6 @@ class _BossHomePageState extends State<BossHomePage> {
         ),
       ),
 
-      // 今日员工状态
-      BossSectionTitle(
-        s.todayStaff,
-        trailing: TextButton(
-          onPressed: widget.onOpenEmployees,
-          child: Text(s.viewAll),
-        ),
-      ),
-      BossCard(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(
-          children: [
-            for (final o in _overviews) _todayRow(o, s),
-          ],
-        ),
-      ),
-      const SizedBox(height: 16),
-      _addButton(s),
     ];
   }
 
@@ -483,6 +439,24 @@ class _BossHomePageState extends State<BossHomePage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           BossTodayChip(status: o.todayStatus),
+          if (o.todayRecords.isEmpty)
+            // 没有出勤：按钮弹出记录工时弹窗
+            IconButton(
+              tooltip: s.recordHoursTitle,
+              onPressed: () => _recordHours(o),
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.edit_calendar_outlined,
+                  color: AppColors.primary),
+            )
+          else if (o.todayRecords.any(BossEmployeeOverview.isOpenPunch))
+            // 已上班打卡未下班：按钮补下班时间
+            IconButton(
+              tooltip: s.punchOut,
+              onPressed: () => _recordHours(o),
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.edit_calendar_outlined,
+                  color: Color(0xFFE67E22)),
+            ),
           const Icon(Icons.chevron_right, color: Colors.grey),
         ],
       ),

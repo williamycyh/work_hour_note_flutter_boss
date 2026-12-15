@@ -52,6 +52,20 @@ class DatabaseHelper {
     return _database!;
   }
 
+  static Database? _storeDatabase;
+
+  /// 老板版：门店数据库 boss_store.db。当前就在门店层级时直接用当前连接；
+  /// 在某员工空间里时，另开一个门店数据库连接（用同样的版本号和建表逻辑，
+  /// 避免先打开时建出缺表的空库）。
+  Future<Database> get storeDatabase async {
+    if (_databaseFileName == storeDatabaseFileName) return database;
+    final cached = _storeDatabase;
+    if (cached != null && cached.isOpen) return cached;
+    final db = await _initDB(storeDatabaseFileName);
+    _storeDatabase = db;
+    return db;
+  }
+
   Future<Database> _initDB(String filePath) async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);

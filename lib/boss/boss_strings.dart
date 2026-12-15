@@ -191,5 +191,11 @@ class BossStrings {
   String get workingSince => _t('上班中', '勤務中', 'Working since');
   String get notClockedIn => _t('未上班', '未出勤', 'Not clocked in');
   String get recordHoursSubtitle => _t('選員工，填上下班時間', '従業員を選び時刻を入力', 'Pick staff, enter times');
+  String get clockInEntry => _t('考勤打卡', '勤怠打刻', 'Clock in/out');
+  String get clockPickEmployee => _t('選擇打卡員工', '打刻する従業員を選択', 'Choose employee');
+  String get clockChangeEmployee => _t('更換員工', '従業員を変更', 'Change');
+  String get clockDoneToday => _t('今日已完成打卡', '本日の打刻は完了', 'Done for today');
+  String get clockNeedInFirst => _t('請先上班打卡', '先に出勤を打刻してください', 'Clock in first');
+  String get clockHint => _t('打卡會記錄這名員工的上下班時間，下班後自動計算工時與加班費。', '打刻でこの従業員の出退勤を記録し、退勤後に労働時間と残業代を自動計算します。', 'Clock-ins record this employee\'s times; hours and overtime pay are calculated after clocking out.');
   String get kioskSubtitle => _t('員工自己打上下班', '従業員が出退勤を打刻', 'Staff clock in/out');
 }
