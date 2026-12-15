@@ -119,4 +119,59 @@ class BossStrings {
         'Est. pay = monthly salary + overtime pay − leave deductions (full-record mode). See each employee\'s statistics for allowances and other items.',
       );
   String get noEmployeesForSummary => _t('新增員工後，這裡會顯示門店匯總。', '従業員を追加すると集計が表示されます。', 'Add employees to see the store summary.');
+
+  // ─── 老板版 v2：首页 / 员工 / 员工档案 / 统计 ───────────────
+  String get tabHome => _t('首頁', 'ホーム', 'Home');
+  String get tabStats => _t('統計', '統計', 'Stats');
+  String get employeesTitle => _t('員工管理', '従業員管理', 'Employees');
+  String employeeCount(int n) => _t('在職 $n 人', '在職 $n 名', '$n active');
+
+  String get todayAttendance => _t('今日出勤', '本日の出勤', "Today's attendance");
+  String get statusRecorded => _t('已記錄', '記録あり', 'Recorded');
+  String get statusLeave => _t('請假', '休暇', 'On leave');
+  String get statusMissing => _t('未記錄', '未記録', 'No record');
+  String get statusRest => _t('排休', '休み', 'Day off');
+  String get statusNoRecord => _t('無記錄', '記録なし', 'No record');
+  String get statusOther => _t('排休／無記錄', '休み／記録なし', 'Off / none');
+  String get todayStaff => _t('今日員工狀態', '本日の従業員状況', 'Staff today');
+  String get viewAll => _t('全部員工', 'すべて', 'All staff');
+
+  String get pendingTitle => _t('待處理', '要対応', 'Needs attention');
+  String pendingCount(int n) => _t('$n 項', '$n 件', '$n');
+  String get pendingNone => _t('目前沒有待處理的出勤異常。', '対応が必要な勤怠はありません。', 'No attendance issues right now.');
+  String get issueMissingRecord => _t('排班上班但沒有紀錄', 'シフト勤務日に記録なし', 'Scheduled but no record');
+  String get issueIncomplete => _t('上下班時間不完整', '出退勤時刻が不完全', 'Clock times incomplete');
+  String get pendingHint => _t(
+        '缺紀錄只統計有設定排班的員工。點一項可進入該員工檔案補登。',
+        '記録なしはシフト設定済みの従業員のみ対象です。タップすると従業員ページで補記できます。',
+        'Missing records are only checked for staff with a schedule. Tap an item to open the employee and add the record.',
+      );
+
+  String get monthOverview => _t('本月門店', '今月の店舗', 'This month');
+  String get viewStats => _t('查看統計', '統計を見る', 'View stats');
+
+  String get profileTitle => _t('員工檔案', '従業員ページ', 'Employee profile');
+  String get sectionInfo => _t('資料與薪資規則', '情報と給与ルール', 'Info & pay rules');
+  String get sectionAttendance => _t('出勤紀錄', '勤怠記録', 'Attendance');
+  String get sectionSchedule => _t('班表', 'シフト', 'Schedule');
+  String get payRules => _t('薪資與加班規則', '給与・残業ルール', 'Salary & overtime rules');
+  String get allowanceStats => _t('津貼與詳細統計', '手当と詳細統計', 'Allowances & detailed stats');
+  String get editSchedule => _t('編輯班表', 'シフトを編集', 'Edit schedule');
+  String get addMissingRecord => _t('補登紀錄', '記録を補記', 'Add record');
+  String get leaveDeduction => _t('請假扣款', '休暇控除', 'Leave deduction');
+  String get workDays => _t('出勤天數', '出勤日数', 'Days worked');
+  String daysValue(int n) => _t('$n 天', '$n 日', '$n d');
+  String get noRecordsThisMonth => _t('這個月還沒有出勤紀錄。', 'この月の勤怠記録はありません。', 'No attendance records this month.');
+  String get tapToEdit => _t('點一筆紀錄可修改', '記録をタップして編集', 'Tap a record to edit');
+  String get noSchedule => _t('尚未設定排班', 'シフト未設定', 'No schedule set');
+  String scheduledDays(int work, int rest) =>
+      _t('本月排班上班 $work 天 · 排休 $rest 天', '今月の勤務 $work 日 · 休み $rest 日', '$work work days · $rest days off this month');
+  String get scheduledWork => _t('排班上班', '勤務予定', 'Scheduled');
+  String get scheduledRest => _t('排休', '休み予定', 'Day off');
+  String get recordedMark => _t('有紀錄', '記録あり', 'Recorded');
+  String get missingMark => _t('缺紀錄', '記録なし', 'Missing');
+  String get exportEmployee => _t('匯出此員工報表', 'この従業員のレポート出力', 'Export this employee');
+  String get exportSummary => _t('匯出', '出力', 'Export');
+  String get basicInfo => _t('基本資料', '基本情報', 'Basic info');
+  String get leaveHours => _t('請假', '休暇', 'Leave');
 }

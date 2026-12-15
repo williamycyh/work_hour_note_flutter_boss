@@ -1,8 +1,15 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:csv/csv.dart';
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../utils/app_colors.dart';
 import '../utils/app_text.dart';
 import '../utils/number_format_helper.dart';
+import 'boss_attendance.dart';
 import 'boss_employee_detail_page.dart';
 import 'boss_strings.dart';
 import 'boss_workspace.dart';
@@ -57,8 +64,39 @@ class _BossSummaryPageState extends State<BossSummaryPage> {
     _reload();
   }
 
-  double _estimate(BossEmployeePeriodStats st) =>
-      (st.monthlySalary ?? 0) + st.overtimePay - st.leaveDeduction;
+  double _estimate(BossEmployeePeriodStats st) => bossEstimatedPay(st);
+
+  /// 匯出門店月統計 CSV（員工、工時、加班、加班費、預估應付）。
+  Future<void> _export() async {
+    final s = BossStrings.of(context);
+    final fmtH = NumberFormatHelper.formatDisplayHours;
+    final rows = <List<dynamic>>[
+      [
+        _month.year.toString() + '/' + _month.month.toString().padLeft(2, '0'),
+      ],
+      [s.employee, s.hours, s.overtime, s.overtimePay, s.estimatedPay],
+    ];
+    for (final e in _workspace.activeEmployees) {
+      final st = _stats[e.id];
+      if (st == null) continue;
+      rows.add([
+        e.name,
+        fmtH(st.workHours),
+        fmtH(st.overtimeHours),
+        st.overtimePay.toStringAsFixed(2),
+        _estimate(st).toStringAsFixed(2),
+      ]);
+    }
+    final csv = const ListToCsvConverter().convert(rows);
+    final dir = await getTemporaryDirectory();
+    final name = 'store_summary_' +
+        _month.year.toString() +
+        _month.month.toString().padLeft(2, '0') +
+        '.csv';
+    final file = File(dir.path + '/' + name);
+    await file.writeAsBytes([0xEF, 0xBB, 0xBF, ...utf8.encode(csv)], flush: true);
+    await Share.shareXFiles([XFile(file.path)]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -85,9 +123,19 @@ class _BossSummaryPageState extends State<BossSummaryPage> {
             margin: const EdgeInsets.only(top: 30),
             padding: const EdgeInsets.symmetric(horizontal: 20),
             color: Colors.white,
-            alignment: Alignment.centerLeft,
-            child: Text(s.summaryTitle,
-                style: AppText.pageTitle.copyWith(fontSize: 20)),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(s.summaryTitle,
+                      style: AppText.pageTitle.copyWith(fontSize: 20)),
+                ),
+                IconButton(
+                  tooltip: s.exportSummary,
+                  onPressed: _workspace.activeEmployees.isEmpty ? null : _export,
+                  icon: const Icon(Icons.ios_share, color: AppColors.primary),
+                ),
+              ],
+            ),
           ),
           const Divider(height: 1, thickness: 1, color: AppColors.dividerNav),
           Row(

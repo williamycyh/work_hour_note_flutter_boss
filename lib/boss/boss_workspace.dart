@@ -10,6 +10,8 @@ import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 
 import '../db/database_helper.dart';
+import '../models/work_record.dart';
+import '../utils/schedule_store.dart';
 import '../db/pref_helper.dart';
 import '../utils/break_deduction_config.dart';
 import '../utils/leave_type_catalog.dart';
@@ -429,6 +431,70 @@ class BossWorkspace extends ChangeNotifier {
       monthlySalary: monthly,
       hourlySalary: hourly,
     );
+  }
+
+  /// 老板版：读取某员工在 [start, end]（含）内的全记录模式工时纪录，不切换当前空间。
+  Future<List<WorkRecord>> recordsFor(
+    BossEmployee employee,
+    DateTime start,
+    DateTime end,
+  ) async {
+    return _synchronized(() async {
+      final path = p.join(
+        await getDatabasesPath(),
+        databaseFileFor(employee.id),
+      );
+      if (!await databaseExists(path)) return <WorkRecord>[];
+      final db = await openDatabase(path, readOnly: true);
+      try {
+        final rows = await db.query(
+          'work_records',
+          where: 'is_deleted = 0 AND system_type = ? AND date >= ? AND date <= ?',
+          whereArgs: [
+            WorkSystemConstants.fullTimeRecord,
+            _dateKey(start),
+            _dateKey(end),
+          ],
+          orderBy: 'date ASC, start_time ASC',
+        );
+        return rows
+            .map((r) => WorkRecord.fromMap(Map<String, dynamic>.from(r)))
+            .toList();
+      } finally {
+        await db.close();
+      }
+    });
+  }
+
+  /// 老板版：读取某员工的排班表（不切换当前空间）。没有排班时返回空排班。
+  Future<ScheduleRoster> scheduleFor(BossEmployee employee) async {
+    return _synchronized(() async {
+      final prefs = await SharedPreferences.getInstance();
+      final active = prefs.getString(_keyActiveEmployee);
+      String? raw;
+      if (active == employee.id) {
+        await prefs.reload();
+        raw = prefs.getString('schedule_roster_v1');
+      } else {
+        final file = await _snapshotFile(employee.id);
+        if (await file.exists()) {
+          try {
+            final data =
+                jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+            final item = data['schedule_roster_v1'];
+            if (item is Map && item['v'] is String) raw = item['v'] as String;
+          } catch (_) {}
+        }
+      }
+      if (raw == null || raw.isEmpty) return ScheduleRoster.empty;
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) {
+          return ScheduleRoster.fromJson(decoded);
+        }
+      } catch (_) {}
+      return ScheduleRoster.empty;
+    });
   }
 
   /// 保存当前激活员工的设置快照（例如 App 进入后台时）。

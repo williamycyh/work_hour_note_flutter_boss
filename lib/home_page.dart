@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_note_app/l10n/app_localizations.dart';
 import 'mine_widget.dart';
 import 'boss/boss_employees_page.dart';
+import 'boss/boss_home_page.dart';
 import 'boss/boss_summary_page.dart';
 import 'boss/boss_strings.dart';
 import 'boss/boss_workspace.dart';
@@ -24,23 +25,37 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// 点击「首页」tab 时 +1，WorkWidget 监听后刷新数据
   final ValueNotifier<int> _homeRefreshTick = ValueNotifier<int>(0);
 
-  /// 切到打卡 tab 时 +1，ClockInPage 监听后才请求定位权限
-  final ValueNotifier<int> _clockInActiveTick = ValueNotifier<int>(0);
 
   /// 切到「我的」tab 时 +1，MineWidget 监听后刷新云端备份说明计数
   final ValueNotifier<int> _mineTabActiveTick = ValueNotifier<int>(0);
 
+  final ValueNotifier<int> _employeesTabActiveTick = ValueNotifier<int>(0);
+  final ValueNotifier<int> _statsTabActiveTick = ValueNotifier<int>(0);
+
+  void _selectTab(int index) {
+    if (index == 0) _homeRefreshTick.value++;
+    if (index == 1) _employeesTabActiveTick.value++;
+    if (index == 2) _statsTabActiveTick.value++;
+    if (index == _selectedIndex) return;
+    setState(() => _selectedIndex = index);
+  }
+
   late final List<Widget> _pages = [
-    // 老板版：首页是员工列表；中间 tab 是门店汇总（取代个人打卡页）。
-    BossEmployeesPage(refreshTick: _homeRefreshTick),
-    BossSummaryPage(refreshTick: _clockInActiveTick),
+    // 老板版：首页是门店看板；员工管理、统计各自一个 tab。
+    BossHomePage(
+      refreshTick: _homeRefreshTick,
+      onOpenEmployees: () => _selectTab(1),
+      onOpenStats: () => _selectTab(2),
+    ),
+    BossEmployeesPage(refreshTick: _employeesTabActiveTick),
+    BossSummaryPage(refreshTick: _statsTabActiveTick),
     MineWidget(tabActiveTick: _mineTabActiveTick),
   ];
 
   void _handleNotificationTabRequest() {
     final target = NotificationHelper.tabOpenRequest.value;
     if (target == null || target == _selectedIndex) return;
-    if (target == 2) {
+    if (target == 3) {
       _mineTabActiveTick.value++;
     }
     setState(() {
@@ -67,7 +82,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       // 老板版：进入后台时保存当前员工的设置快照
       BossWorkspace.instance.persistActive();
     }
-    if (state == AppLifecycleState.resumed && _selectedIndex != 2) {
+    if (state == AppLifecycleState.resumed && _selectedIndex != 3) {
       _homeRefreshTick.value++;
     }
   }
@@ -78,7 +93,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     NotificationHelper.tabOpenRequest
         .removeListener(_handleNotificationTabRequest);
     _homeRefreshTick.dispose();
-    _clockInActiveTick.dispose();
+    _employeesTabActiveTick.dispose();
+    _statsTabActiveTick.dispose();
     _mineTabActiveTick.dispose();
     super.dispose();
   }
@@ -117,22 +133,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           BottomNavigationBar(
             currentIndex: _selectedIndex,
             onTap: (index) {
-              // 切到首页或重复点首页：通知 WorkWidget 重新拉数据
-              if (index == 0) {
-                _homeRefreshTick.value++;
-              }
-              // 切到打卡页：触发定位（首次请求权限也在此时发生）
-              if (index == 1) {
-                _clockInActiveTick.value++;
-              }
-              // 切到我的页：刷新立即备份旁的状态文案
-              if (index == 2) {
+              if (index == 3) {
                 _mineTabActiveTick.value++;
               }
-              if (index == _selectedIndex) return;
-              setState(() {
-                _selectedIndex = index;
-              });
+              _selectTab(index);
             },
             type: BottomNavigationBarType.fixed,
             backgroundColor: AppColors.backgroundWhite,
@@ -152,12 +156,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               BottomNavigationBarItem(
                 icon: const Icon(Icons.home_outlined),
                 activeIcon: const Icon(Icons.home_rounded),
+                label: BossStrings.of(context).tabHome,
+              ),
+              BottomNavigationBarItem(
+                icon: const Icon(Icons.groups_outlined),
+                activeIcon: const Icon(Icons.groups_rounded),
                 label: BossStrings.of(context).tabEmployees,
               ),
               BottomNavigationBarItem(
                 icon: const Icon(Icons.bar_chart_outlined),
                 activeIcon: const Icon(Icons.bar_chart_rounded),
-                label: BossStrings.of(context).tabSummary,
+                label: BossStrings.of(context).tabStats,
               ),
               BottomNavigationBarItem(
                 icon: const Icon(Icons.person_outline),

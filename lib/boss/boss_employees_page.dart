@@ -4,13 +4,15 @@ import 'package:flutter/services.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_text.dart';
 import '../utils/number_format_helper.dart';
+import 'boss_attendance.dart';
 import 'boss_employee.dart';
 import 'boss_employee_detail_page.dart';
 import 'boss_employee_edit_sheet.dart';
 import 'boss_strings.dart';
+import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
 
-/// 老板版首页：员工列表。
+/// 老板版员工管理：每行显示今日状态与本月工时。
 class BossEmployeesPage extends StatefulWidget {
   const BossEmployeesPage({super.key, this.refreshTick});
 
@@ -22,8 +24,8 @@ class BossEmployeesPage extends StatefulWidget {
 
 class _BossEmployeesPageState extends State<BossEmployeesPage> {
   final _workspace = BossWorkspace.instance;
-  Map<String, BossEmployeePeriodStats> _stats = {};
-  String _storeName = '';
+  List<BossEmployeeOverview> _overviews = [];
+  List<BossEmployeeOverview> _archived = [];
   bool _loading = true;
   bool _showArchived = false;
 
@@ -43,71 +45,34 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
   }
 
   Future<void> _reload() async {
-    await _workspace.ensureLoaded();
-    await _workspace.deactivate();
-    final now = DateTime.now();
-    final start = DateTime(now.year, now.month, 1);
-    final end = DateTime(now.year, now.month + 1, 0);
-    final stats = <String, BossEmployeePeriodStats>{};
-    for (final e in _workspace.employees) {
-      stats[e.id] = await _workspace.statsFor(e, start, end);
-    }
-    final store = await _workspace.storeName();
+    final all = await loadBossOverviews(includeArchived: true);
     if (!mounted) return;
     setState(() {
-      _stats = stats;
-      _storeName = store;
+      _overviews = all.where((o) => !o.employee.archived).toList();
+      _archived = all.where((o) => o.employee.archived).toList();
       _loading = false;
     });
+  }
+
+  Future<void> _openEmployee(BossEmployee e) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => BossEmployeeDetailPage(employeeId: e.id),
+      ),
+    );
+    await _reload();
   }
 
   Future<void> _addEmployee() async {
     final created = await showBossEmployeeEditSheet(context);
     if (created != null && mounted) {
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => BossEmployeeDetailPage(employeeId: created.id),
-        ),
-      );
-      await _reload();
-    }
-  }
-
-  Future<void> _editStoreName() async {
-    final s = BossStrings.of(context);
-    final controller = TextEditingController(text: _storeName);
-    final result = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(s.editStoreName),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: InputDecoration(hintText: s.storeNameHint),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(s.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(ctx, controller.text),
-            child: Text(s.save),
-          ),
-        ],
-      ),
-    );
-    if (result != null) {
-      await _workspace.setStoreName(result);
+      await _openEmployee(created);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final s = BossStrings.of(context);
-    final active = _workspace.activeEmployees;
-    final archived = _workspace.employees.where((e) => e.archived).toList();
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.white,
@@ -118,41 +83,18 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
         backgroundColor: AppColors.backgroundCanvas,
         body: Column(
           children: [
-            Container(
-              height: 70,
-              margin: const EdgeInsets.only(top: 30),
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              color: Colors.white,
+            BossTopBar(
               child: Row(
                 children: [
                   Expanded(
-                    child: InkWell(
-                      onTap: _editStoreName,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              _storeName.isEmpty ? s.storeNameHint : _storeName,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.pageTitle.copyWith(fontSize: 20),
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          const Icon(Icons.edit_outlined,
-                              size: 18, color: AppColors.textSecondary),
-                        ],
-                      ),
-                    ),
+                    child: Text(s.employeesTitle,
+                        style: AppText.pageTitle.copyWith(fontSize: 20)),
                   ),
-                  Text(
-                    s.tabEmployees,
-                    style: AppText.bodySecondary,
-                  ),
+                  Text(s.employeeCount(_overviews.length),
+                      style: AppText.bodySecondary),
                 ],
               ),
             ),
-            const Divider(height: 1, thickness: 1, color: AppColors.dividerNav),
             Expanded(
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
@@ -161,7 +103,7 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
                       child: ListView(
                         padding: const EdgeInsets.all(16),
                         children: [
-                          if (active.isEmpty)
+                          if (_overviews.isEmpty)
                             Padding(
                               padding: const EdgeInsets.symmetric(
                                   vertical: 48, horizontal: 12),
@@ -176,15 +118,13 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
                                       style: AppText.pageTitle
                                           .copyWith(fontSize: 18)),
                                   const SizedBox(height: 8),
-                                  Text(
-                                    s.emptyHint,
-                                    textAlign: TextAlign.center,
-                                    style: AppText.bodySecondary,
-                                  ),
+                                  Text(s.emptyHint,
+                                      textAlign: TextAlign.center,
+                                      style: AppText.bodySecondary),
                                 ],
                               ),
                             ),
-                          for (final e in active) _employeeCard(e, s),
+                          for (final o in _overviews) _employeeCard(o, s),
                           const SizedBox(height: 8),
                           SizedBox(
                             height: 54,
@@ -205,15 +145,15 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
                               ),
                             ),
                           ),
-                          if (archived.isNotEmpty) ...[
+                          if (_archived.isNotEmpty) ...[
                             const SizedBox(height: 16),
                             TextButton(
                               onPressed: () => setState(
                                   () => _showArchived = !_showArchived),
-                              child: Text(s.archivedCount(archived.length)),
+                              child: Text(s.archivedCount(_archived.length)),
                             ),
                             if (_showArchived)
-                              for (final e in archived) _employeeCard(e, s),
+                              for (final o in _archived) _employeeCard(o, s),
                           ],
                         ],
                       ),
@@ -225,81 +165,95 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
     );
   }
 
-  Widget _employeeCard(BossEmployee e, BossStrings s) {
-    final st = _stats[e.id];
-    final salaryText = st == null || !st.salarySet
+  Widget _employeeCard(BossEmployeeOverview o, BossStrings s) {
+    final e = o.employee;
+    final st = o.monthStats;
+    final fmtH = NumberFormatHelper.formatDisplayHours;
+    final salaryText = !st.salarySet
         ? s.salaryNotSet
         : ((st.monthlySalary ?? 0) > 0
-            ? s.monthlySalary(
-                NumberFormatHelper.formatAmount(st.monthlySalary!))
+            ? s.monthlySalary(NumberFormatHelper.formatAmount(st.monthlySalary!))
             : s.hourlySalary(
                 NumberFormatHelper.formatAmount(st.hourlySalary ?? 0)));
-    return Card(
+    final issues = e.archived ? 0 : o.issuesInMonth().length;
+    return BossCard(
       margin: const EdgeInsets.only(bottom: 12),
-      elevation: 0,
-      color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: ListTile(
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        leading: CircleAvatar(
-          backgroundColor: AppColors.primary.withValues(alpha: 0.12),
-          child: Text(
-            e.name.isEmpty ? '?' : e.name.characters.first,
-            style: const TextStyle(
-                color: AppColors.primary, fontWeight: FontWeight.w700),
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => _openEmployee(e),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+          child: Row(
+            children: [
+              BossAvatar(e, radius: 22),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(e.name,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.listTitle),
+                        ),
+                        if (e.role.isNotEmpty) ...[
+                          const SizedBox(width: 6),
+                          Text(e.role,
+                              style:
+                                  AppText.bodySecondary.copyWith(fontSize: 12)),
+                        ],
+                        if (e.archived) ...[
+                          const SizedBox(width: 6),
+                          Text(s.archived,
+                              style: const TextStyle(
+                                  fontSize: 12, color: Colors.grey)),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      s.monthHours(fmtH(st.workHours)) +
+                          ' · ' +
+                          s.overtime +
+                          ' ' +
+                          fmtH(st.overtimeHours) +
+                          'h',
+                      style: AppText.bodySecondary.copyWith(fontSize: 12),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      salaryText,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: st.salarySet
+                            ? AppColors.textSecondary
+                            : const Color(0xFFE67E22),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (!e.archived) BossTodayChip(status: o.todayStatus),
+                  if (issues > 0) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      s.pendingTitle + ' ' + s.pendingCount(issues),
+                      style: const TextStyle(
+                          fontSize: 11, color: Color(0xFFE67E22)),
+                    ),
+                  ],
+                ],
+              ),
+              const Icon(Icons.chevron_right, color: Colors.grey),
+            ],
           ),
         ),
-        title: Row(
-          children: [
-            Flexible(
-              child: Text(
-                e.name,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.listTitle,
-              ),
-            ),
-            if (e.role.isNotEmpty) ...[
-              const SizedBox(width: 6),
-              Text(e.role, style: AppText.bodySecondary.copyWith(fontSize: 12)),
-            ],
-            if (e.archived) ...[
-              const SizedBox(width: 6),
-              Text(s.archived,
-                  style: const TextStyle(fontSize: 12, color: Colors.grey)),
-            ],
-          ],
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 4),
-            Text(
-              salaryText,
-              style: TextStyle(
-                fontSize: 13,
-                color: st != null && st.salarySet
-                    ? AppColors.textSecondary
-                    : const Color(0xFFE67E22),
-              ),
-            ),
-            if (st != null)
-              Text(
-                '${s.monthHours(NumberFormatHelper.formatDisplayHours(st.workHours))} · '
-                '${s.monthOvertime(NumberFormatHelper.formatDisplayHours(st.overtimeHours), NumberFormatHelper.formatAmount(st.overtimePay))}',
-                style: AppText.bodySecondary.copyWith(fontSize: 12),
-              ),
-          ],
-        ),
-        trailing: const Icon(Icons.chevron_right, color: Colors.grey),
-        onTap: () async {
-          await Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => BossEmployeeDetailPage(employeeId: e.id),
-            ),
-          );
-          await _reload();
-        },
       ),
     );
   }
