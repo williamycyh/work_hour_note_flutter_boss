@@ -12,7 +12,7 @@ import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
 
-/// 老板版员工管理：每行显示今日状态与本月工时。
+/// 老板版员工管理：每行显示名字、本月工时；未设薪资时提示（不展示金额）。
 class BossEmployeesPage extends StatefulWidget {
   const BossEmployeesPage({super.key, this.refreshTick});
 
@@ -169,13 +169,6 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
     final e = o.employee;
     final st = o.monthStats;
     final fmtH = NumberFormatHelper.formatDisplayHours;
-    final salaryText = !st.salarySet
-        ? s.salaryNotSet
-        : ((st.monthlySalary ?? 0) > 0
-            ? s.monthlySalary(NumberFormatHelper.formatAmount(st.monthlySalary!))
-            : s.hourlySalary(
-                NumberFormatHelper.formatAmount(st.hourlySalary ?? 0)));
-    final issues = e.archived ? 0 : o.issuesInMonth().length;
     return BossCard(
       margin: const EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.zero,
@@ -216,39 +209,27 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
                     const SizedBox(height: 4),
                     Text(
                       s.monthHours(fmtH(st.workHours)) +
-                          ' · ' +
-                          s.overtime +
-                          ' ' +
-                          fmtH(st.overtimeHours) +
-                          'h',
-                      style: AppText.bodySecondary.copyWith(fontSize: 12),
+                          (st.overtimeHours > 0
+                              ? ' · ' +
+                                  s.overtime +
+                                  ' ' +
+                                  fmtH(st.overtimeHours) +
+                                  'h'
+                              : ''),
+                      style: AppText.bodySecondary.copyWith(fontSize: 13),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      salaryText,
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: st.salarySet
-                            ? AppColors.textSecondary
-                            : const Color(0xFFE67E22),
+                    if (!st.salarySet && !e.archived) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        s.salaryNotSet,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFFE67E22),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  if (!e.archived) BossTodayChip(status: o.todayStatus),
-                  if (issues > 0) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      s.pendingTitle + ' ' + s.pendingCount(issues),
-                      style: const TextStyle(
-                          fontSize: 11, color: Color(0xFFE67E22)),
-                    ),
-                  ],
-                ],
               ),
               const Icon(Icons.chevron_right, color: Colors.grey),
             ],

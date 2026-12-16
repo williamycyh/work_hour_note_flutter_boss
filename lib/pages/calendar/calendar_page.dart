@@ -21,12 +21,15 @@ import '../../utils/overtime_period_resolver.dart';
 import '../../utils/pay_period_labels.dart';
 import '../../widgets/custom_view_range_sheet.dart';
 import '../../widgets/pay_period_app_bar_title.dart';
+import '../../boss/boss_strings.dart';
 import '../settings/pay_period_settings_page.dart';
-import '../schedule/schedule_page.dart';
 import 'calendar_detail_page.dart';
 
 class CalendarPage extends StatefulWidget {
-  const CalendarPage({super.key});
+  const CalendarPage({super.key, this.employeeName});
+
+  /// 老板版从某员工入口打开时传入，显示在底部统计卡片上。
+  final String? employeeName;
 
   @override
   State<CalendarPage> createState() => _CalendarPageState();
@@ -478,22 +481,6 @@ class _CalendarPageState extends State<CalendarPage> {
           onNext: () => _changeCycle(1),
         ),
         actions: [
-          TextButton(
-            onPressed: () async {
-              await Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const SchedulePage()),
-              );
-              if (mounted) await _loadData();
-            },
-            child: Text(
-              l10n.schedulePageTitle,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
           PayPeriodSettingsAppBarAction(
             tooltip: l10n.payPeriodSettingsPageTitle,
             onPressed: _openPayPeriodSettings,
@@ -576,6 +563,25 @@ class _CalendarPageState extends State<CalendarPage> {
                 ),
                 child: Column(
                   children: [
+                    if (widget.employeeName != null &&
+                        widget.employeeName!.trim().isNotEmpty) ...[
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          widget.employeeName!.trim() +
+                              ' · ' +
+                              BossStrings.of(context).monthOverview,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     if (showOvertimeCycleHint && otRangeLabel != null) ...[
                       Container(
                         width: double.infinity,

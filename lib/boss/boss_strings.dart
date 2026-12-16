@@ -127,6 +127,8 @@ class BossStrings {
   String employeeCount(int n) => _t('在職 $n 人', '在職 $n 名', '$n active');
 
   String get todayAttendance => _t('今日出勤', '本日の出勤', "Today's attendance");
+  String get countAttended => _t('出勤', '出勤', 'In');
+  String get countAbsent => _t('未出勤', '未出勤', 'Absent');
   String get statusRecorded => _t('已記錄', '記録あり', 'Recorded');
   String get statusLeave => _t('請假', '休暇', 'On leave');
   String get statusMissing => _t('未記錄', '未記録', 'No record');
@@ -147,7 +149,7 @@ class BossStrings {
         'Missing records are only checked for staff with a schedule. Tap an item to open the employee and add the record.',
       );
 
-  String get monthOverview => _t('本月門店', '今月の店舗', 'This month');
+  String get monthOverview => _t('本月統計', '今月の統計', 'Monthly stats');
   String get viewStats => _t('查看統計', '統計を見る', 'View stats');
 
   String get profileTitle => _t('員工檔案', '従業員ページ', 'Employee profile');

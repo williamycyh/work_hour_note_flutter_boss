@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_text.dart';
 import '../utils/number_format_helper.dart';
+import '../pages/calendar/calendar_page.dart';
 import 'boss_attendance.dart';
 import 'boss_employee_detail_page.dart';
 import 'boss_employee_edit_sheet.dart';
@@ -13,8 +14,7 @@ import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
 
-/// 老板版首页：今日出勤（默认列出所有员工，可记录工时 / 进入考勤打卡）、
-/// 本月工时与预估应付、待处理异常。
+/// 老板版首页：本月统计、今日出勤（列出所有员工，可记录工时 / 进入考勤打卡）。
 class BossHomePage extends StatefulWidget {
   const BossHomePage({super.key, this.refreshTick, this.onOpenEmployees, this.onOpenStats});
 
@@ -65,6 +65,26 @@ class _BossHomePageState extends State<BossHomePage> {
     await _reload();
   }
 
+  /// 进入该员工个人版日历（当月工时等）。
+  Future<void> _openEmployeeCalendar(BossEmployeeOverview o) async {
+    await _workspace.beginHeldScope(o.employee.id);
+    if (!mounted) {
+      await _workspace.endHeldScope();
+      return;
+    }
+    try {
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => CalendarPage(employeeName: o.employee.name),
+        ),
+      );
+    } finally {
+      await _workspace.persistActive();
+      await _workspace.endHeldScope();
+    }
+    await _reload();
+  }
+
   /// 方式一：记录工时弹窗（填上下班时间），保存时按原有逻辑自动计算加班费。
   Future<void> _recordHours(BossEmployeeOverview o) async {
     final recs = o.todayRecords;
@@ -80,9 +100,9 @@ class _BossHomePageState extends State<BossHomePage> {
     await _reload();
   }
 
-  /// 方式二：独立的考勤打卡页面（类似个人版打卡页）。
-  Future<void> _openClockIn() async {
-    await _openPage(const BossClockInPage());
+  /// 方式二：进入该员工的考勤打卡页。
+  Future<void> _openClockIn(BossEmployeeOverview o) async {
+    await _openPage(BossClockInPage(initialEmployeeId: o.employee.id));
   }
 
   Future<void> _openPage(Widget page) async {
@@ -126,7 +146,6 @@ class _BossHomePageState extends State<BossHomePage> {
   @override
   Widget build(BuildContext context) {
     final s = BossStrings.of(context);
-    final now = DateTime.now();
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.white,
@@ -158,10 +177,6 @@ class _BossHomePageState extends State<BossHomePage> {
                         ],
                       ),
                     ),
-                  ),
-                  Text(
-                    now.year.toString() + '/' + bossMonthDay(now),
-                    style: AppText.bodySecondary,
                   ),
                   IconButton(
                     tooltip: s.addEmployee,
@@ -228,82 +243,33 @@ class _BossHomePageState extends State<BossHomePage> {
       ];
 
   List<Widget> _dashboard(BossStrings s) {
-    final counts = <BossTodayStatus, int>{};
-    for (final o in _overviews) {
-      counts[o.todayStatus] = (counts[o.todayStatus] ?? 0) + 1;
-    }
-    final issues = <BossAttendanceIssue>[
-      for (final o in _overviews) ...o.issuesInMonth(),
-    ]..sort((a, b) => b.date.compareTo(a.date));
-    final noSalary =
-        _overviews.where((o) => !o.monthStats.salarySet).toList();
-
     double hours = 0, ot = 0, est = 0;
+    var attended = 0, absent = 0, onLeave = 0;
+    var todayHours = 0.0;
     for (final o in _overviews) {
       hours += o.monthStats.workHours;
       ot += o.monthStats.overtimeHours;
       est += bossEstimatedPay(o.monthStats);
+
+      final workRecs = o.todayRecords
+          .where((r) => !BossEmployeeOverview.isLeave(r))
+          .toList();
+      if (workRecs.isNotEmpty) {
+        attended++;
+        for (final r in workRecs) {
+          todayHours += r.duration / 60.0;
+        }
+      } else if (o.todayRecords.any(BossEmployeeOverview.isLeave)) {
+        onLeave++;
+      } else {
+        absent++;
+      }
     }
     final fmtH = NumberFormatHelper.formatDisplayHours;
     final fmtA = NumberFormatHelper.formatAmount;
 
     return [
-      // 今日出勤
-      BossCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(s.todayAttendance,
-                      style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.w600)),
-                ),
-                Text(s.employeeCount(_overviews.length),
-                    style: AppText.bodySecondary.copyWith(fontSize: 12)),
-                const SizedBox(width: 8),
-                // 考勤打卡入口：进入独立打卡页
-                TextButton.icon(
-                  onPressed: () => _openClockIn(),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.primary,
-                    visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                  ),
-                  icon: const Icon(Icons.touch_app_outlined, size: 18),
-                  label: Text(s.clockInEntry,
-                      style: const TextStyle(
-                          fontSize: 13, fontWeight: FontWeight.w600)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Row(
-              children: [
-                _countCell(s.statusRecorded, counts[BossTodayStatus.recorded] ?? 0,
-                    const Color(0xFF2E9E5B)),
-                _countCell(s.statusMissing, counts[BossTodayStatus.missing] ?? 0,
-                    const Color(0xFFE67E22)),
-                _countCell(s.statusLeave, counts[BossTodayStatus.leave] ?? 0,
-                    const Color(0xFF3B82F6)),
-                _countCell(
-                    s.statusOther,
-                    (counts[BossTodayStatus.rest] ?? 0) +
-                        (counts[BossTodayStatus.noRecord] ?? 0),
-                    Colors.grey),
-              ],
-            ),
-            // 默认显示所有员工
-            const SizedBox(height: 8),
-            const Divider(height: 17),
-            for (final o in _overviews) _todayRow(o, s),
-          ],
-        ),
-      ),
-
-      // 本月
-      const SizedBox(height: 12),
+      // 本月统计（置顶）
       InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: widget.onOpenStats,
@@ -343,133 +309,184 @@ class _BossHomePageState extends State<BossHomePage> {
         ),
       ),
 
-      // 待处理
-      BossSectionTitle(
-        s.pendingTitle,
-        trailing: issues.isEmpty
-            ? null
-            : BossStatusChip(
-                label: s.pendingCount(issues.length),
-                color: const Color(0xFFE67E22)),
-      ),
+      // 今日出勤
+      const SizedBox(height: 12),
       BossCard(
-        padding: const EdgeInsets.symmetric(vertical: 4),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (issues.isEmpty && noSalary.isEmpty)
-              Padding(
-                padding: const EdgeInsets.all(14),
-                child: Row(
-                  children: [
-                    const Icon(Icons.check_circle_outline,
-                        color: Color(0xFF2E9E5B), size: 20),
-                    const SizedBox(width: 8),
-                    Expanded(
-                        child: Text(s.pendingNone, style: AppText.bodySecondary)),
-                  ],
+            Row(
+              children: [
+                Expanded(
+                  child: Text(s.todayAttendance,
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.w600)),
                 ),
-              ),
-            for (final issue in issues.take(8))
-              ListTile(
-                dense: true,
-                leading: Icon(
-                  issue.kind == BossIssueKind.missingRecord
-                      ? Icons.event_busy_outlined
-                      : Icons.timer_off_outlined,
-                  color: const Color(0xFFE67E22),
+                Text(
+                  DateTime.now().year.toString() +
+                      '/' +
+                      bossMonthDay(DateTime.now()),
+                  style: AppText.bodySecondary.copyWith(fontSize: 12),
                 ),
-                title: Text(
-                  issue.employee.name + ' · ' + bossMonthDay(issue.date),
-                  style: AppText.listTitle,
-                ),
-                subtitle: Text(
-                  issue.kind == BossIssueKind.missingRecord
-                      ? s.issueMissingRecord
-                      : s.issueIncomplete,
-                  style: const TextStyle(fontSize: 12),
-                ),
-                trailing: const Icon(Icons.chevron_right, color: Colors.grey),
-                onTap: () => _openEmployee(issue.employee.id),
-              ),
-            for (final o in noSalary)
-              ListTile(
-                dense: true,
-                leading: const Icon(Icons.payments_outlined,
-                    color: Color(0xFFE67E22)),
-                title: Text(o.employee.name, style: AppText.listTitle),
-                subtitle:
-                    Text(s.salaryNotSet, style: const TextStyle(fontSize: 12)),
-                trailing: const Icon(Icons.chevron_right, color: Colors.grey),
-                onTap: () => _openEmployee(o.employee.id),
-              ),
-            if (issues.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-                child: Text(s.pendingHint,
-                    style: AppText.bodySecondary.copyWith(fontSize: 11)),
-              ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                _countCell(s.countAttended, attended.toString(),
+                    const Color(0xFF2E9E5B)),
+                _countCell(s.countAbsent, absent.toString(),
+                    const Color(0xFFE67E22)),
+                _countCell(s.statusLeave, onLeave.toString(),
+                    const Color(0xFF3B82F6)),
+                _countCell(s.totalWorkHours, fmtH(todayHours) + 'h',
+                    AppColors.primary),
+              ],
+            ),
+            // 默认显示所有员工
+            const SizedBox(height: 8),
+            const Divider(height: 17),
+            for (final o in _overviews) _todayRow(o, s),
           ],
         ),
       ),
-
     ];
   }
 
   Widget _todayRow(BossEmployeeOverview o, BossStrings s) {
-    final recs = o.todayRecords.where((r) => !BossEmployeeOverview.isLeave(r));
-    String detail;
-    if (recs.isNotEmpty) {
-      detail = recs
-          .map((r) => BossEmployeeOverview.isOpenPunch(r)
-              ? bossTimeText(r.startTime) + '–' + s.notClockedOut
-              : bossTimeText(r.startTime) + '–' + bossTimeText(r.endTime))
-          .join('  ');
-    } else if (o.todayRecords.isNotEmpty) {
-      detail = s.statusLeave;
+    final workRecs = o.todayRecords
+        .where((r) => !BossEmployeeOverview.isLeave(r))
+        .toList();
+    final hasWork = workRecs.isNotEmpty;
+    final onlyLeave = !hasWork && o.todayRecords.isNotEmpty;
+    final hasOpenPunch =
+        workRecs.any(BossEmployeeOverview.isOpenPunch);
+    // 未出勤，或只打了上班卡：右侧保留两种记录入口，方便补下班
+    final needsActions =
+        (!hasWork && !onlyLeave) || hasOpenPunch;
+    final fmtH = NumberFormatHelper.formatDisplayHours;
+
+    late final String timeText;
+    String? hoursText;
+    if (hasWork) {
+      // 对齐个人版今日记录：时间与工时分开展示，工时单独放大
+      final parts = <String>[];
+      var totalMinutes = 0;
+      for (final r in workRecs) {
+        if (BossEmployeeOverview.isOpenPunch(r)) {
+          parts.add(bossTimeText(r.startTime) + '～' + s.notClockedOut);
+        } else if (BossEmployeeOverview.isIncomplete(r)) {
+          parts.add(s.issueIncomplete);
+        } else {
+          parts.add(
+              bossTimeText(r.startTime) + '～' + bossTimeText(r.endTime));
+          totalMinutes += r.duration;
+        }
+      }
+      timeText = parts.join('  ');
+      if (totalMinutes > 0) {
+        hoursText = fmtH(totalMinutes / 60.0) + 'h';
+      }
+    } else if (onlyLeave) {
+      timeText = s.statusLeave;
     } else {
-      detail = s.monthHours(
-          NumberFormatHelper.formatDisplayHours(o.monthStats.workHours));
+      timeText = s.notClockedIn;
     }
-    return ListTile(
-      leading: BossAvatar(o.employee),
-      title: Text(o.employee.name,
-          overflow: TextOverflow.ellipsis, style: AppText.listTitle),
-      subtitle: Text(detail, style: AppText.bodySecondary.copyWith(fontSize: 12)),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          BossTodayChip(status: o.todayStatus),
-          if (o.todayRecords.isEmpty)
-            // 没有出勤：按钮弹出记录工时弹窗
-            IconButton(
-              tooltip: s.recordHoursTitle,
-              onPressed: () => _recordHours(o),
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.edit_calendar_outlined,
-                  color: AppColors.primary),
-            )
-          else if (o.todayRecords.any(BossEmployeeOverview.isOpenPunch))
-            // 已上班打卡未下班：按钮补下班时间
-            IconButton(
-              tooltip: s.punchOut,
-              onPressed: () => _recordHours(o),
-              visualDensity: VisualDensity.compact,
-              icon: const Icon(Icons.edit_calendar_outlined,
-                  color: Color(0xFFE67E22)),
+
+    return InkWell(
+      onTap: () => _openEmployeeCalendar(o),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+        child: Row(
+          children: [
+            // 左侧：小头像 + 下方名字
+            SizedBox(
+              width: 48,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  BossAvatar(o.employee, radius: 16),
+                  const SizedBox(height: 4),
+                  Text(
+                    o.employee.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          const Icon(Icons.chevron_right, color: Colors.grey),
-        ],
+            const SizedBox(width: 12),
+            // 中间：上下班时间（主信息）
+            Expanded(
+              child: Text(
+                timeText,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textPrimary,
+                ),
+              ),
+            ),
+            if (hoursText != null) ...[
+              Text(
+                hoursText,
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(width: 4),
+            ],
+            if (needsActions)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // 方式一：弹窗填上下班时间（含补下班）
+                  IconButton(
+                    tooltip: s.recordHoursTitle,
+                    onPressed: () => _recordHours(o),
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.edit_calendar_outlined,
+                        color: AppColors.primary),
+                  ),
+                  // 方式二：进入该员工打卡页
+                  IconButton(
+                    tooltip: s.clockInEntry,
+                    onPressed: () => _openClockIn(o),
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.touch_app_outlined,
+                        color: AppColors.primary),
+                  ),
+                ],
+              )
+            else
+              const Icon(Icons.chevron_right, color: Colors.grey),
+          ],
+        ),
       ),
-      onTap: () => _openEmployee(o.employee.id),
     );
   }
 
-  Widget _countCell(String label, int value, Color color) => Expanded(
+  Widget _countCell(String label, String value, Color color) => Expanded(
         child: Column(
           children: [
-            Text(value.toString(),
-                style: TextStyle(
-                    fontSize: 24, fontWeight: FontWeight.w700, color: color)),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(value,
+                  style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      color: color)),
+            ),
             const SizedBox(height: 2),
             Text(label,
                 textAlign: TextAlign.center,

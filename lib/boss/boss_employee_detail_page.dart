@@ -5,11 +5,13 @@ import 'package:share_plus/share_plus.dart';
 import '../app/app_key_node_handler.dart';
 import '../db/pref_helper.dart';
 import '../models/work_record.dart';
+import '../pages/calendar/calendar_page.dart';
 import '../pages/export_page.dart';
 import '../pages/schedule/schedule_page.dart';
 import '../pages/statistics/statistics_page.dart';
 import '../region/region_factory.dart';
 import '../utils/app_colors.dart';
+import '../utils/app_text.dart';
 import '../utils/number_format_helper.dart';
 import '../utils/work_system_constants.dart';
 import '../widgets/work_system_page.dart';
@@ -20,8 +22,7 @@ import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
 
-/// 老板版员工档案：资料与薪资规则、月汇总、出勤纪录（可补登 / 修改）、班表。
-/// 不再进入个人版的上下班纪录首页。
+/// 老板版员工档案：身份、本月统计、规则入口、出勤明细；管理项放底部。
 class BossEmployeeDetailPage extends StatefulWidget {
   const BossEmployeeDetailPage({super.key, required this.employeeId});
 
@@ -124,6 +125,13 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
     await _editRecord(date: picked);
   }
 
+  Future<void> _openCalendar() async {
+    final e = _employee;
+    await _openInEmployeeScope(
+      CalendarPage(employeeName: e?.name),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = BossStrings.of(context);
@@ -158,10 +166,10 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
                 children: [
                   _headerCard(e, o, s),
-                  BossSectionTitle(s.sectionInfo),
-                  _infoSection(e, o, s),
                   _monthSwitcher(s),
                   _summarySection(o, s),
+                  BossSectionTitle(s.sectionInfo),
+                  _infoSection(e, o, s),
                   BossSectionTitle(
                     s.sectionAttendance,
                     trailing: TextButton.icon(
@@ -171,16 +179,7 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
                     ),
                   ),
                   _attendanceSection(o, s),
-                  BossSectionTitle(
-                    s.sectionSchedule,
-                    trailing: TextButton(
-                      onPressed: () =>
-                          _openInEmployeeScope(const SchedulePage()),
-                      child: Text(s.editSchedule),
-                    ),
-                  ),
-                  _scheduleSection(o, s),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 8),
                   _bindSection(e, s),
                   const SizedBox(height: 12),
                   _manageSection(e, s),
@@ -191,14 +190,11 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
   }
 
   Widget _headerCard(BossEmployee e, BossEmployeeOverview? o, BossStrings s) {
-    final st = o?.monthStats;
-    final salary = st == null || !st.salarySet
-        ? s.salaryNotSet
-        : ((st.monthlySalary ?? 0) > 0
-            ? s.monthlySalary(
-                NumberFormatHelper.formatAmount(st.monthlySalary!))
-            : s.hourlySalary(
-                NumberFormatHelper.formatAmount(st.hourlySalary ?? 0)));
+    final salarySet = o?.monthStats.salarySet ?? false;
+    final subParts = <String>[
+      if (e.role.isNotEmpty) e.role,
+      if (e.archived) s.archived,
+    ];
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -230,15 +226,23 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
                       fontSize: 20,
                       fontWeight: FontWeight.w600),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  [
-                    if (e.role.isNotEmpty) e.role,
-                    salary,
-                    if (e.archived) s.archived,
-                  ].join(' · '),
-                  style: const TextStyle(color: Colors.white70),
-                ),
+                if (subParts.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    subParts.join(' · '),
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                ],
+                if (!salarySet && !e.archived) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    s.salaryNotSet,
+                    style: const TextStyle(
+                      color: Color(0xFFFFD8A8),
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
                 if (e.note.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -248,21 +252,13 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
               ],
             ),
           ),
-          if (o != null && !e.archived)
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: BossTodayChip(status: o.todayStatus),
-            ),
         ],
       ),
     );
   }
 
   Widget _infoSection(BossEmployee e, BossEmployeeOverview? o, BossStrings s) {
+    final salarySet = o?.monthStats.salarySet ?? false;
     return BossCard(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
@@ -275,8 +271,16 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
           }),
           const Divider(height: 1, indent: 56),
           _tile(Icons.payments_outlined, s.payRules,
-              subtitle: s.salarySubtitle,
+              subtitle: salarySet ? s.salarySubtitle : s.salaryNotSet,
               onTap: () => _openInEmployeeScope(const WorkSystemPage())),
+          const Divider(height: 1, indent: 56),
+          _tile(Icons.event_note_outlined, s.sectionSchedule,
+              subtitle: s.editSchedule,
+              onTap: () => _openInEmployeeScope(const SchedulePage())),
+          const Divider(height: 1, indent: 56),
+          _tile(Icons.calendar_month_outlined, s.calendarTitle,
+              subtitle: s.monthOverview,
+              onTap: _openCalendar),
           const Divider(height: 1, indent: 56),
           _tile(Icons.bar_chart_outlined, s.allowanceStats,
               onTap: () => _openInEmployeeScope(const StatisticsPage())),
@@ -344,28 +348,39 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
             ],
           ),
         );
-    return BossCard(
-      child: Column(
-        children: [
-          Row(
-            children: [
-              cell(s.hours, st == null ? '-' : fmtH(st.workHours) + 'h'),
-              cell(s.overtime,
-                  st == null ? '-' : fmtH(st.overtimeHours) + 'h'),
-              cell(s.workDays, s.daysValue(days)),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              cell(s.overtimePay, st == null ? '-' : fmtA(st.overtimePay)),
-              cell(s.leaveDeduction,
-                  st == null ? '-' : fmtA(st.leaveDeduction)),
-              cell(s.estimatedPay,
-                  st == null ? '-' : fmtA(bossEstimatedPay(st))),
-            ],
-          ),
-        ],
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: _openCalendar,
+      child: BossCard(
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    s.monthOverview,
+                    style: const TextStyle(
+                        fontSize: 15, fontWeight: FontWeight.w600),
+                  ),
+                ),
+                Text(s.calendarTitle,
+                    style: AppText.bodySecondary.copyWith(fontSize: 12)),
+                const Icon(Icons.chevron_right, color: Colors.grey, size: 18),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                cell(s.hours, st == null ? '-' : fmtH(st.workHours) + 'h'),
+                cell(s.overtime,
+                    st == null ? '-' : fmtH(st.overtimeHours) + 'h'),
+                cell(s.workDays, s.daysValue(days)),
+                cell(s.estimatedPay,
+                    st == null ? '-' : fmtA(bossEstimatedPay(st))),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -492,72 +507,6 @@ class _BossEmployeeDetailPageState extends State<BossEmployeeDetailPage> {
   }
 
   String fmt2(double v) => NumberFormatHelper.formatAmount(v);
-
-  Widget _scheduleSection(BossEmployeeOverview? o, BossStrings s) {
-    if (o == null) return const SizedBox.shrink();
-    if (!o.schedule.hasRule) {
-      return BossCard(
-        child: Text(s.noSchedule,
-            style: TextStyle(color: AppColors.textSecondary)),
-      );
-    }
-    final days = DateTime(_month.year, _month.month + 1, 0).day;
-    var work = 0, rest = 0;
-    final cells = <Widget>[];
-    for (var d = 1; d <= days; d++) {
-      final date = DateTime(_month.year, _month.month, d);
-      final plan = o.schedule.resolve(date);
-      if (!plan.scheduled) continue;
-      if (plan.rest) {
-        rest++;
-      } else {
-        work++;
-      }
-      final hasRecord = o.recordsOn(date).isNotEmpty;
-      final past = !date.isAfter(o.today);
-      final missing = !plan.rest && !hasRecord && past;
-      final color = plan.rest
-          ? Colors.grey
-          : (missing ? const Color(0xFFE67E22) : AppColors.primary);
-      cells.add(Container(
-        width: 62,
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.10),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Column(
-          children: [
-            Text(bossMonthDay(date),
-                style: const TextStyle(
-                    fontSize: 12, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 2),
-            Text(
-              plan.rest
-                  ? s.scheduledRest
-                  : (hasRecord
-                      ? s.recordedMark
-                      : (missing ? s.missingMark : s.scheduledWork)),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11, color: color),
-            ),
-          ],
-        ),
-      ));
-    }
-    return BossCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(s.scheduledDays(work, rest),
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
-          const SizedBox(height: 10),
-          Wrap(spacing: 8, runSpacing: 8, children: cells),
-        ],
-      ),
-    );
-  }
 
   Widget _manageSection(BossEmployee e, BossStrings s) {
     return BossCard(
