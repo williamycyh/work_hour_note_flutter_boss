@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_note_app/l10n/app_localizations.dart';
 import 'mine_widget.dart';
+import 'boss/boss_company_config.dart';
+import 'boss/boss_company_setup_dialog.dart';
 import 'boss/boss_employees_page.dart';
 import 'boss/boss_home_page.dart';
 import 'boss/boss_summary_page.dart';
@@ -73,6 +75,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _selectedIndex = NotificationHelper.consumePendingTabIndex() ?? 0;
     NotificationHelper.tabOpenRequest
         .addListener(_handleNotificationTabRequest);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _maybeShowCompanySetup();
+    });
+  }
+
+  Future<void> _maybeShowCompanySetup() async {
+    if (!mounted) return;
+    final done = await BossCompanyConfig.isSetupDone();
+    if (done || !mounted) return;
+    await showBossCompanySetupDialog(context);
+    if (mounted) _homeRefreshTick.value++;
   }
 
   @override

@@ -24,6 +24,53 @@ class BossStrings {
 
   String get storeNameHint => _t('我的門店', 'マイ店舗', 'My store');
   String get editStoreName => _t('門店名稱', '店舗名', 'Store name');
+
+  // ─── 公司首次设定 ───────────────────────────────────────────
+  String get companySetupTitle => _t('設定你的公司', '会社を設定', 'Set up your company');
+  String get companySetupSubtitle => _t(
+        '之後新增員工會套用這裡的預設。',
+        '追加する従業員にここでの既定が適用されます。',
+        'New employees inherit these defaults.',
+      );
+  String get companySettingsTitle =>
+      _t('公司設定', '会社設定', 'Company settings');
+  String get companySetupSectionBasics =>
+      _t('門店與計薪', '店舗と給与形態', 'Store & pay');
+  String get companyNameLabel => _t('公司／門店名稱', '会社／店舗名', 'Company / store name');
+  String get companyNameRequired =>
+      _t('請輸入公司名稱', '会社名を入力してください', 'Please enter a company name');
+  String get companyCountryLabel => _t('國家／地區', '国／地域', 'Country / region');
+  String get payTypeLabel => _t('發薪方式', '給与形態', 'Pay type');
+  String get payTypeMonthly => _t('月薪', '月給', 'Monthly');
+  String get payTypeHourly => _t('時薪', '時給', 'Hourly');
+  String get payTypeDaily => _t('日薪', '日給', 'Daily');
+  String get monthlyPayModeLabel =>
+      _t('月薪加班怎麼算', '月給の残業の計算方法', 'How monthly OT is calculated');
+  String get payModeDailyOtTitle =>
+      _t('按日出勤算加班', '毎日の出勤で残業を計算', 'OT from daily attendance');
+  String get payModeDailyOtDesc => _t(
+        '記上下班時間，當天超時就計入加班。',
+        '出退勤を記録し、その日の超過分を残業にします。',
+        'Record clock times; overtime over the daily limit counts that day.',
+      );
+  String get payModeMonthEndOtTitle =>
+      _t('月底彙總算加班', '月末にまとめて残業精算', 'OT settled at month end');
+  String get payModeMonthEndOtDesc => _t(
+        '平時記工時，月底對月規定工時，超出部分才算加班。',
+        '日々は労働時間を記録し、月末に月の所定時間と比べて超過分だけ残業にします。',
+        'Log hours daily; only hours over the monthly quota count as OT.',
+      );
+  String get overtimeSetupTitle => _t('加班計算', '残業の計算', 'Overtime');
+  String get overtimeLegalDefault =>
+      _t('預設依當地法定倍率計算', '現地の法定倍率で計算', 'Uses statutory OT rates by default');
+  String get overtimeLegalHint => _t(
+        '未改動時按當地法規倍率算加班；點此可調整倍率與詳細規則。',
+        '未変更なら現地法令の倍率で計算。タップで倍率と詳細を設定できます。',
+        'Uses local statutory rates unless changed. Tap to adjust rates and details.',
+      );
+  String get overtimeTapToEdit =>
+      _t('點擊進入完整設定', 'タップして詳細設定へ', 'Tap for full settings');
+  String get companySetupFinish => _t('完成', '完了', 'Done');
   String get addEmployee => _t('新增員工', '従業員を追加', 'Add employee');
   String get editEmployee => _t('編輯員工', '従業員を編集', 'Edit employee');
   String get employeeName => _t('員工姓名', '氏名', 'Name');

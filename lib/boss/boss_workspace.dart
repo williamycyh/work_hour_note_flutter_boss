@@ -17,6 +17,7 @@ import '../utils/break_deduction_config.dart';
 import '../utils/leave_type_catalog.dart';
 import '../utils/work_records_cache.dart';
 import '../utils/work_system_constants.dart';
+import 'boss_company_config.dart';
 import 'boss_employee.dart';
 import 'boss_employee_store.dart';
 
@@ -165,7 +166,19 @@ class BossWorkspace extends ChangeNotifier {
     );
     _employees.add(employee);
     await _saveEmployees();
+    await _seedEmployeeFromCompanyDefaults(employee.id);
     return employee;
+  }
+
+  /// 新员工继承公司默认制度与底薪。
+  Future<void> _seedEmployeeFromCompanyDefaults(String employeeId) async {
+    final file = await _snapshotFile(employeeId);
+    if (await file.exists()) return;
+    final data = await BossCompanyConfig.employeeSeedSnapshot();
+    if (data.isEmpty) return;
+    final tmp = File('${file.path}.tmp');
+    await tmp.writeAsString(jsonEncode(data), flush: true);
+    await tmp.rename(file.path);
   }
 
   Future<void> updateEmployee(BossEmployee employee) async {
@@ -284,10 +297,15 @@ class BossWorkspace extends ChangeNotifier {
     await _reloadCaches();
   }
 
+  /// 套用公司默认工时制度；尚未完成公司设定时仍默认全记录。
   Future<void> _forceFullRecordMode() async {
+    final setupDone = await BossCompanyConfig.isSetupDone();
+    final type = setupDone
+        ? await BossCompanyConfig.resolvedWorkSystemType()
+        : WorkSystemConstants.fullTimeRecord;
     final prefs = await SharedPreferences.getInstance();
-    if (prefs.getInt('work_system_type') != WorkSystemConstants.fullTimeRecord) {
-      await PrefHelper().setWorkSystemType(WorkSystemConstants.fullTimeRecord);
+    if (prefs.getInt('work_system_type') != type) {
+      await PrefHelper().setWorkSystemType(type);
     }
   }
 

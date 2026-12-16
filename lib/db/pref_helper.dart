@@ -28,8 +28,8 @@ class PrefHelper {
     'hourly',
   ];
 
-  /// 老板版固定使用全记录模式（工時全紀錄）。
-  static const bool bossForceFullRecordMode = true;
+  /// 老板版曾固定全记录；现已改为跟随公司设定（月薪/时薪等）。
+  static const bool bossForceFullRecordMode = false;
 
   factory PrefHelper() => _instance;
 
@@ -50,22 +50,11 @@ class PrefHelper {
   }
 
   Future<int> getWorkSystemType() async {
-    // 老板版：只有全记录模式。
-    if (bossForceFullRecordMode) {
-      final prefs = await SharedPreferences.getInstance();
-      if (prefs.getInt(_keyWorkSystemType) !=
-          WorkSystemConstants.fullTimeRecord) {
-        await prefs.setInt(
-          _keyWorkSystemType,
-          WorkSystemConstants.fullTimeRecord,
-        );
-      }
-      return WorkSystemConstants.fullTimeRecord;
-    }
     final prefs = await SharedPreferences.getInstance();
+    // 老板版默认全记录；公司设定完成后由 prefs 中的 work_system_type 决定。
     final raw =
         prefs.getInt(_keyWorkSystemType) ??
-        WorkSystemConstants.monthlySalaryOvertimeOnly;
+        WorkSystemConstants.fullTimeRecord;
     final normalized = RegionFactory.current.normalizeWorkSystemType(raw);
     if (normalized != raw) {
       await prefs.setInt(_keyWorkSystemType, normalized);

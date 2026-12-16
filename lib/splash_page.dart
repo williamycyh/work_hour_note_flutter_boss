@@ -22,9 +22,6 @@ class _SplashPageState extends State<SplashPage> {
 
   Timer? _leaveTimer;
   bool _left = false;
-  /// 读不到引导标记时进首页，避免老用户被送回引导。
-  bool _onboardingDone = true;
-
   @override
   void initState() {
     super.initState();
@@ -54,8 +51,7 @@ class _SplashPageState extends State<SplashPage> {
       final prefs = await SharedPreferences.getInstance().timeout(
         const Duration(seconds: 2),
       );
-      // 老板版：没有计薪方式选择引导（固定全记录模式），直接进入老板首页。
-      _onboardingDone = true;
+      // 个人版引导标记：老板版直接视为完成。
       if (!(prefs.getBool(OnboardingConfig.completed) ?? false)) {
         await prefs.setBool(OnboardingConfig.completed, true);
       }
@@ -72,20 +68,12 @@ class _SplashPageState extends State<SplashPage> {
       await Future.delayed(const Duration(milliseconds: 800));
       if (_left || !mounted) return;
 
-      if (_onboardingDone) {
-        try {
-          await CountryProvider.instance.enterHome().timeout(
-            const Duration(seconds: 2),
-          );
-        } catch (e, st) {
-          debugPrint('Splash: enterHome skipped: $e\n$st');
-        }
-      } else {
-        try {
-          await prefs.setBool(OnboardingConfig.completed, false);
-        } catch (e, st) {
-          debugPrint('Splash: onboarding flag skipped: $e\n$st');
-        }
+      try {
+        await CountryProvider.instance.enterHome().timeout(
+          const Duration(seconds: 2),
+        );
+      } catch (e, st) {
+        debugPrint('Splash: enterHome skipped: $e\n$st');
       }
     } catch (e, st) {
       debugPrint('Splash: init failed, force leave: $e\n$st');

@@ -8,7 +8,7 @@ class TwLabels {
   // ── 设置页 · 加班费标准 ──
 
   static const rateSectionTitle = '加班費計算基準(依勞基法)';
-  static const rateSectionHint = '可自行調整倍率；未修改時與原先計算方式相同。（月薪制使用）';
+  static const rateSectionHint = '點下方可修改加班倍率；未改則依勞基法預設計算。';
   static const rateSectionHintHourlyJob =
       '此為本工作專用倍率，僅影響時薪制該工作的加班計算。';
 
