@@ -149,8 +149,14 @@ class KoRegionModule extends RegionModule {
   // === 薪资设置页 ===
 
   @override
-  Widget buildSalarySettingsPage({bool isNewJob = false}) =>
-      KoSalarySettingsPage(isNewJob: isNewJob);
+  Widget buildSalarySettingsPage({
+    bool isNewJob = false,
+    bool showOvertimeRates = true,
+  }) =>
+      KoSalarySettingsPage(
+        isNewJob: isNewJob,
+        showOvertimeRates: showOvertimeRates,
+      );
 
   @override
   Widget buildSalaryCommonSection(BuildContext context) =>

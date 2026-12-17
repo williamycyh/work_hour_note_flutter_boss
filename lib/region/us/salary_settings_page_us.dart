@@ -8,9 +8,14 @@ import 'us_labels.dart';
 import 'us_overtime_rates.dart';
 
 class UsSalarySettingsPage extends StatefulWidget {
-  const UsSalarySettingsPage({super.key, this.isNewJob = false});
+  const UsSalarySettingsPage({
+    super.key,
+    this.isNewJob = false,
+    this.showOvertimeRates = true,
+  });
 
   final bool isNewJob;
+  final bool showOvertimeRates;
 
   @override
   State<UsSalarySettingsPage> createState() => _UsSalarySettingsPageState();
@@ -72,7 +77,8 @@ class _UsSalarySettingsPageState extends State<UsSalarySettingsPage> {
           hourlyAutoCalcHintBuilder: _hourlyAutoCalcHint,
         ),
       ],
-      rateSection: const SalaryCommonSection(),
+      rateSection:
+          widget.showOvertimeRates ? const SalaryCommonSection() : null,
     );
   }
 }

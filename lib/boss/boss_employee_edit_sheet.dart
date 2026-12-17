@@ -5,10 +5,10 @@ import 'boss_employee.dart';
 import 'boss_strings.dart';
 import 'boss_workspace.dart';
 
-/// 新增 / 编辑员工。新增成功时返回新员工。
+/// 编辑员工姓名（新增请走 [addBossEmployeeAndOpenSalary]，直接进薪资页）。
 Future<BossEmployee?> showBossEmployeeEditSheet(
   BuildContext context, {
-  BossEmployee? employee,
+  required BossEmployee employee,
 }) {
   return showModalBottomSheet<BossEmployee>(
     context: context,
@@ -19,8 +19,8 @@ Future<BossEmployee?> showBossEmployeeEditSheet(
 }
 
 class _BossEmployeeEditSheet extends StatefulWidget {
-  const _BossEmployeeEditSheet({this.employee});
-  final BossEmployee? employee;
+  const _BossEmployeeEditSheet({required this.employee});
+  final BossEmployee employee;
 
   @override
   State<_BossEmployeeEditSheet> createState() => _BossEmployeeEditSheetState();
@@ -28,18 +28,12 @@ class _BossEmployeeEditSheet extends StatefulWidget {
 
 class _BossEmployeeEditSheetState extends State<_BossEmployeeEditSheet> {
   late final TextEditingController _name =
-      TextEditingController(text: widget.employee?.name ?? '');
-  late final TextEditingController _role =
-      TextEditingController(text: widget.employee?.role ?? '');
-  late final TextEditingController _note =
-      TextEditingController(text: widget.employee?.note ?? '');
+      TextEditingController(text: widget.employee.name);
   String? _error;
 
   @override
   void dispose() {
     _name.dispose();
-    _role.dispose();
-    _note.dispose();
     super.dispose();
   }
 
@@ -49,23 +43,10 @@ class _BossEmployeeEditSheetState extends State<_BossEmployeeEditSheet> {
       setState(() => _error = s.nameRequired);
       return;
     }
-    final ws = BossWorkspace.instance;
     final existing = widget.employee;
-    if (existing == null) {
-      final created = await ws.addEmployee(
-        name: _name.text,
-        role: _role.text,
-        note: _note.text,
-      );
-      if (mounted) Navigator.pop(context, created);
-    } else {
-      existing
-        ..name = _name.text.trim()
-        ..role = _role.text.trim()
-        ..note = _note.text.trim();
-      await ws.updateEmployee(existing);
-      if (mounted) Navigator.pop(context, existing);
-    }
+    existing.name = _name.text.trim();
+    await BossWorkspace.instance.updateEmployee(existing);
+    if (mounted) Navigator.pop(context, existing);
   }
 
   @override
@@ -85,35 +66,19 @@ class _BossEmployeeEditSheetState extends State<_BossEmployeeEditSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.employee == null ? s.addEmployee : s.editEmployee,
+              s.editEmployee,
               textAlign: TextAlign.center,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 16),
             TextField(
               controller: _name,
-              autofocus: widget.employee == null,
-              textInputAction: TextInputAction.next,
+              autofocus: true,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _submit(),
               decoration: InputDecoration(
                 labelText: s.employeeName,
                 errorText: _error,
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _role,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(
-                labelText: s.employeeRole,
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _note,
-              decoration: InputDecoration(
-                labelText: s.employeeNote,
                 border: const OutlineInputBorder(),
               ),
             ),

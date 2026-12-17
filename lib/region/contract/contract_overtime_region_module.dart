@@ -439,8 +439,15 @@ class ContractOvertimeRegionModule extends RegionModule {
       };
 
   @override
-  Widget buildSalarySettingsPage({bool isNewJob = false}) =>
-      ContractSalarySettingsPage(profile: profile, isNewJob: isNewJob);
+  Widget buildSalarySettingsPage({
+    bool isNewJob = false,
+    bool showOvertimeRates = true,
+  }) =>
+      ContractSalarySettingsPage(
+        profile: profile,
+        isNewJob: isNewJob,
+        showOvertimeRates: showOvertimeRates,
+      );
 
   @override
   Widget buildSalaryCommonSection(BuildContext context) =>

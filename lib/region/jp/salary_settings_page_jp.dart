@@ -5,9 +5,14 @@ import 'salary_common_section_jp.dart';
 import '../../widgets/salary_settings/salary_settings_scaffold.dart';
 
 class JpSalarySettingsPage extends StatefulWidget {
-  const JpSalarySettingsPage({super.key, this.isNewJob = false});
+  const JpSalarySettingsPage({
+    super.key,
+    this.isNewJob = false,
+    this.showOvertimeRates = true,
+  });
 
   final bool isNewJob;
+  final bool showOvertimeRates;
 
   @override
   State<JpSalarySettingsPage> createState() => _JpSalarySettingsPageState();
@@ -36,7 +41,8 @@ class _JpSalarySettingsPageState extends State<JpSalarySettingsPage> {
       children: [
         JpSalaryBasicSection(key: _basicKey, isNewJob: widget.isNewJob),
       ],
-      rateSection: const JpSalaryCommonSection(),
+      rateSection:
+          widget.showOvertimeRates ? const JpSalaryCommonSection() : null,
     );
   }
 }

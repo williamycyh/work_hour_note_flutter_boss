@@ -4,12 +4,11 @@ import '../models/work_record.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_text.dart';
 import '../utils/number_format_helper.dart';
-import '../widgets/work_system_page.dart';
 import 'boss_attendance.dart';
 import 'boss_record_actions.dart';
+import 'boss_salary_nav.dart';
 import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
-import 'boss_workspace.dart';
 
 /// 老板版：记录工时。选日期 → 选员工 → 打开录入弹窗（上班、下班、工时、请假）。
 class BossRecordPage extends StatefulWidget {
@@ -164,18 +163,7 @@ class _BossRecordPageState extends State<BossRecordPage> {
   }
 
   Future<void> _openSalary(BossEmployeeOverview o) async {
-    await BossWorkspace.instance.beginHeldScope(o.employee.id);
-    if (!mounted) {
-      await BossWorkspace.instance.endHeldScope();
-      return;
-    }
-    try {
-      await Navigator.of(context)
-          .push(MaterialPageRoute(builder: (_) => const WorkSystemPage()));
-    } finally {
-      await BossWorkspace.instance.persistActive();
-      await BossWorkspace.instance.endHeldScope();
-    }
+    await openBossEmployeeSalarySettings(context, o.employee.id);
     await _reload();
   }
 

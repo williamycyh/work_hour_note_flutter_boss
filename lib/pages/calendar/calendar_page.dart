@@ -26,10 +26,17 @@ import '../settings/pay_period_settings_page.dart';
 import 'calendar_detail_page.dart';
 
 class CalendarPage extends StatefulWidget {
-  const CalendarPage({super.key, this.employeeName});
+  const CalendarPage({
+    super.key,
+    this.employeeName,
+    this.recordsSystemType,
+  });
 
   /// 老板版从某员工入口打开时传入，显示在底部统计卡片上。
   final String? employeeName;
+
+  /// 老板版传入公司计薪对应制度：只影响新增弹窗与底栏布局；查询已不按制度过滤。
+  final int? recordsSystemType;
 
   @override
   State<CalendarPage> createState() => _CalendarPageState();
@@ -75,10 +82,12 @@ class _CalendarPageState extends State<CalendarPage> {
   }
 
   Future<void> _loadData() async {
+    // 查询不按制度过滤；recordsSystemType / 当前制度只影响录入弹窗与底栏布局。
+    final systemType =
+        widget.recordsSystemType ?? await _prefHelper.getWorkSystemType();
     final records = await _prefHelper.getRecords();
     final config = await SalaryConfig.load();
     final payPeriodConfig = await PayPeriodConfig.load();
-    final systemType = await _prefHelper.getWorkSystemType();
     final dialogConfig = await DialogFieldConfig.load();
     final showTip = RegionFactory.current.supportsTipField &&
         (DialogFieldConfig.getShowTip(dialogConfig) ??
@@ -269,18 +278,18 @@ class _CalendarPageState extends State<CalendarPage> {
     double totalWorkMinutes = 0; // 总工时（分钟）- 用于综合工时
 
     for (final r in cycleRecords) {
+      final isLeave =
+          r.leaveType != null && (r.leaveDuration ?? 0) > 0;
+      // 有工时的纪录一律计入总工时（不按制度分桶丢弃）。
+      if (!isLeave && r.duration > 0) {
+        totalMinutes += r.duration.toDouble();
+        totalWorkMinutes += r.duration.toDouble();
+      }
       if (r.systemType == WorkSystemConstants.hourlyWage) {
-        // 时薪制：正常 + 加班 + 小费
         totalIncome += r.recordedWorkIncome;
         tipIncome += r.tip ?? 0.0;
-        // 时薪制：使用 duration（总工作时长）
-        totalMinutes += r.duration.toDouble();
       } else if (r.systemType == WorkSystemConstants.fullTimeRecord) {
-        totalWorkMinutes += r.duration.toDouble();
         tipIncome += r.tip ?? 0.0;
-      } else if (r.systemType ==
-          WorkSystemConstants.monthlyThresholdOvertime) {
-        totalWorkMinutes += r.duration.toDouble();
       }
     }
 
@@ -340,6 +349,7 @@ class _CalendarPageState extends State<CalendarPage> {
       builder: (_) => CalendarDetailPage(
         customViewRange: _customViewRange,
         referenceDate: _focusedDate,
+        recordsSystemType: widget.recordsSystemType,
       ),
     );
   }
@@ -372,6 +382,12 @@ class _CalendarPageState extends State<CalendarPage> {
       _selectedDate = DateTime(date.year, date.month, date.day);
     });
 
+    // 老板版：编辑跟纪录自己的 systemType；新增才用公司制度。
+    if (widget.recordsSystemType != null) {
+      await _handleBossDayTap(date);
+      return;
+    }
+
     // 根据当前系统类型做分支处理
     if (_currentSystemType == WorkSystemConstants.hourlyWage) {
       await _handleHourlySystemDayTap(date);
@@ -388,6 +404,100 @@ class _CalendarPageState extends State<CalendarPage> {
     } else {
       // 其他系统类型暂时只更新选中日期，后续可以按需扩展
     }
+  }
+
+  Future<void> _handleBossDayTap(DateTime date) async {
+    final dayRecords = _records
+        .where((r) =>
+            r.date.year == date.year &&
+            r.date.month == date.month &&
+            r.date.day == date.day)
+        .toList();
+    if (dayRecords.isEmpty) {
+      final result = await showModalBottomSheet<WorkRecord>(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (_) => RegionFactory.current.buildAddWorkDialog(
+          workSystemType: _currentSystemType,
+          initialDate: date,
+        ),
+      );
+      if (result != null) {
+        try {
+          await _prefHelper.saveRecord(result, source: RecordSaveSource.calendar);
+        } catch (_) {}
+        await _loadData();
+      }
+      return;
+    }
+    if (dayRecords.length == 1) {
+      await _openRecordDialog(dayRecords.first);
+      return;
+    }
+    await _showBossDayRecordsSheet(date, dayRecords);
+  }
+
+  Future<void> _showBossDayRecordsSheet(
+    DateTime date,
+    List<WorkRecord> dayRecords,
+  ) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) {
+        return Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          ),
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final r in dayRecords)
+                ListTile(
+                  title: Text(
+                    '${_formatTod(r.startTime)} – ${_formatTod(r.endTime)}',
+                  ),
+                  subtitle: Text(
+                    '${NumberFormatHelper.formatDisplayHours(r.duration / 60.0)}h',
+                  ),
+                  onTap: () async {
+                    Navigator.pop(ctx);
+                    await _openRecordDialog(r);
+                  },
+                ),
+              TextButton.icon(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  final result = await showModalBottomSheet<WorkRecord>(
+                    context: context,
+                    isScrollControlled: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (_) => RegionFactory.current.buildAddWorkDialog(
+                      workSystemType: _currentSystemType,
+                      initialDate: date,
+                    ),
+                  );
+                  if (result != null) {
+                    try {
+                      await _prefHelper.saveRecord(
+                        result,
+                        source: RecordSaveSource.calendar,
+                      );
+                    } catch (_) {}
+                    await _loadData();
+                  }
+                },
+                icon: const Icon(Icons.add),
+                label: Text(AppLocalizations.of(context)!.btnAddRecordShort),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   /// 时薪制：点击某一天时的处理逻辑
@@ -917,6 +1027,9 @@ class _CalendarPageState extends State<CalendarPage> {
           .toList(),
     );
   }
+
+  String _formatTod(TimeOfDay t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   /// 直接打开某条记录对应的编辑弹窗
   Future<void> _openRecordDialog(WorkRecord record) async {

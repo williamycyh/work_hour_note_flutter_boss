@@ -92,11 +92,10 @@ class _AddWorkDialogHourlyState extends State<AddWorkDialogHourly> {
 
   String _formatAmount(double value) => NumberFormatHelper.formatAmount(value);
 
-  /// 编辑已有记录：始终可保存（数据以记录 + 当前表单为准）。
-  /// 新建：须配置至少一份「时薪工作」，且等工作列表加载完。
+  /// 须已选工种才能保存（否则时薪/日薪会存成有工时、钱为 0）。
   bool get _canSaveRecord {
-    if (widget.record != null) return true;
-    return !_isLoadingJobs && _hourlyWageJobs.isNotEmpty;
+    if (_isLoadingJobs || _hourlyWageJobs.isEmpty) return false;
+    return (_selectedJobId ?? '').trim().isNotEmpty;
   }
 
   // 弹窗展示设定：控制各项是否显示（仅影响「非请假模式」）

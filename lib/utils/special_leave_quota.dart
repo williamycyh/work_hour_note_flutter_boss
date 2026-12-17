@@ -69,12 +69,7 @@ class SpecialLeaveQuota {
   }
 
   static Future<List<WorkRecord>> loadRecordsForYear(int year) async {
-    final pref = PrefHelper();
-    final types = RegionFactory.current.supportedWorkSystemTypes;
-    final all = <WorkRecord>[];
-    for (final t in types) {
-      all.addAll(await pref.getRecordsByType(t));
-    }
+    final all = await PrefHelper().getRecords();
     final filtered = all
         .where((r) =>
             r.leaveType == Constants.leaveSpecial &&

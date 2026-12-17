@@ -7,12 +7,12 @@ import '../utils/number_format_helper.dart';
 import 'boss_attendance.dart';
 import 'boss_employee.dart';
 import 'boss_employee_detail_page.dart';
-import 'boss_employee_edit_sheet.dart';
+import 'boss_salary_nav.dart';
 import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
 
-/// 老板版员工管理：每行显示名字、本月工时；未设薪资时提示（不展示金额）。
+/// 老板版员工管理：列表看本周概况；本月细节进档案再看。
 class BossEmployeesPage extends StatefulWidget {
   const BossEmployeesPage({super.key, this.refreshTick});
 
@@ -64,10 +64,9 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
   }
 
   Future<void> _addEmployee() async {
-    final created = await showBossEmployeeEditSheet(context);
-    if (created != null && mounted) {
-      await _openEmployee(created);
-    }
+    final created = await addBossEmployeeAndOpenSalary(context);
+    if (created == null || !mounted) return;
+    await _openEmployee(created);
   }
 
   @override
@@ -169,6 +168,9 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
     final e = o.employee;
     final st = o.monthStats;
     final fmtH = NumberFormatHelper.formatDisplayHours;
+    final weekDays = o.weekAttendDayCount;
+    final weekH = fmtH(o.weekWorkHours);
+
     return BossCard(
       margin: const EdgeInsets.only(bottom: 12),
       padding: EdgeInsets.zero,
@@ -176,10 +178,10 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
         borderRadius: BorderRadius.circular(16),
         onTap: () => _openEmployee(e),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+          padding: const EdgeInsets.fromLTRB(14, 14, 10, 14),
           child: Row(
             children: [
-              BossAvatar(e, radius: 22),
+              BossAvatar(e, radius: 24),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -187,45 +189,43 @@ class _BossEmployeesPageState extends State<BossEmployeesPage> {
                   children: [
                     Row(
                       children: [
-                        Flexible(
-                          child: Text(e.name,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.listTitle),
+                        Expanded(
+                          child: Text(
+                            e.name.isEmpty ? '—' : e.name,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.listTitle.copyWith(fontSize: 17),
+                          ),
                         ),
-                        if (e.role.isNotEmpty) ...[
-                          const SizedBox(width: 6),
-                          Text(e.role,
-                              style:
-                                  AppText.bodySecondary.copyWith(fontSize: 12)),
-                        ],
-                        if (e.archived) ...[
-                          const SizedBox(width: 6),
+                        if (e.archived)
                           Text(s.archived,
                               style: const TextStyle(
                                   fontSize: 12, color: Colors.grey)),
-                        ],
                       ],
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 6),
                     Text(
-                      s.monthHours(fmtH(st.workHours)) +
-                          (st.overtimeHours > 0
-                              ? ' · ' +
-                                  s.overtime +
-                                  ' ' +
-                                  fmtH(st.overtimeHours) +
-                                  'h'
-                              : ''),
+                      '${s.weekAttendDays(weekDays)} · ${s.weekHours(weekH)}',
                       style: AppText.bodySecondary.copyWith(fontSize: 13),
                     ),
-                    if (!st.salarySet && !e.archived) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        s.salaryNotSet,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFFE67E22),
-                        ),
+                    if (!e.archived &&
+                        (!st.salarySet ||
+                            e.bindStatus == BossBindStatus.invited)) ...[
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          if (!st.salarySet)
+                            BossStatusChip(
+                              label: s.salaryNotSet,
+                              color: const Color(0xFFE67E22),
+                            ),
+                          if (e.bindStatus == BossBindStatus.invited)
+                            BossStatusChip(
+                              label: s.bindStatusInvited,
+                              color: AppColors.primary,
+                            ),
+                        ],
                       ),
                     ],
                   ],

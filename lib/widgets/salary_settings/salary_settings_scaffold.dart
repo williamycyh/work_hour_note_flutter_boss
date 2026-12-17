@@ -11,6 +11,16 @@ import '../../utils/salary_history_helper.dart';
 import '../../utils/toast_helper.dart';
 import 'salary_effective_date_field.dart';
 
+/// 老板版打开个人薪资页时注入的额外 UI（避免改各国页面签名）。
+class BossSalarySettingsHook {
+  static Widget? leading;
+  static Widget? trailing;
+  static bool hideCompanyName = false;
+
+  /// 非空时覆盖 AppBar 标题，并隐藏换工作／薪资履历。
+  static String? title;
+}
+
 /// 薪资设置页通用外壳：AppBar + 滚动内容 + 生效日期 + 倍率区 + 底部保存。
 class SalarySettingsScaffold extends StatefulWidget {
   const SalarySettingsScaffold({
@@ -240,14 +250,17 @@ class _SalarySettingsScaffoldState extends State<SalarySettingsScaffold> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          widget.isNewJob
-              ? l10n.appBarTitleNewJobSalarySettings
-              : l10n.appBarTitleSalarySettings,
+          BossSalarySettingsHook.title ??
+              (widget.isNewJob
+                  ? l10n.appBarTitleNewJobSalarySettings
+                  : l10n.appBarTitleSalarySettings),
           style: AppText.pageTitle.copyWith(color: Colors.white),
         ),
         centerTitle: true,
         actions: [
-          if (_showChangeJob && !widget.isNewJob)
+          if (BossSalarySettingsHook.title == null &&
+              _showChangeJob &&
+              !widget.isNewJob)
             IconButton(
               tooltip: l10n.btnChangeJob,
               icon: const Icon(Icons.swap_horiz, color: Colors.white),
@@ -256,7 +269,7 @@ class _SalarySettingsScaffoldState extends State<SalarySettingsScaffold> {
                 _openChangeJobPage();
               },
             ),
-          if (!widget.isNewJob)
+          if (BossSalarySettingsHook.title == null && !widget.isNewJob)
             IconButton(
               tooltip: l10n.appBarTitleSalaryHistory,
               icon: const Icon(Icons.history, color: Colors.white),
@@ -284,11 +297,15 @@ class _SalarySettingsScaffoldState extends State<SalarySettingsScaffold> {
                       behavior: HitTestBehavior.translucent,
                       onTap: () =>
                           FocusManager.instance.primaryFocus?.unfocus(),
-                      child: Padding(
+                        child: Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (BossSalarySettingsHook.leading != null) ...[
+                              BossSalarySettingsHook.leading!,
+                              const SizedBox(height: 16),
+                            ],
                             ...widget.children,
                             if (widget.showEffectiveDate) ...[
                               const SizedBox(height: 24),
@@ -301,6 +318,10 @@ class _SalarySettingsScaffoldState extends State<SalarySettingsScaffold> {
                             if (widget.rateSection != null) ...[
                               const SizedBox(height: 24),
                               widget.rateSection!,
+                            ],
+                            if (BossSalarySettingsHook.trailing != null) ...[
+                              const SizedBox(height: 24),
+                              BossSalarySettingsHook.trailing!,
                             ],
                           ],
                         ),

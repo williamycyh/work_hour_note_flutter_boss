@@ -754,12 +754,43 @@ CREATE INDEX IF NOT EXISTS idx_allowance_deleted ON allowance_items(is_deleted)
     BackupStatusNotifier.notifyChanged();
   }
 
+  /// 未删除的全部出勤纪录（不按工时制度过滤）。
+  Future<List<WorkRecord>> getAllRecords() async {
+    final db = await instance.database;
+    final result = await db.query(
+      'work_records',
+      where: 'is_deleted = 0',
+      orderBy: 'date DESC, start_time DESC',
+    );
+    return result.map((json) => WorkRecord.fromMap(json)).toList();
+  }
+
+  /// 按制度读取；仅在明确需要单制度数据时使用。
   Future<List<WorkRecord>> getRecords(int systemType) async {
     final db = await instance.database;
     final result = await db.query(
       'work_records',
       where: 'system_type = ? AND is_deleted = 0',
       whereArgs: [systemType],
+      orderBy: 'date DESC, start_time DESC',
+    );
+
+    return result.map((json) => WorkRecord.fromMap(json)).toList();
+  }
+
+  /// 日期范围内全部出勤纪录（不按工时制度过滤）。
+  Future<List<WorkRecord>> getAllRecordsByDateRange(
+    DateTime start,
+    DateTime end,
+  ) async {
+    final db = await instance.database;
+    final startStr = start.toIso8601String().split('T')[0];
+    final endStr = end.toIso8601String().split('T')[0];
+
+    final result = await db.query(
+      'work_records',
+      where: 'is_deleted = 0 AND date >= ? AND date <= ?',
+      whereArgs: [startStr, endStr],
       orderBy: 'date DESC, start_time DESC',
     );
 

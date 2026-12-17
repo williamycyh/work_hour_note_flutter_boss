@@ -148,24 +148,29 @@ class _StatisticsPageState extends State<StatisticsPage>
   Future<void> _loadAllData() async {
     setState(() => _isLoading = true);
 
-    // 1. 获取用户在设置中选择的工时制度类型
+    // 1. 当前制度只影响「算/展示侧重」；纪录一次查出、再按类型分桶。
     _activeSystemType = await _prefHelper.getWorkSystemType();
-
-    // 2. 加载所有制度的记录和配置
-    _overtimeRecords = await _prefHelper
-        .getRecordsByType(WorkSystemConstants.monthlySalaryOvertimeOnly);
+    final allRecords = await _prefHelper.getRecords();
+    _overtimeRecords = allRecords
+        .where((r) =>
+            r.systemType == WorkSystemConstants.monthlySalaryOvertimeOnly)
+        .toList();
     _overtimeConfig = await SalaryConfig.load();
 
-    _hourlyRecords =
-        await _prefHelper.getRecordsByType(WorkSystemConstants.hourlyWage);
+    _hourlyRecords = allRecords
+        .where((r) => r.systemType == WorkSystemConstants.hourlyWage)
+        .toList();
     _hourlyConfig = await SalaryConfig.load();
 
-    _comprehensiveRecords =
-        await _prefHelper.getRecordsByType(WorkSystemConstants.fullTimeRecord);
+    _comprehensiveRecords = allRecords
+        .where((r) => r.systemType == WorkSystemConstants.fullTimeRecord)
+        .toList();
     _comprehensiveConfig = await SalaryConfig.load();
 
-    _monthlyThresholdRecords = await _prefHelper
-        .getRecordsByType(WorkSystemConstants.monthlyThresholdOvertime);
+    _monthlyThresholdRecords = allRecords
+        .where((r) =>
+            r.systemType == WorkSystemConstants.monthlyThresholdOvertime)
+        .toList();
     _monthlyThresholdConfig = await SalaryConfig.load();
 
     final dialogConfig = await DialogFieldConfig.load();

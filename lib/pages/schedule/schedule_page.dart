@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../boss/boss_attendance.dart';
+import '../../boss/boss_strings.dart';
 import '../../l10n/app_localizations.dart';
 import '../../region/region_factory.dart';
 import '../../utils/app_colors.dart';
@@ -12,7 +15,15 @@ import '../settings/shift_management_page.dart';
 
 /// 排班页：月历、几天一轮 / 按星期排、改某一天、进入班别。
 class SchedulePage extends StatefulWidget {
-  const SchedulePage({super.key});
+  const SchedulePage({
+    super.key,
+    this.bossMode = false,
+    this.employeeName,
+  });
+
+  /// 老板端打开时：班次模板走门店统一入口，可分享该员工班表。
+  final bool bossMode;
+  final String? employeeName;
 
   @override
   State<SchedulePage> createState() => _SchedulePageState();
@@ -53,9 +64,57 @@ class _SchedulePageState extends State<SchedulePage> {
     setState(() => _roster = roster);
   }
 
+  Future<void> _shareEmployeeWeek() async {
+    final s = BossStrings.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final name = (widget.employeeName ?? '').trim().isEmpty
+        ? '—'
+        : widget.employeeName!.trim();
+    final weekStartWeekday = _weekStart;
+    final today = DateTime.now();
+    final start = bossWeekStart(
+      DateTime(today.year, today.month, today.day),
+      weekStartWeekday,
+    );
+    final days = List<DateTime>.generate(
+      7,
+      (i) => DateTime(start.year, start.month, start.day + i),
+    );
+    final locale = Localizations.localeOf(context).toString();
+    final range =
+        '${DateFormat.Md(locale).format(days.first)} – ${DateFormat.Md(locale).format(days.last)}';
+    String short(DaySchedule plan) {
+      if (!plan.scheduled) return '·';
+      if (plan.rest) return l10n.scheduleRestMark;
+      if (plan.shiftId == null) return '班';
+      final label = ShiftStore.labelForId(l10n, _shifts ?? _fallbackShifts(), plan.shiftId!);
+      final t = label.trim();
+      if (t.isEmpty) return '班';
+      final first = String.fromCharCode(t.runes.first);
+      if (first.codeUnitAt(0) > 0x2E80) return first;
+      return t.length <= 3 ? t : t.substring(0, 3);
+    }
+
+    final buf = StringBuffer()
+      ..writeln(s.shareEmployeeWeek(name))
+      ..writeln(range)
+      ..writeln(days.map((d) {
+        // weekday short via BossStrings
+        return s.weekdayShort(d.weekday);
+      }).join(' '));
+    final cells = [for (final d in days) short(_roster.resolve(d))];
+    buf.writeln('$name：${cells.join(' ')}');
+    await Share.share(buf.toString());
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final s = BossStrings.of(context);
+    final title = widget.bossMode &&
+            (widget.employeeName ?? '').trim().isNotEmpty
+        ? widget.employeeName!.trim()
+        : l10n.schedulePageTitle;
     return Scaffold(
       backgroundColor: AppColors.backgroundCanvas,
       appBar: AppBar(
@@ -66,18 +125,25 @@ class _SchedulePageState extends State<SchedulePage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          l10n.schedulePageTitle,
+          title,
           style: AppText.pageTitle.copyWith(color: Colors.white),
         ),
         centerTitle: true,
         actions: [
-          TextButton(
-            onPressed: _openShiftTypes,
-            child: Text(
-              l10n.scheduleShiftTypes,
-              style: AppText.button.copyWith(color: Colors.white, fontSize: 16),
+          if (widget.bossMode)
+            IconButton(
+              tooltip: s.shareWeekSchedule,
+              onPressed: _loading ? null : _shareEmployeeWeek,
+              icon: const Icon(Icons.share_outlined, color: Colors.white),
+            )
+          else
+            TextButton(
+              onPressed: _openShiftTypes,
+              child: Text(
+                l10n.scheduleShiftTypes,
+                style: AppText.button.copyWith(color: Colors.white, fontSize: 16),
+              ),
             ),
-          ),
         ],
       ),
       body: _loading
@@ -86,8 +152,17 @@ class _SchedulePageState extends State<SchedulePage> {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               children: [
                 _buildCalendarCard(l10n),
-                const SizedBox(height: 12),
-                _buildRuleCard(l10n),
+                if (widget.bossMode) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    BossStrings.of(context).personalScheduleBossHint,
+                    style: AppText.bodySecondary,
+                    textAlign: TextAlign.center,
+                  ),
+                ] else ...[
+                  const SizedBox(height: 12),
+                  _buildRuleCard(l10n),
+                ],
               ],
             ),
     );
@@ -449,6 +524,10 @@ class _SchedulePageState extends State<SchedulePage> {
   }
 
   Future<void> _editDay(DateTime day) async {
+    if (widget.bossMode) {
+      await _editDayBoss(day);
+      return;
+    }
     final plan = _roster.resolve(day);
     final result = await showModalBottomSheet<_DayEdit>(
       context: context,
@@ -501,6 +580,168 @@ class _SchedulePageState extends State<SchedulePage> {
       _DayEditKind.follow => _roster.withException(day, null),
     };
     await _save(next);
+  }
+
+  /// 老板端：只改当天班别，和门店周表同一套数据，不再走个人「规则」。
+  Future<void> _editDayBoss(DateTime day) async {
+    final plan = _roster.resolve(day);
+    final shifts = _shifts;
+    final s = BossStrings.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final workIds = shifts == null
+        ? ShiftStore.builtinIds.where((id) => id != ShiftStore.idRest).toList()
+        : ShiftStore.enabledIdsInOrder(shifts)
+            .where((id) => id != ShiftStore.idRest)
+            .toList();
+    final visible = workIds.isEmpty
+        ? ShiftStore.builtinIds.where((id) => id != ShiftStore.idRest).toList()
+        : workIds;
+
+    final picked = await showModalBottomSheet<_DayEdit>(
+      context: context,
+      backgroundColor: AppColors.backgroundWhite,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (ctx) {
+        final locale = Localizations.localeOf(context).toString();
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  DateFormat.MMMEd(locale).format(day),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  s.schedulePickTitle,
+                  style: AppText.bodySecondary.copyWith(fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: Text(s.stampRest),
+                      selected: plan.scheduled && plan.rest,
+                      selectedColor: const Color(0xFF9CA3AF),
+                      labelStyle: TextStyle(
+                        color: plan.scheduled && plan.rest
+                            ? Colors.white
+                            : AppColors.textPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      onSelected: (_) => Navigator.pop(
+                        ctx,
+                        const _DayEdit(_DayEditKind.rest),
+                      ),
+                    ),
+                    for (final id in visible)
+                      ChoiceChip(
+                        label: Text(
+                          shifts == null
+                              ? id
+                              : ShiftStore.labelForId(l10n, shifts, id),
+                        ),
+                        selected: plan.scheduled &&
+                            !plan.rest &&
+                            plan.shiftId == id,
+                        selectedColor: shifts == null
+                            ? AppColors.primary
+                            : ShiftStore.colorForId(shifts, id),
+                        labelStyle: TextStyle(
+                          color: plan.scheduled &&
+                                  !plan.rest &&
+                                  plan.shiftId == id
+                              ? Colors.white
+                              : AppColors.textPrimary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        onSelected: (_) => Navigator.pop(
+                          ctx,
+                          _DayEdit(_DayEditKind.work, shiftId: id),
+                        ),
+                      ),
+                  ],
+                ),
+                if (plan.scheduled)
+                  TextButton(
+                    onPressed: () => Navigator.pop(
+                      ctx,
+                      const _DayEdit(_DayEditKind.clear),
+                    ),
+                    child: Text(s.scheduleClearDay),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (picked == null) return;
+
+    final ScheduleRoster next;
+    switch (picked.kind) {
+      case _DayEditKind.rest:
+        next = _roster.withException(
+          day,
+          const ScheduleException(kind: 'rest'),
+        );
+      case _DayEditKind.work:
+        final id = picked.shiftId!;
+        final snap = _snapshotForShift(id);
+        next = _roster.withException(
+          day,
+          ScheduleException(
+            kind: 'work',
+            shiftId: id,
+            minutes: snap.minutes,
+            startTime: snap.startTime,
+            endTime: snap.endTime,
+          ),
+        );
+      case _DayEditKind.clear:
+        next = _roster.hasRule
+            ? _roster.withException(
+                day, const ScheduleException(kind: 'clear'))
+            : _roster.withException(day, null);
+      case _DayEditKind.follow:
+        next = _roster.withException(day, null);
+    }
+    await _save(next);
+  }
+
+  ({String? startTime, String? endTime, int? minutes}) _snapshotForShift(
+    String? shiftId,
+  ) {
+    if (shiftId == null || _shifts == null) {
+      return (startTime: null, endTime: null, minutes: null);
+    }
+    final start = ShiftStore.defaultStartTimeForId(_shifts!, shiftId);
+    final end = ShiftStore.defaultEndTimeForId(_shifts!, shiftId);
+    if (start == null || end == null) {
+      return (
+        startTime: start == null ? null : ShiftStore.formatTimeOfDay(start),
+        endTime: end == null ? null : ShiftStore.formatTimeOfDay(end),
+        minutes: null,
+      );
+    }
+    var sm = start.hour * 60 + start.minute;
+    var em = end.hour * 60 + end.minute;
+    if (em <= sm) em += 24 * 60;
+    return (
+      startTime: ShiftStore.formatTimeOfDay(start),
+      endTime: ShiftStore.formatTimeOfDay(end),
+      minutes: em - sm,
+    );
   }
 
   bool _sameAsRule(

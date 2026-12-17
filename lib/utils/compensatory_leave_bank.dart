@@ -222,12 +222,7 @@ class CompensatoryLeaveBank {
   }
 
   static Future<List<WorkRecord>> loadUseRecords() async {
-    final pref = PrefHelper();
-    final types = RegionFactory.current.supportedWorkSystemTypes;
-    final all = <WorkRecord>[];
-    for (final t in types) {
-      all.addAll(await pref.getRecordsByType(t));
-    }
+    final all = await PrefHelper().getRecords();
     final filtered = all
         .where((r) =>
             r.leaveType == Constants.leaveCompensatory &&
@@ -261,12 +256,7 @@ class CompensatoryLeaveBank {
     int? year,
     int? month,
   }) async {
-    final pref = PrefHelper();
-    final types = RegionFactory.current.supportedWorkSystemTypes;
-    final all = <WorkRecord>[];
-    for (final t in types) {
-      all.addAll(await pref.getRecordsByType(t));
-    }
+    final all = await PrefHelper().getRecords();
     final result = <WorkRecord>[];
     for (final r in all) {
       if (year != null && r.date.year != year) continue;

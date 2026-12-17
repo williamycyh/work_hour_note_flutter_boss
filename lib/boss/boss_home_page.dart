@@ -6,10 +6,12 @@ import '../utils/app_text.dart';
 import '../utils/number_format_helper.dart';
 import '../pages/calendar/calendar_page.dart';
 import 'boss_attendance.dart';
+import 'boss_company_config.dart';
 import 'boss_employee_detail_page.dart';
-import 'boss_employee_edit_sheet.dart';
 import 'boss_clock_in_page.dart';
 import 'boss_record_actions.dart';
+import 'boss_salary_nav.dart';
+import 'boss_settings_page.dart';
 import 'boss_strings.dart';
 import 'boss_ui_bits.dart';
 import 'boss_workspace.dart';
@@ -73,9 +75,13 @@ class _BossHomePageState extends State<BossHomePage> {
       return;
     }
     try {
+      final systemType = await BossCompanyConfig.resolvedWorkSystemType();
       await Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => CalendarPage(employeeName: o.employee.name),
+          builder: (_) => CalendarPage(
+            employeeName: o.employee.name,
+            recordsSystemType: systemType,
+          ),
         ),
       );
     } finally {
@@ -111,10 +117,16 @@ class _BossHomePageState extends State<BossHomePage> {
   }
 
   Future<void> _addEmployee() async {
-    final created = await showBossEmployeeEditSheet(context);
-    if (created != null && mounted) {
-      await _openEmployee(created.id);
-    }
+    final created = await addBossEmployeeAndOpenSalary(context);
+    if (created == null || !mounted) return;
+    await _openEmployee(created.id);
+  }
+
+  Future<void> _openSettings() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const BossSettingsPage()),
+    );
+    if (mounted) await _reload();
   }
 
   Future<void> _editStoreName() async {
@@ -185,6 +197,13 @@ class _BossHomePageState extends State<BossHomePage> {
                     icon: const Icon(Icons.add_circle_outline,
                         color: AppColors.primary, size: 28),
                   ),
+                  IconButton(
+                    tooltip: s.settingsTitle,
+                    onPressed: _openSettings,
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.settings_outlined,
+                        color: AppColors.textSecondary, size: 26),
+                  ),
                 ],
               ),
             ),
@@ -207,8 +226,55 @@ class _BossHomePageState extends State<BossHomePage> {
     );
   }
 
+  /// 本月统计卡片（无员工时也展示，数字为 0）。
+  Widget _monthStatsCard(BossStrings s, double hours, double ot, double est) {
+    final fmtH = NumberFormatHelper.formatDisplayHours;
+    final fmtA = NumberFormatHelper.formatAmount;
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: widget.onOpenStats,
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: AppColors.primary,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(s.monthOverview,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600)),
+                ),
+                Text(s.viewStats,
+                    style:
+                        const TextStyle(color: Colors.white70, fontSize: 12)),
+                const Icon(Icons.chevron_right,
+                    color: Colors.white70, size: 18),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                _metric(s.totalWorkHours, fmtH(hours) + 'h'),
+                _metric(s.totalOvertimeHours, fmtH(ot) + 'h'),
+                _metric(s.estimatedPay, fmtA(est)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   List<Widget> _empty(BossStrings s) => [
-        const SizedBox(height: 48),
+        _monthStatsCard(s, 0, 0, 0),
+        const SizedBox(height: 40),
         Icon(Icons.groups_outlined,
             size: 56, color: AppColors.primary.withValues(alpha: 0.6)),
         const SizedBox(height: 12),
@@ -266,48 +332,9 @@ class _BossHomePageState extends State<BossHomePage> {
       }
     }
     final fmtH = NumberFormatHelper.formatDisplayHours;
-    final fmtA = NumberFormatHelper.formatAmount;
 
     return [
-      // 本月统计（置顶）
-      InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: widget.onOpenStats,
-        child: Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(s.monthOverview,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600)),
-                  ),
-                  Text(s.viewStats,
-                      style: const TextStyle(color: Colors.white70, fontSize: 12)),
-                  const Icon(Icons.chevron_right, color: Colors.white70, size: 18),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  _metric(s.totalWorkHours, fmtH(hours) + 'h'),
-                  _metric(s.totalOvertimeHours, fmtH(ot) + 'h'),
-                  _metric(s.estimatedPay, fmtA(est)),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+      _monthStatsCard(s, hours, ot, est),
 
       // 今日出勤
       const SizedBox(height: 12),

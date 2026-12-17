@@ -10,11 +10,13 @@ import 'contract_salary_common_section.dart';
 class ContractSalarySettingsPage extends StatefulWidget {
   final ContractRegionProfile profile;
   final bool isNewJob;
+  final bool showOvertimeRates;
 
   const ContractSalarySettingsPage({
     super.key,
     required this.profile,
     this.isNewJob = false,
+    this.showOvertimeRates = true,
   });
 
   @override
@@ -70,7 +72,9 @@ class _ContractSalarySettingsPageState extends State<ContractSalarySettingsPage>
           hourlyAutoCalcHintBuilder: _hourlyAutoCalcHint,
         ),
       ],
-      rateSection: ContractSalaryCommonSection(profile: widget.profile),
+      rateSection: widget.showOvertimeRates
+          ? ContractSalaryCommonSection(profile: widget.profile)
+          : null,
     );
   }
 }

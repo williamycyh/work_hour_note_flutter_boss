@@ -89,9 +89,7 @@ class AiWorkTools {
     Map<String, Object?> args,
   ) async {
     final date = _parseDate(args['date']) ?? DateTime.now();
-    final systemType = await _pref.getWorkSystemType();
-    final records = await DatabaseHelper.instance.getRecordsByDateRange(
-      systemType,
+    final records = await DatabaseHelper.instance.getAllRecordsByDateRange(
       date,
       date,
     );
@@ -136,9 +134,7 @@ class AiWorkTools {
       return {'error': 'Date range too large; max 31 days. Use summarize_period for totals.'};
     }
 
-    final systemType = await _pref.getWorkSystemType();
-    final records = await DatabaseHelper.instance.getRecordsByDateRange(
-      systemType,
+    final records = await DatabaseHelper.instance.getAllRecordsByDateRange(
       start,
       end,
     );
@@ -184,9 +180,7 @@ class AiWorkTools {
       end = DateTime(now.year, now.month + 1, 0);
     }
 
-    final systemType = await _pref.getWorkSystemType();
-    final records = await DatabaseHelper.instance.getRecordsByDateRange(
-      systemType,
+    final records = await DatabaseHelper.instance.getAllRecordsByDateRange(
       start,
       end,
     );
@@ -278,8 +272,7 @@ class AiWorkTools {
         emergencyArg != null ||
         workDayTypeArg != null;
 
-    final dayRecords = await DatabaseHelper.instance.getRecordsByDateRange(
-      systemType,
+    final dayRecords = await DatabaseHelper.instance.getAllRecordsByDateRange(
       day,
       day,
     );

@@ -7,9 +7,14 @@ import '../../widgets/salary_settings/salary_settings_scaffold.dart';
 import '../../utils/number_format_helper.dart';
 
 class TwSalarySettingsPage extends StatefulWidget {
-  const TwSalarySettingsPage({super.key, this.isNewJob = false});
+  const TwSalarySettingsPage({
+    super.key,
+    this.isNewJob = false,
+    this.showOvertimeRates = true,
+  });
 
   final bool isNewJob;
+  final bool showOvertimeRates;
 
   @override
   State<TwSalarySettingsPage> createState() => _TwSalarySettingsPageState();
@@ -60,7 +65,8 @@ class _TwSalarySettingsPageState extends State<TwSalarySettingsPage> {
           hourlyAutoCalcHintBuilder: _hourlyAutoCalcHint,
         ),
       ],
-      rateSection: const SalaryCommonSection(),
+      rateSection:
+          widget.showOvertimeRates ? const SalaryCommonSection() : null,
     );
   }
 }

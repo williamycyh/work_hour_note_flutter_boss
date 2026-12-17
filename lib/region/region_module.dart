@@ -283,7 +283,11 @@ abstract class RegionModule {
 
   /// 薪资设置页（各地区独立实现）。
   /// [isNewJob] 为 true 时进入「换工作」空白设定页。
-  Widget buildSalarySettingsPage({bool isNewJob = false});
+  /// [showOvertimeRates] 为 false 时不显示加班倍率（老板版员工底薪页：倍率归公司设定）。
+  Widget buildSalarySettingsPage({
+    bool isNewJob = false,
+    bool showOvertimeRates = true,
+  });
 
   /// 时薪制 / 月薪制共用的薪资规则区（加班费率等）
   /// 月薪薪资设定页使用；时薪工作费率在工作详情页编辑。

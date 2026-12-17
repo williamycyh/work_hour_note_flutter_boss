@@ -144,4 +144,37 @@ class BossCompanyConfig {
       'work_system_type': {'t': 'i', 'v': system},
     };
   }
+
+  /// 把公司种子里的加班倍率写回当前激活的 prefs（员工空间）。
+  static Future<void> applyOtSeedToActivePrefs() async {
+    final seed = await employeeSeedSnapshot();
+    final prefs = await SharedPreferences.getInstance();
+    for (final entry in seed.entries) {
+      if (!_shouldSeedKey(entry.key)) continue;
+      final item = entry.value;
+      if (item is! Map) continue;
+      final map = Map<String, dynamic>.from(item);
+      final v = map['v'];
+      switch (map['t']) {
+        case 'b':
+          await prefs.setBool(entry.key, v as bool);
+          break;
+        case 'i':
+          await prefs.setInt(entry.key, (v as num).toInt());
+          break;
+        case 'd':
+          await prefs.setDouble(entry.key, (v as num).toDouble());
+          break;
+        case 's':
+          await prefs.setString(entry.key, v as String);
+          break;
+        case 'l':
+          await prefs.setStringList(
+            entry.key,
+            (v as List).map((e) => e.toString()).toList(),
+          );
+          break;
+      }
+    }
+  }
 }

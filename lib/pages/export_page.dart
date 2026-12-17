@@ -666,8 +666,8 @@ class _ExportPageState extends State<ExportPage> {
         return;
       }
 
-      final records = await DatabaseHelper.instance.getRecordsByDateRange(
-        widget.systemType,
+      // 导出按日期取全部出勤，不按制度过滤；systemType 只影响栏位模板。
+      final records = await DatabaseHelper.instance.getAllRecordsByDateRange(
         _startDate,
         _endDate,
       );

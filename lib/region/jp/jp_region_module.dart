@@ -145,8 +145,14 @@ class JpRegionModule extends RegionModule {
   // === 薪资设置页 ===
 
   @override
-  Widget buildSalarySettingsPage({bool isNewJob = false}) =>
-      JpSalarySettingsPage(isNewJob: isNewJob);
+  Widget buildSalarySettingsPage({
+    bool isNewJob = false,
+    bool showOvertimeRates = true,
+  }) =>
+      JpSalarySettingsPage(
+        isNewJob: isNewJob,
+        showOvertimeRates: showOvertimeRates,
+      );
 
   @override
   Widget buildSalaryCommonSection(BuildContext context) =>

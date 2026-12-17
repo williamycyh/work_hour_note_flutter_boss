@@ -362,8 +362,14 @@ class TwRegionModule extends RegionModule {
       };
 
   @override
-  Widget buildSalarySettingsPage({bool isNewJob = false}) =>
-      TwSalarySettingsPage(isNewJob: isNewJob);
+  Widget buildSalarySettingsPage({
+    bool isNewJob = false,
+    bool showOvertimeRates = true,
+  }) =>
+      TwSalarySettingsPage(
+        isNewJob: isNewJob,
+        showOvertimeRates: showOvertimeRates,
+      );
 
   @override
   Widget buildSalaryCommonSection(BuildContext context) =>

@@ -398,8 +398,14 @@ class SgRegionModule extends RegionModule {
       };
 
   @override
-  Widget buildSalarySettingsPage({bool isNewJob = false}) =>
-      SgSalarySettingsPage(isNewJob: isNewJob);
+  Widget buildSalarySettingsPage({
+    bool isNewJob = false,
+    bool showOvertimeRates = true,
+  }) =>
+      SgSalarySettingsPage(
+        isNewJob: isNewJob,
+        showOvertimeRates: showOvertimeRates,
+      );
 
   @override
   Widget buildSalaryCommonSection(BuildContext context) =>

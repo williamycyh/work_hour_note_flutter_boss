@@ -7,9 +7,14 @@ import '../../widgets/salary_settings/salary_settings_scaffold.dart';
 import '../../utils/number_format_helper.dart';
 
 class IdSalarySettingsPage extends StatefulWidget {
-  const IdSalarySettingsPage({super.key, this.isNewJob = false});
+  const IdSalarySettingsPage({
+    super.key,
+    this.isNewJob = false,
+    this.showOvertimeRates = true,
+  });
 
   final bool isNewJob;
+  final bool showOvertimeRates;
 
   @override
   State<IdSalarySettingsPage> createState() => _IdSalarySettingsPageState();
@@ -69,7 +74,8 @@ class _IdSalarySettingsPageState extends State<IdSalarySettingsPage> {
           hourlyAutoCalcHintBuilder: _hourlyAutoCalcHint,
         ),
       ],
-      rateSection: const SalaryCommonSection(),
+      rateSection:
+          widget.showOvertimeRates ? const SalaryCommonSection() : null,
     );
   }
 }

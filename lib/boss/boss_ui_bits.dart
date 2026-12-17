@@ -71,11 +71,14 @@ class BossAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final name = employee.name.trim();
+    final letter =
+        name.isEmpty ? '?' : String.fromCharCode(name.runes.first);
     return CircleAvatar(
       radius: radius,
       backgroundColor: AppColors.primary.withValues(alpha: 0.12),
       child: Text(
-        employee.name.isEmpty ? '?' : employee.name.characters.first,
+        letter,
         style: TextStyle(
           color: AppColors.primary,
           fontWeight: FontWeight.w700,

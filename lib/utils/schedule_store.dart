@@ -63,6 +63,8 @@ class ScheduleException {
     this.minutes,
     this.shiftId,
     this.shiftId2,
+    this.startTime,
+    this.endTime,
   });
 
   final String kind;
@@ -70,11 +72,17 @@ class ScheduleException {
   final String? shiftId;
   final String? shiftId2;
 
+  /// 写入时的上下班时间快照 `HH:mm`；改班次模板不会改已写入的例外。
+  final String? startTime;
+  final String? endTime;
+
   Map<String, dynamic> toJson() => {
         'kind': kind,
         if (minutes != null) 'minutes': minutes,
         if (shiftId != null) 'shiftId': shiftId,
         if (shiftId2 != null) 'shiftId2': shiftId2,
+        if (startTime != null) 'startTime': startTime,
+        if (endTime != null) 'endTime': endTime,
       };
 
   static ScheduleException? fromJson(Object? raw) {
@@ -85,11 +93,15 @@ class ScheduleException {
     final minutes = raw['minutes'];
     final shiftId = raw['shiftId'];
     final shiftId2 = raw['shiftId2'];
+    final startTime = raw['startTime'];
+    final endTime = raw['endTime'];
     return ScheduleException(
       kind: kind,
       minutes: minutes is int ? minutes : null,
       shiftId: shiftId is String && shiftId.isNotEmpty ? shiftId : null,
       shiftId2: shiftId2 is String && shiftId2.isNotEmpty ? shiftId2 : null,
+      startTime: startTime is String && startTime.isNotEmpty ? startTime : null,
+      endTime: endTime is String && endTime.isNotEmpty ? endTime : null,
     );
   }
 }
@@ -101,6 +113,8 @@ class DaySchedule {
     required this.minutes,
     required this.shiftId,
     this.shiftId2,
+    this.startTime,
+    this.endTime,
     required this.fromException,
   });
 
@@ -109,6 +123,8 @@ class DaySchedule {
   final int minutes;
   final String? shiftId;
   final String? shiftId2;
+  final String? startTime;
+  final String? endTime;
   final bool fromException;
 
   static const none = DaySchedule(
@@ -415,6 +431,8 @@ class ScheduleRoster {
         minutes: exception.minutes ?? segment?.plannedMinutes ?? 10 * 60,
         shiftId: exception.shiftId ?? segment?.defaultShiftId ?? ShiftStore.idMorning,
         shiftId2: exception.shiftId2,
+        startTime: exception.startTime,
+        endTime: exception.endTime,
         fromException: true,
       );
     }
@@ -501,7 +519,8 @@ List<ScheduleSlot> _cycleFromJson(Map<String, dynamic> json, String legacyShift)
 
 Map<int, String> _weekdayShiftsFromJson(Map<String, dynamic> json, String legacyShift) {
   final raw = json['weekdayShifts'];
-  if (raw is Map && raw.isNotEmpty) {
+  if (raw is Map) {
+    if (raw.isEmpty) return {};
     final shifts = <int, String>{};
     for (final entry in raw.entries) {
       final day = int.tryParse('${entry.key}');

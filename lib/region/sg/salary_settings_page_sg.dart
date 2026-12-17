@@ -10,9 +10,14 @@ import 'sg_labels.dart';
 import 'sg_salary_params.dart';
 
 class SgSalarySettingsPage extends StatefulWidget {
-  const SgSalarySettingsPage({super.key, this.isNewJob = false});
+  const SgSalarySettingsPage({
+    super.key,
+    this.isNewJob = false,
+    this.showOvertimeRates = true,
+  });
 
   final bool isNewJob;
+  final bool showOvertimeRates;
 
   @override
   State<SgSalarySettingsPage> createState() => _SgSalarySettingsPageState();
@@ -237,7 +242,8 @@ class _SgSalarySettingsPageState extends State<SgSalarySettingsPage> {
           ),
         ],
       ],
-      rateSection: const SalaryCommonSection(),
+      rateSection:
+          widget.showOvertimeRates ? const SalaryCommonSection() : null,
     );
   }
 }

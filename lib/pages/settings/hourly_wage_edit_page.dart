@@ -20,11 +20,45 @@ class HourlyWageEditPage extends StatefulWidget {
   final int? listIndex;
   final int existingJobCount;
 
+  /// 新增时预填工作名称（老板版用员工姓名）。
+  final String? initialName;
+
+  /// 锁定工作名称不可改（老板版：固定为员工姓名）。
+  final bool lockJobName;
+
+  /// 名称字段标签（老板版新建时用「员工姓名」）。
+  final String? nameFieldLabel;
+
+  /// 老板版员工薪资：改标题、按时薪／按日薪文案，并隐藏本页加班倍率。
+  final bool forBossEmployee;
+  final String? bossTitle;
+  final String? bossWageModeHourlyLabel;
+  final String? bossWageModeDailyLabel;
+
+  /// 老板版：姓名下方的职务／备注等。
+  final Widget? bossLeading;
+
+  /// 老板版：薪资内容下方的额外入口（如跳转公司加班倍率）。
+  final Widget? bossTrailing;
+
+  /// 新增时默认进入日薪模式（否则为时薪）。
+  final bool initialDailyWageMode;
+
   const HourlyWageEditPage({
     super.key,
     this.job,
     this.listIndex,
     required this.existingJobCount,
+    this.initialName,
+    this.lockJobName = false,
+    this.nameFieldLabel,
+    this.forBossEmployee = false,
+    this.bossTitle,
+    this.bossWageModeHourlyLabel,
+    this.bossWageModeDailyLabel,
+    this.bossLeading,
+    this.bossTrailing,
+    this.initialDailyWageMode = false,
   });
 
   bool get isEditing => job != null;
@@ -66,7 +100,11 @@ class _HourlyWageEditPageState extends State<HourlyWageEditPage> {
     final weeklyConfig =
         KoWeeklyHolidayAllowanceConfig.fromJobMap(job ?? const {});
 
-    _nameController = TextEditingController(text: job?['name'] ?? '');
+    _nameController = TextEditingController(
+      text: widget.lockJobName
+          ? (widget.initialName ?? job?['name'] ?? '')
+          : (job?['name'] ?? widget.initialName ?? ''),
+    );
     _agreedWageController = TextEditingController(
       text: job?['agreedHourlyWage'] != null
           ? NumberFormatHelper.formatAmountDisplayField(
@@ -108,10 +146,12 @@ class _HourlyWageEditPageState extends State<HourlyWageEditPage> {
       text: _formatWeeklyHours(weeklyConfig.contractedHoursPerWeek),
     );
 
-    // 日薪模式：读取已存储的 dailyWage / standardHoursPerDay
+    // 日薪模式：读取已存储的 dailyWage / standardHoursPerDay；新增可默认日薪
     final savedDailyWage = (job?['dailyWage'] as num?)?.toDouble();
     final savedStdHours = (job?['standardHoursPerDay'] as num?)?.toDouble();
-    _isDailyWageMode = savedDailyWage != null && savedDailyWage > 0;
+    _isDailyWageMode = job != null
+        ? (savedDailyWage != null && savedDailyWage > 0)
+        : widget.initialDailyWageMode;
     _dailyWageController = TextEditingController(
       text: _isDailyWageMode
           ? NumberFormatHelper.formatAmountDisplayField(savedDailyWage!)
@@ -169,17 +209,21 @@ class _HourlyWageEditPageState extends State<HourlyWageEditPage> {
       h % 1 == 0 ? h.toInt().toString() : h.toStringAsFixed(1);
 
   Widget _buildWageModeToggle(AppLocalizations l10n) {
+    final hourlyLabel =
+        widget.bossWageModeHourlyLabel ?? l10n.labelWageModeHourly;
+    final dailyLabel =
+        widget.bossWageModeDailyLabel ?? l10n.labelWageModeDaily;
     return SizedBox(
       width: double.infinity,
       child: SegmentedButton<bool>(
         segments: [
           ButtonSegment<bool>(
             value: false,
-            label: Text(l10n.labelWageModeHourly),
+            label: Text(hourlyLabel),
           ),
           ButtonSegment<bool>(
             value: true,
-            label: Text(l10n.labelWageModeDaily),
+            label: Text(dailyLabel),
           ),
         ],
         selected: {_isDailyWageMode},
@@ -448,9 +492,10 @@ class _HourlyWageEditPageState extends State<HourlyWageEditPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          widget.isEditing
-              ? l10n.dialogEditHourlyWageTitle
-              : l10n.dialogAddHourlyWageTitle,
+          widget.bossTitle ??
+              (widget.isEditing
+                  ? l10n.dialogEditHourlyWageTitle
+                  : l10n.dialogAddHourlyWageTitle),
           style: AppText.pageTitle.copyWith(color: Colors.white),
         ),
         centerTitle: true,
@@ -459,16 +504,22 @@ class _HourlyWageEditPageState extends State<HourlyWageEditPage> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
         children: [
           _sectionCard(
-            title: l10n.labelJobName,
+            title: widget.nameFieldLabel ?? l10n.labelJobName,
             children: [
               TextField(
                 controller: _nameController,
+                readOnly: widget.lockJobName,
+                enableInteractiveSelection: !widget.lockJobName,
                 decoration: _fieldDecoration(
-                  label: l10n.labelJobName,
-                  hint: l10n.hintJobName,
+                  label: widget.nameFieldLabel ?? l10n.labelJobName,
+                  hint: widget.nameFieldLabel ?? l10n.hintJobName,
                 ),
-                autofocus: !widget.isEditing,
+                autofocus: !widget.isEditing && !widget.lockJobName,
               ),
+              if (widget.bossLeading != null) ...[
+                const SizedBox(height: 16),
+                widget.bossLeading!,
+              ],
               const SizedBox(height: 16),
               // 日薪 / 时薪 切换
               _buildWageModeToggle(l10n),
@@ -698,26 +749,32 @@ class _HourlyWageEditPageState extends State<HourlyWageEditPage> {
               ],
             ),
           ],
-          Builder(
-            builder: (context) {
-              final region = RegionFactory.current;
-              final editor = region.buildJobOvertimeRatesEditor(
-                jobRatesFields: _jobRatesFields,
-                onChanged: (next) => setState(() => _jobRatesFields = next),
-              );
-              if (editor == null) return const SizedBox.shrink();
-              return Padding(
-                padding: const EdgeInsets.only(top: 16),
-                child: region.jobOvertimeRatesEditorHasOwnSection
-                    ? editor
-                    : _sectionCard(
-                        title: l10n.labelOvertimeMultiplierSimple,
-                        titleSpacing: 12,
-                        children: [editor],
-                      ),
-              );
-            },
-          ),
+          // 老板版：加班倍率归公司设定，员工页不展示。
+          if (!widget.forBossEmployee)
+            Builder(
+              builder: (context) {
+                final region = RegionFactory.current;
+                final editor = region.buildJobOvertimeRatesEditor(
+                  jobRatesFields: _jobRatesFields,
+                  onChanged: (next) => setState(() => _jobRatesFields = next),
+                );
+                if (editor == null) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: region.jobOvertimeRatesEditorHasOwnSection
+                      ? editor
+                      : _sectionCard(
+                          title: l10n.labelOvertimeMultiplierSimple,
+                          titleSpacing: 12,
+                          children: [editor],
+                        ),
+                );
+              },
+            ),
+          if (widget.bossTrailing != null) ...[
+            const SizedBox(height: 16),
+            widget.bossTrailing!,
+          ],
         ],
       ),
       bottomNavigationBar: Container(

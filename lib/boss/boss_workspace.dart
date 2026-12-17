@@ -11,10 +11,14 @@ import 'package:uuid/uuid.dart';
 
 import '../db/database_helper.dart';
 import '../models/work_record.dart';
+import '../region/region_factory.dart';
 import '../utils/schedule_store.dart';
 import '../db/pref_helper.dart';
+import '../utils/app_sound.dart';
 import '../utils/break_deduction_config.dart';
 import '../utils/leave_type_catalog.dart';
+import '../utils/money_format_helper.dart';
+import '../utils/salary_config.dart';
 import '../utils/work_records_cache.dart';
 import '../utils/work_system_constants.dart';
 import 'boss_company_config.dart';
@@ -66,6 +70,8 @@ class BossWorkspace extends ChangeNotifier {
     'pro_',
     'ai_',
     'dialog_',
+    // 门店共用班次模板（早/中/晚及上下班时间），不按员工隔离。
+    'shift_',
   ];
 
   static bool isGlobalKey(String key) {
@@ -170,7 +176,7 @@ class BossWorkspace extends ChangeNotifier {
     return employee;
   }
 
-  /// 新员工继承公司默认制度与底薪。
+  /// 新员工继承公司计薪制度与加班倍率；底薪在个人版薪资页单独填写。
   Future<void> _seedEmployeeFromCompanyDefaults(String employeeId) async {
     final file = await _snapshotFile(employeeId);
     if (await file.exists()) return;
@@ -263,6 +269,8 @@ class BossWorkspace extends ChangeNotifier {
   Future<void> initializeForBoss() async {
     await ensureLoaded();
     await deactivate();
+    // 老板版不要记工金币音效
+    await AppSound.setCoinSoundEnabled(false);
   }
 
   Future<void> _activateLocked(String employeeId) async {
@@ -400,7 +408,7 @@ class BossWorkspace extends ChangeNotifier {
 
   // ─── 门店汇总 ─────────────────────────────────────────────────
 
-  /// 读取某员工在 [start, end]（含）内的全记录模式汇总，不切换当前空间。
+  /// 读取某员工在 [start, end]（含）内的出勤汇总，不按制度过滤，不切换当前空间。
   Future<BossEmployeePeriodStats> statsFor(
     BossEmployee employee,
     DateTime start,
@@ -423,12 +431,8 @@ class BossWorkspace extends ChangeNotifier {
       try {
         final rows = await db.query(
           'work_records',
-          where: 'is_deleted = 0 AND system_type = ? AND date >= ? AND date <= ?',
-          whereArgs: [
-            WorkSystemConstants.fullTimeRecord,
-            _dateKey(start),
-            _dateKey(end),
-          ],
+          where: 'is_deleted = 0 AND date >= ? AND date <= ?',
+          whereArgs: [_dateKey(start), _dateKey(end)],
         );
         return _statsFromSalarySnapshot(employee, rows);
       } finally {
@@ -445,44 +449,171 @@ class BossWorkspace extends ChangeNotifier {
     double overtimeMinutes = 0;
     double overtimePay = 0;
     double leaveDeduction = 0;
+    double normalWagePay = 0;
     for (final r in rows) {
       workMinutes += (r['duration'] as num?)?.toDouble() ?? 0;
       overtimeMinutes += (r['overtime_duration'] as num?)?.toDouble() ?? 0;
       overtimePay += (r['overtime_wage'] as num?)?.toDouble() ?? 0;
       leaveDeduction += (r['leave_deduction_amount'] as num?)?.toDouble() ?? 0;
+      normalWagePay += (r['normal_wage'] as num?)?.toDouble() ?? 0;
     }
 
     // 薪资：若该员工空间当前激活，读实时 prefs；否则读快照。
+    // 时薪制看 hourly_wage_jobs；月薪制看 salary_monthly / salary_hourly。
     final prefs = await SharedPreferences.getInstance();
     final active = prefs.getString(_keyActiveEmployee);
     double? monthly;
     double? hourly;
+    double? jobHourlyWage;
+    double? jobDailyWage;
+    var hasHourlyJobs = false;
+    Map<String, dynamic>? snapshotData;
     if (active == employee.id) {
       monthly = _toDouble(prefs.get('salary_monthly_salary'));
       hourly = _toDouble(prefs.get('salary_hourly_salary'));
+      final jobsRaw = prefs.get('hourly_wage_jobs');
+      hasHourlyJobs = _hourlyJobsConfigured(jobsRaw);
+      final jobWage = _firstJobWages(jobsRaw);
+      jobHourlyWage = jobWage.hourly;
+      jobDailyWage = jobWage.daily;
     } else {
       final file = await _snapshotFile(employee.id);
       if (await file.exists()) {
         try {
-          final data =
+          snapshotData =
               jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-          monthly = _snapshotDouble(data['salary_monthly_salary']);
-          hourly = _snapshotDouble(data['salary_hourly_salary']);
+          monthly = _snapshotDouble(snapshotData['salary_monthly_salary']);
+          hourly = _snapshotDouble(snapshotData['salary_hourly_salary']);
+          final jobsEntry = snapshotData['hourly_wage_jobs'];
+          if (jobsEntry is Map) {
+            hasHourlyJobs = _hourlyJobsConfigured(jobsEntry['v']);
+            final jobWage = _firstJobWages(jobsEntry['v']);
+            jobHourlyWage = jobWage.hourly;
+            jobDailyWage = jobWage.daily;
+          }
         } catch (_) {}
       }
     }
+    // 时薪写在 job 上时，覆盖 prefs 里可能残留的 salary_hourly_salary。
+    if ((jobHourlyWage ?? 0) > 0) hourly = jobHourlyWage;
+
+    final systemType = await BossCompanyConfig.resolvedWorkSystemType();
+    // 月度门槛：加班不在单日行上，按周期算法回填加班工时/费。
+    if (systemType == WorkSystemConstants.monthlyThresholdOvertime &&
+        rows.isNotEmpty) {
+      final records = rows
+          .map((r) => WorkRecord.fromMap(Map<String, dynamic>.from(r)))
+          .toList();
+      final salaryConfig = active == employee.id
+          ? await SalaryConfig.load()
+          : _salaryConfigFromSnapshot(snapshotData);
+      final th = RegionFactory.current.calculateThresholdCycleStats(
+        periodRecords: records,
+        salaryConfig: salaryConfig,
+      );
+      overtimeMinutes = th.overtimeHours * 60.0;
+      overtimePay = th.overtimeIncome;
+    }
+
+    final payType = await BossCompanyConfig.payType();
+    final estimatedPay = _estimatePayForSystem(
+      systemType: systemType,
+      monthlySalary: monthly ?? 0,
+      normalWagePay: normalWagePay,
+      overtimePay: overtimePay,
+      leaveDeduction: leaveDeduction,
+    );
+
     return BossEmployeePeriodStats(
       recordCount: rows.length,
       workHours: workMinutes / 60.0,
       overtimeHours: overtimeMinutes / 60.0,
       overtimePay: overtimePay,
       leaveDeduction: leaveDeduction,
+      normalWagePay: normalWagePay,
       monthlySalary: monthly,
       hourlySalary: hourly,
+      dailyWage: jobDailyWage,
+      hasHourlyJobs: hasHourlyJobs,
+      estimatedPay: estimatedPay,
+      payType: payType,
     );
   }
 
-  /// 老板版：读取某员工在 [start, end]（含）内的全记录模式工时纪录，不切换当前空间。
+  static ({double? hourly, double? daily}) _firstJobWages(Object? raw) {
+    if (raw == null) return (hourly: null, daily: null);
+    try {
+      final list = raw is String
+          ? (jsonDecode(raw) as List?)
+          : (raw is List ? raw : null);
+      if (list == null || list.isEmpty) return (hourly: null, daily: null);
+      for (final item in list) {
+        if (item is! Map) continue;
+        final wage = (item['agreedHourlyWage'] as num?)?.toDouble() ?? 0;
+        final daily = (item['dailyWage'] as num?)?.toDouble() ?? 0;
+        if (wage > 0 || daily > 0) {
+          return (
+            hourly: wage > 0 ? wage : null,
+            daily: daily > 0 ? daily : null,
+          );
+        }
+      }
+    } catch (_) {}
+    return (hourly: null, daily: null);
+  }
+
+  /// 从员工 prefs 快照拼出 SalaryConfig 用的 map（键 → 原始值）。
+  static Map<String, dynamic> _salaryConfigFromSnapshot(
+    Map<String, dynamic>? data,
+  ) {
+    if (data == null) return {};
+    final config = <String, dynamic>{};
+    for (final entry in data.entries) {
+      final item = entry.value;
+      if (item is Map && item.containsKey('v')) {
+        config[entry.key] = item['v'];
+      }
+    }
+    return config;
+  }
+
+  static double _estimatePayForSystem({
+    required int systemType,
+    required double monthlySalary,
+    required double normalWagePay,
+    required double overtimePay,
+    required double leaveDeduction,
+  }) {
+    switch (systemType) {
+      case WorkSystemConstants.hourlyWage:
+        // 时薪/日薪：正常工资 + 加班费 − 请假扣款（不含月薪底薪）。
+        return normalWagePay + overtimePay - leaveDeduction;
+      case WorkSystemConstants.monthlyThresholdOvertime:
+      case WorkSystemConstants.fullTimeRecord:
+      case WorkSystemConstants.monthlySalaryOvertimeOnly:
+      default:
+        return monthlySalary + overtimePay - leaveDeduction;
+    }
+  }
+
+  static bool _hourlyJobsConfigured(Object? raw) {
+    if (raw == null) return false;
+    try {
+      final list = raw is String
+          ? (jsonDecode(raw) as List?)
+          : (raw is List ? raw : null);
+      if (list == null || list.isEmpty) return false;
+      for (final item in list) {
+        if (item is! Map) continue;
+        final wage = (item['agreedHourlyWage'] as num?)?.toDouble() ?? 0;
+        final daily = (item['dailyWage'] as num?)?.toDouble() ?? 0;
+        if (wage > 0 || daily > 0) return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  /// 老板版：读取某员工在 [start, end]（含）内的出勤纪录，不按制度过滤，不切换当前空间。
   Future<List<WorkRecord>> recordsFor(
     BossEmployee employee,
     DateTime start,
@@ -498,12 +629,8 @@ class BossWorkspace extends ChangeNotifier {
       try {
         final rows = await db.query(
           'work_records',
-          where: 'is_deleted = 0 AND system_type = ? AND date >= ? AND date <= ?',
-          whereArgs: [
-            WorkSystemConstants.fullTimeRecord,
-            _dateKey(start),
-            _dateKey(end),
-          ],
+          where: 'is_deleted = 0 AND date >= ? AND date <= ?',
+          whereArgs: [_dateKey(start), _dateKey(end)],
           orderBy: 'date ASC, start_time ASC',
         );
         return rows
@@ -518,23 +645,7 @@ class BossWorkspace extends ChangeNotifier {
   /// 老板版：读取某员工的排班表（不切换当前空间）。没有排班时返回空排班。
   Future<ScheduleRoster> scheduleFor(BossEmployee employee) async {
     return _synchronized(() async {
-      final prefs = await SharedPreferences.getInstance();
-      final active = prefs.getString(_keyActiveEmployee);
-      String? raw;
-      if (active == employee.id) {
-        await prefs.reload();
-        raw = prefs.getString('schedule_roster_v1');
-      } else {
-        final file = await _snapshotFile(employee.id);
-        if (await file.exists()) {
-          try {
-            final data =
-                jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-            final item = data['schedule_roster_v1'];
-            if (item is Map && item['v'] is String) raw = item['v'] as String;
-          } catch (_) {}
-        }
-      }
+      final raw = await _scheduleRawFor(employee.id);
       if (raw == null || raw.isEmpty) return ScheduleRoster.empty;
       try {
         final decoded = jsonDecode(raw);
@@ -544,6 +655,53 @@ class BossWorkspace extends ChangeNotifier {
       } catch (_) {}
       return ScheduleRoster.empty;
     });
+  }
+
+  /// 老板版：写入某员工排班（不切换当前空间）。用于门店周表点格改班。
+  Future<void> saveScheduleFor(
+    BossEmployee employee,
+    ScheduleRoster roster,
+  ) async {
+    await _synchronized(() async {
+      final encoded = jsonEncode(roster.toJson());
+      final prefs = await SharedPreferences.getInstance();
+      final active = prefs.getString(_keyActiveEmployee);
+      if (active == employee.id) {
+        await ScheduleStore.save(roster);
+        await _saveSnapshot(employee.id);
+        return;
+      }
+      final file = await _snapshotFile(employee.id);
+      Map<String, dynamic> data = {};
+      if (await file.exists()) {
+        try {
+          final decoded = jsonDecode(await file.readAsString());
+          if (decoded is Map<String, dynamic>) data = decoded;
+        } catch (_) {}
+      }
+      data['schedule_roster_v1'] = {'t': 's', 'v': encoded};
+      final tmp = File('${file.path}.tmp');
+      await tmp.writeAsString(jsonEncode(data), flush: true);
+      await tmp.rename(file.path);
+    });
+  }
+
+  Future<String?> _scheduleRawFor(String employeeId) async {
+    final prefs = await SharedPreferences.getInstance();
+    final active = prefs.getString(_keyActiveEmployee);
+    if (active == employeeId) {
+      await prefs.reload();
+      return prefs.getString('schedule_roster_v1');
+    }
+    final file = await _snapshotFile(employeeId);
+    if (!await file.exists()) return null;
+    try {
+      final data =
+          jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      final item = data['schedule_roster_v1'];
+      if (item is Map && item['v'] is String) return item['v'] as String;
+    } catch (_) {}
+    return null;
   }
 
   /// 保存当前激活员工的设置快照（例如 App 进入后台时）。
@@ -561,7 +719,15 @@ class BossWorkspace extends ChangeNotifier {
   static double? _toDouble(dynamic v) {
     if (v == null) return null;
     if (v is num) return v.toDouble();
-    if (v is String) return double.tryParse(v);
+    if (v is String) {
+      final raw = v.trim();
+      if (raw.isEmpty) return null;
+      return MoneyFormatHelper.parseInput(
+            raw,
+            policy: RegionFactory.current.moneyFormatPolicy,
+          ) ??
+          double.tryParse(raw);
+    }
     return null;
   }
 
@@ -576,8 +742,13 @@ class BossEmployeePeriodStats {
     required this.overtimeHours,
     required this.overtimePay,
     required this.leaveDeduction,
+    this.normalWagePay = 0,
     this.monthlySalary,
     this.hourlySalary,
+    this.dailyWage,
+    this.hasHourlyJobs = false,
+    this.estimatedPay = 0,
+    this.payType = BossPayType.monthly,
   });
 
   final int recordCount;
@@ -585,8 +756,29 @@ class BossEmployeePeriodStats {
   final double overtimeHours;
   final double overtimePay;
   final double leaveDeduction;
+
+  /// 时薪/日薪纪录上的正常工资合计。
+  final double normalWagePay;
   final double? monthlySalary;
   final double? hourlySalary;
+  final double? dailyWage;
+  final bool hasHourlyJobs;
 
-  bool get salarySet => (monthlySalary ?? 0) > 0 || (hourlySalary ?? 0) > 0;
+  /// 已按公司计薪制度算好的预估应付。
+  final double estimatedPay;
+
+  /// 公司计薪方式，用于摘要展示（月薪公司只看月薪，不被旧时薪数据干扰）。
+  final BossPayType payType;
+
+  bool get salarySet {
+    switch (payType) {
+      case BossPayType.monthly:
+      case BossPayType.monthlyThreshold:
+        return (monthlySalary ?? 0) > 0;
+      case BossPayType.hourly:
+        return (hourlySalary ?? 0) > 0 || hasHourlyJobs;
+      case BossPayType.daily:
+        return (dailyWage ?? 0) > 0 || hasHourlyJobs;
+    }
+  }
 }

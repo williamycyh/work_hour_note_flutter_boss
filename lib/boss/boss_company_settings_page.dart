@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_note_app/l10n/app_localizations.dart';
 
 import '../db/pref_helper.dart';
-import '../pages/settings/country_select_page.dart';
 import '../utils/app_colors.dart';
 import '../utils/app_text.dart';
 import '../utils/country_provider.dart';
@@ -84,13 +83,6 @@ class _BossCompanySettingsPageState extends State<BossCompanySettingsPage> {
         .setWorkSystemType(BossCompanyConfig.workSystemFor(type));
   }
 
-  Future<void> _openCountrySelect() async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const CountrySelectPage()),
-    );
-    if (mounted) setState(() {});
-  }
-
   Future<void> _save({bool pop = true}) async {
     final s = BossStrings.of(context);
     if (_nameController.text.trim().isEmpty) {
@@ -114,7 +106,6 @@ class _BossCompanySettingsPageState extends State<BossCompanySettingsPage> {
   Widget build(BuildContext context) {
     final s = BossStrings.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final country = CountryProvider.instance.country;
     final isMonthlyFamily = _payType == BossPayType.monthly ||
         _payType == BossPayType.monthlyThreshold;
 
@@ -146,15 +137,6 @@ class _BossCompanySettingsPageState extends State<BossCompanySettingsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(s.companyCountryLabel,
-                            style: const TextStyle(
-                                fontSize: 13, fontWeight: FontWeight.w600)),
-                        const SizedBox(height: 8),
-                        _NavRow(
-                          value: country.nativeName,
-                          onTap: _openCountrySelect,
-                        ),
-                        const SizedBox(height: 14),
                         Text(s.companyNameLabel,
                             style: const TextStyle(
                                 fontSize: 13, fontWeight: FontWeight.w600)),
@@ -299,33 +281,6 @@ class _Card extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: child,
-    );
-  }
-}
-
-class _NavRow extends StatelessWidget {
-  const _NavRow({required this.value, required this.onTap});
-  final String value;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.backgroundCanvas,
-      borderRadius: BorderRadius.circular(12),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-          child: Row(
-            children: [
-              Expanded(child: Text(value, style: AppText.listTitle)),
-              const Icon(Icons.chevron_right, color: Colors.grey),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

@@ -7,6 +7,7 @@ import '../../utils/number_format_helper.dart';
 import '../../utils/salary_config.dart';
 import '../../utils/salary_history_helper.dart';
 import '../../widgets/salary_settings/salary_field_row.dart';
+import '../../widgets/salary_settings/salary_settings_scaffold.dart';
 import 'ko_fixed_overtime_config.dart';
 import 'ko_labels.dart';
 
@@ -134,7 +135,8 @@ class KoSalaryBasicSectionState extends State<KoSalaryBasicSection> {
     final l10n = AppLocalizations.of(context)!;
     final items = <({String label, String value})>[];
 
-    if (_companyNameController.text.isNotEmpty) {
+    if (!BossSalarySettingsHook.hideCompanyName &&
+        _companyNameController.text.isNotEmpty) {
       items.add((
         label: l10n.labelCompanyName,
         value: _companyNameController.text,
@@ -259,14 +261,16 @@ class KoSalaryBasicSectionState extends State<KoSalaryBasicSection> {
                   height: 1.45,
                 ),
               ),
-              const SizedBox(height: 20),
-              SalaryFieldRow(
-                icon: Icons.business_outlined,
-                label: l10n.labelCompanyName,
-                controller: _companyNameController,
-                hintText: l10n.hintCompanyName,
-                onChanged: (_) => _onFieldChanged(),
-              ),
+              if (!BossSalarySettingsHook.hideCompanyName) ...[
+                const SizedBox(height: 20),
+                SalaryFieldRow(
+                  icon: Icons.business_outlined,
+                  label: l10n.labelCompanyName,
+                  controller: _companyNameController,
+                  hintText: l10n.hintCompanyName,
+                  onChanged: (_) => _onFieldChanged(),
+                ),
+              ],
               const SizedBox(height: 20),
               SalaryFieldRow(
                 icon: Icons.attach_money,

@@ -82,13 +82,21 @@ class PrefHelper {
     }
   }
 
+  /// 默认查询：全部未删除出勤纪录，不按工时制度过滤。
   Future<List<WorkRecord>> getRecords() async {
-    final int currentType = await getWorkSystemType();
-    return getRecordsByType(currentType);
+    return DatabaseHelper.instance.getAllRecords();
   }
 
+  /// 仅在明确需要单制度数据（如部分结算算法）时使用。
   Future<List<WorkRecord>> getRecordsByType(int type) async {
     return DatabaseHelper.instance.getRecords(type);
+  }
+
+  Future<List<WorkRecord>> getRecordsByDateRange(
+    DateTime start,
+    DateTime end,
+  ) async {
+    return DatabaseHelper.instance.getAllRecordsByDateRange(start, end);
   }
 
   Future<void> saveRecord(

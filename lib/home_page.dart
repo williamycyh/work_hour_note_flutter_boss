@@ -5,6 +5,7 @@ import 'boss/boss_company_config.dart';
 import 'boss/boss_company_setup_dialog.dart';
 import 'boss/boss_employees_page.dart';
 import 'boss/boss_home_page.dart';
+import 'boss/boss_store_schedule_page.dart';
 import 'boss/boss_summary_page.dart';
 import 'boss/boss_strings.dart';
 import 'boss/boss_workspace.dart';
@@ -32,24 +33,30 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   final ValueNotifier<int> _mineTabActiveTick = ValueNotifier<int>(0);
 
   final ValueNotifier<int> _employeesTabActiveTick = ValueNotifier<int>(0);
+  final ValueNotifier<int> _scheduleTabActiveTick = ValueNotifier<int>(0);
   final ValueNotifier<int> _statsTabActiveTick = ValueNotifier<int>(0);
+
+  static const _tabMine = 4;
 
   void _selectTab(int index) {
     if (index == 0) _homeRefreshTick.value++;
     if (index == 1) _employeesTabActiveTick.value++;
-    if (index == 2) _statsTabActiveTick.value++;
+    if (index == 2) _scheduleTabActiveTick.value++;
+    if (index == 3) _statsTabActiveTick.value++;
+    if (index == _tabMine) _mineTabActiveTick.value++;
     if (index == _selectedIndex) return;
     setState(() => _selectedIndex = index);
   }
 
   late final List<Widget> _pages = [
-    // 老板版：首页是门店看板；员工管理、统计各自一个 tab。
+    // 老板版：首页 / 员工 / 排班 / 统计 / 我的
     BossHomePage(
       refreshTick: _homeRefreshTick,
       onOpenEmployees: () => _selectTab(1),
-      onOpenStats: () => _selectTab(2),
+      onOpenStats: () => _selectTab(3),
     ),
     BossEmployeesPage(refreshTick: _employeesTabActiveTick),
+    BossStoreSchedulePage(refreshTick: _scheduleTabActiveTick),
     BossSummaryPage(refreshTick: _statsTabActiveTick),
     MineWidget(tabActiveTick: _mineTabActiveTick),
   ];
@@ -57,7 +64,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void _handleNotificationTabRequest() {
     final target = NotificationHelper.tabOpenRequest.value;
     if (target == null || target == _selectedIndex) return;
-    if (target == 3) {
+    if (target == _tabMine) {
       _mineTabActiveTick.value++;
     }
     setState(() {
@@ -95,7 +102,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       // 老板版：进入后台时保存当前员工的设置快照
       BossWorkspace.instance.persistActive();
     }
-    if (state == AppLifecycleState.resumed && _selectedIndex != 3) {
+    if (state == AppLifecycleState.resumed && _selectedIndex != _tabMine) {
       _homeRefreshTick.value++;
     }
   }
@@ -107,6 +114,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         .removeListener(_handleNotificationTabRequest);
     _homeRefreshTick.dispose();
     _employeesTabActiveTick.dispose();
+    _scheduleTabActiveTick.dispose();
     _statsTabActiveTick.dispose();
     _mineTabActiveTick.dispose();
     super.dispose();
@@ -145,20 +153,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ),
           BottomNavigationBar(
             currentIndex: _selectedIndex,
-            onTap: (index) {
-              if (index == 3) {
-                _mineTabActiveTick.value++;
-              }
-              _selectTab(index);
-            },
+            onTap: _selectTab,
             type: BottomNavigationBarType.fixed,
             backgroundColor: AppColors.backgroundWhite,
             elevation: 0,
-            iconSize: 28,
+            iconSize: 26,
             selectedItemColor: AppColors.primary,
             unselectedItemColor: AppColors.textSecondary,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
+            selectedFontSize: 11,
+            unselectedFontSize: 11,
             selectedLabelStyle: const TextStyle(
               fontWeight: FontWeight.w600,
             ),
@@ -175,6 +178,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 icon: const Icon(Icons.groups_outlined),
                 activeIcon: const Icon(Icons.groups_rounded),
                 label: BossStrings.of(context).tabEmployees,
+              ),
+              BottomNavigationBarItem(
+                icon: const Icon(Icons.calendar_month_outlined),
+                activeIcon: const Icon(Icons.calendar_month_rounded),
+                label: BossStrings.of(context).scheduleTitle,
               ),
               BottomNavigationBarItem(
                 icon: const Icon(Icons.bar_chart_outlined),

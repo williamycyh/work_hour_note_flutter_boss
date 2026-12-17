@@ -6,6 +6,7 @@ import '../../utils/salary_config.dart';
 import '../../utils/salary_history_helper.dart';
 import '../../utils/number_format_helper.dart';
 import 'salary_field_row.dart';
+import 'salary_settings_scaffold.dart';
 
 /// 公司名 / 月薪 / 时薪 — 各国月薪制设置页共用，字段可按需显示。
 class SalaryBasicSection extends StatefulWidget {
@@ -157,7 +158,9 @@ class SalaryBasicSectionState extends State<SalaryBasicSection> {
     final l10n = AppLocalizations.of(context)!;
     final items = <({String label, String value})>[];
 
-    if (widget.showCompanyName && _companyNameController.text.isNotEmpty) {
+    final showCompany =
+        widget.showCompanyName && !BossSalarySettingsHook.hideCompanyName;
+    if (showCompany && _companyNameController.text.isNotEmpty) {
       items.add((
         label: l10n.labelCompanyName,
         value: _companyNameController.text,
@@ -220,10 +223,12 @@ class SalaryBasicSectionState extends State<SalaryBasicSection> {
             widget.defaultMonthlySalary)
         : l10n.allowanceHintAmount;
 
+    final showCompany =
+        widget.showCompanyName && !BossSalarySettingsHook.hideCompanyName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (widget.showCompanyName) ...[
+        if (showCompany) ...[
           SalaryFieldRow(
             icon: Icons.business_outlined,
             label: l10n.labelCompanyName,

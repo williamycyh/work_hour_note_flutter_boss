@@ -28,10 +28,14 @@ class CalendarDetailPage extends StatefulWidget {
   /// 结算周期模式下的参考日（与日历页当前所看周期一致）。
   final DateTime? referenceDate;
 
+  /// 老板版出勤按全记录存取时传入，避免跟公司计薪制度读错库。
+  final int? recordsSystemType;
+
   const CalendarDetailPage({
     super.key,
     this.customViewRange,
     this.referenceDate,
+    this.recordsSystemType,
   });
 
   @override
@@ -103,9 +107,11 @@ class _CalendarDetailPageState extends State<CalendarDetailPage> {
       _isLoading = true;
     });
 
-    final systemType = await _prefHelper.getWorkSystemType();
+    final systemType =
+        widget.recordsSystemType ?? await _prefHelper.getWorkSystemType();
     final config = await SalaryConfig.load();
-    final records = await _prefHelper.getRecordsByType(systemType);
+    // 明细查询不按制度过滤；systemType 仅影响展示/编辑分支。
+    final records = await _prefHelper.getRecords();
 
     _activeSystemType = systemType;
     _currentConfig = config;
@@ -298,6 +304,118 @@ class _CalendarDetailPageState extends State<CalendarDetailPage> {
 
     // 兜底：未知制度类型，收入按 0 处理
     return 0.0;
+  }
+
+  /// 编辑用纪录自己的 systemType；新增多条时按各纪录类型打开；无纪录用当前制度。
+  Future<void> _openDayFromDetailList(
+    DateTime date,
+    List<WorkRecord> dayRecords,
+  ) async {
+    final recordCount = dayRecords.length;
+    if (recordCount == 1) {
+      await _openEditorForType(
+        date: date,
+        systemType: dayRecords.first.systemType,
+        record: dayRecords.first,
+      );
+      return;
+    }
+    if (recordCount > 1) {
+      // 多条：若类型一致走对应明细；混类型则逐条用自己的弹窗（取第一条开明细会漏）。
+      final types = dayRecords.map((r) => r.systemType).toSet();
+      if (types.length == 1) {
+        await _openDayDetailHelper(date, types.first);
+      } else {
+        await _openEditorForType(
+          date: date,
+          systemType: dayRecords.first.systemType,
+          record: dayRecords.first,
+        );
+      }
+      return;
+    }
+    await _openEditorForType(
+      date: date,
+      systemType: _activeSystemType,
+      record: null,
+    );
+  }
+
+  Future<void> _openDayDetailHelper(DateTime date, int systemType) async {
+    if (systemType == WorkSystemConstants.hourlyWage) {
+      await HourlyDayDetailHelper.showForDate(
+        context: context,
+        prefHelper: _prefHelper,
+        date: date,
+        sourceRecords: _periodRecords,
+        onDataChanged: () => _loadData(),
+      );
+    } else if (systemType == WorkSystemConstants.monthlySalaryOvertimeOnly) {
+      await OvertimeDayDetailHelper.showForDate(
+        context: context,
+        prefHelper: _prefHelper,
+        date: date,
+        sourceRecords: _periodRecords,
+        onDataChanged: () => _loadData(),
+      );
+    } else if (systemType == WorkSystemConstants.fullTimeRecord) {
+      await FullTimeDayDetailHelper.showForDate(
+        context: context,
+        prefHelper: _prefHelper,
+        date: date,
+        sourceRecords: _periodRecords,
+        onDataChanged: () => _loadData(),
+      );
+    } else if (systemType == WorkSystemConstants.monthlyThresholdOvertime) {
+      await RegionFactory.current.showThresholdDayDetailForDate(
+        context: context,
+        prefHelper: _prefHelper,
+        date: date,
+        sourceRecords: _periodRecords,
+        onDataChanged: () => _loadData(),
+      );
+    }
+  }
+
+  Future<void> _openEditorForType({
+    required DateTime date,
+    required int systemType,
+    WorkRecord? record,
+  }) async {
+    if (systemType == WorkSystemConstants.monthlyThresholdOvertime &&
+        record == null) {
+      await RegionFactory.current.showThresholdDayDetailForDate(
+        context: context,
+        prefHelper: _prefHelper,
+        date: date,
+        sourceRecords: _periodRecords,
+        onDataChanged: () => _loadData(),
+      );
+      return;
+    }
+    final result = await showModalBottomSheet<WorkRecord>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => RegionFactory.current.buildAddWorkDialog(
+        workSystemType: systemType,
+        initialDate: date,
+        record: record,
+      ),
+    );
+    if (result != null) {
+      try {
+        await _prefHelper.saveRecord(result, source: RecordSaveSource.calendar);
+        await _loadData();
+      } catch (e) {
+        if (mounted) {
+          ToastHelper.showError(
+            context,
+            AppLocalizations.of(context)!.msgSaveFailed(e.toString()),
+          );
+        }
+      }
+    }
   }
 
   @override
@@ -498,123 +616,7 @@ class _CalendarDetailPageState extends State<CalendarDetailPage> {
               horizontal: 16,
               vertical: 10,
             ),
-            onTap: () async {
-              final recordCount = dayRecords.length;
-              if (_activeSystemType == WorkSystemConstants.hourlyWage) {
-                if (recordCount > 1) {
-                  await HourlyDayDetailHelper.showForDate(
-                    context: context,
-                    prefHelper: _prefHelper,
-                    date: date,
-                    sourceRecords: _periodRecords,
-                    onDataChanged: () => _loadData(),
-                  );
-                } else {
-                  final result = await showModalBottomSheet<WorkRecord>(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) => RegionFactory.current.buildAddWorkDialog(
-                      workSystemType: WorkSystemConstants.hourlyWage,
-                      initialDate: date,
-                      record: recordCount == 1 ? dayRecords.first : null,
-                    ),
-                  );
-                  if (result != null) {
-                    try {
-                      await _prefHelper.saveRecord(result, source: RecordSaveSource.calendar);
-                      await _loadData();
-                    } catch (e) {
-                      if (mounted) {
-                        ToastHelper.showError(
-                          context,
-                          AppLocalizations.of(context)!.msgSaveFailed(e.toString()),
-                        );
-                      }
-                    }
-                  }
-                }
-              } else if (_activeSystemType ==
-                  WorkSystemConstants.monthlySalaryOvertimeOnly) {
-                if (recordCount > 1) {
-                  await OvertimeDayDetailHelper.showForDate(
-                    context: context,
-                    prefHelper: _prefHelper,
-                    date: date,
-                    sourceRecords: _periodRecords,
-                    onDataChanged: () => _loadData(),
-                  );
-                } else {
-                  final result = await showModalBottomSheet<WorkRecord>(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) => RegionFactory.current.buildAddWorkDialog(
-                      workSystemType: WorkSystemConstants.monthlySalaryOvertimeOnly,
-                      initialDate: date,
-                      record: recordCount == 1 ? dayRecords.first : null,
-                    ),
-                  );
-                  if (result != null) {
-                    try {
-                      await _prefHelper.saveRecord(result, source: RecordSaveSource.calendar);
-                      await _loadData();
-                    } catch (e) {
-                      if (mounted) {
-                        ToastHelper.showError(
-                          context,
-                          AppLocalizations.of(context)!.msgSaveFailed(e.toString()),
-                        );
-                      }
-                    }
-                  }
-                }
-              } else if (_activeSystemType ==
-                  WorkSystemConstants.fullTimeRecord) {
-                if (recordCount > 1) {
-                  await FullTimeDayDetailHelper.showForDate(
-                    context: context,
-                    prefHelper: _prefHelper,
-                    date: date,
-                    sourceRecords: _periodRecords,
-                    onDataChanged: () => _loadData(),
-                  );
-                } else {
-                  final result = await showModalBottomSheet<WorkRecord>(
-                    context: context,
-                    isScrollControlled: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) => RegionFactory.current.buildAddWorkDialog(
-                      workSystemType: WorkSystemConstants.fullTimeRecord,
-                      initialDate: date,
-                      record: recordCount == 1 ? dayRecords.first : null,
-                    ),
-                  );
-                  if (result != null) {
-                    try {
-                      await _prefHelper.saveRecord(result, source: RecordSaveSource.calendar);
-                      await _loadData();
-                    } catch (e) {
-                      if (mounted) {
-                        ToastHelper.showError(
-                          context,
-                          AppLocalizations.of(context)!.msgSaveFailed(e.toString()),
-                        );
-                      }
-                    }
-                  }
-                }
-              } else if (_activeSystemType ==
-                  WorkSystemConstants.monthlyThresholdOvertime) {
-                await RegionFactory.current.showThresholdDayDetailForDate(
-                  context: context,
-                  prefHelper: _prefHelper,
-                  date: date,
-                  sourceRecords: _periodRecords,
-                  onDataChanged: () => _loadData(),
-                );
-              }
-            },
+            onTap: () => _openDayFromDetailList(date, dayRecords),
             title: Row(
               children: [
                 Text(
